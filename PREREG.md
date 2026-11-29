@@ -105,8 +105,8 @@ alerts (section 5).
 - Every rule carries:
   - an ATT&CK tag, description, falsepositives, level and logsource;
   - `provenance: original | adapted`.
-- **Tag rule.** A rule's ATT&CK technique tags name only the technique its detection logic
-  targets, and at most two parent techniques per rule. Tags are frozen with the rule commit used
+- **Tag rule.** A rule's ATT&CK technique tags name only the technique(s) its detection logic
+  targets, with at most two parent techniques per rule. Tags are frozen with the rule commit used
   for the registered run. The results report tags per rule for our rules and for SigmaHQ.
 - An **adapted** rule is derived from a specific SigmaHQ rule. It keeps:
   - the original author;
@@ -236,6 +236,10 @@ reported duration.
 Public IP rule, fixed here. The runner talks to GitHub and Azure endpoints, so the logs will
 contain public IPs. The committed artifact is not the raw EVTX:
 - It is the normalised JSONL, gzipped, produced by a committed redaction script.
+- Redaction applies to every string field, by substring match. That covers IPs inside command
+  lines, URLs and DnsQuery results, including IPv4-mapped IPv6 (`::ffff:a.b.c.d`).
+- `data/manifest.yml` records per-channel event counts for both the raw EVTX and the JSONL. This
+  shows that redaction rewrote values and dropped no events.
 - The script maps each distinct public IPv4 address, consistently, to an address in the
   documentation ranges 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 (762 addresses), and each
   public IPv6 address to 2001:db8::/32. If there are more than 762 distinct public IPv4 addresses,
@@ -279,8 +283,11 @@ and the same metrics, then reported side by side with our rules.
 - The evaluator checks each downloaded rule's git blob against the CSV and aborts on any mismatch.
 - **Secondary cut, also fixed now:** the subset with level high or critical.
 - SigmaHQ rules are not edited. Conversion failures are counted and listed.
-- **When it runs:** on held-out only, in the same invocation as our registered run. Its held-out
-  results are not run or viewed before then, so they cannot inform our rules.
+- **When it runs:** its held-out run happens only in the same invocation as our registered run,
+  so its held-out results are not seen before then and cannot inform our rules. It is also run on
+  the benign baseline, for a benign FP number, and on dev, always with the same pipeline as our
+  rules. Every later re-run ("after tuning" or "after harness fix") re-runs SigmaHQ with the same
+  pipeline.
 - The rule counts differ a lot (about 13–25 ours vs 794), so the comparison table shows rule
   counts and cross-technique alerts next to detection rates.
 
@@ -317,7 +324,7 @@ and the same metrics, then reported side by side with our rules.
   not read the logs.
 - Rules are written from this protocol and public knowledge before the log contents are read.
 - **Steps scored:** every step in the lab's `timeline.md` that targets one of the four logged
-  services. The step list is fixed before the rules are run.
+  services. The scored step list is committed before any lab rule is committed.
 - **TP:** a step is detected when a rule fires within ±2 minutes of it, on the service that step
   targeted. Detection rate = detected steps / scored steps.
 - Matches inside the attack capture but outside every ±2-minute window are reported as

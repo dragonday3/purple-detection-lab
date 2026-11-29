@@ -9,13 +9,14 @@ $log = Join-Path $Out "workload.log"
 
 function Step([string]$name, [scriptblock]$body) {
     $t = (Get-Date).ToUniversalTime().ToString("o")
-    # Every error raised in the step (terminating or not) is counted and the first one logged, so
-    # workload.log never says "ok" for an action that failed.
+    # Every error record raised in the step (terminating, non-terminating, or native stderr, which
+    # 5.1 turns into error records) is counted and the first one logged, so workload.log never says
+    # "ok" for an action that failed. $Error is cleared per step because it stops growing at 256.
     $global:LASTEXITCODE = 0
-    $before = $Error.Count
+    $Error.Clear()
     try { & $body *> $null } catch { }
-    $n = $Error.Count - $before
-    $r = if ($n -gt 0) { "$n error(s), first: $($Error[$n - 1].ToString())" } else { "ok" }
+    $n = $Error.Count
+    $r = if ($n -gt 0) { "$n stderr/error record(s), first: $($Error[$n - 1].ToString())" } else { "ok" }
     if ($LASTEXITCODE) { $r += "; last native exit code $LASTEXITCODE" }
     Add-Content $log "$t`t$name`t$r"
 }
