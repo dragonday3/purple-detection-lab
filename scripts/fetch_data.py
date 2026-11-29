@@ -93,7 +93,9 @@ def download(name: str, src: dict, path: str, git_sha: str = None) -> str:
 
 
 def pin() -> None:
-    manifest = {"sources": {}}
+    # keep other top-level keys (e.g. `benign:` written by redact_baseline.py)
+    manifest = yaml.safe_load(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+    manifest["sources"] = {}
     for name, src in SOURCES.items():
         tree = json.loads(get(f"https://api.github.com/repos/{src['repo']}/git/trees/{src['commit']}?recursive=1"))
         if tree.get("truncated"):

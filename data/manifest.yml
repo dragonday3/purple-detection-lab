@@ -2372,3 +2372,87 @@ sources:
     - path: TA0040-Impact/T1565-Data manipulation/ID11-DNS hosts files modified.evtx
       size: 69632
       sha256: f21b6a1fc4c52b833b2aea82399c32a6d17fb8a327199731492df315ff3954d6
+benign:
+  runner-baseline-1:
+    label: synthetic CI-runner baseline (server, scripted admin workload, ~10 min)
+    window_utc:
+    - '2026-11-29T17:25:40.9077605Z'
+    - '2026-11-29T17:36:20.8711124Z'
+    window_minutes: 10.7
+    env:
+      logging_enabled_utc: '2026-11-29T17:25:40.9077605Z'
+      os: Microsoft Windows Server 2022 Datacenter 10.0.20348.0
+      runner_image: win22 20261123.376.1
+      sysmon_version: '15.22'
+      sysmon_sha256: 83D31F2478DC6716CFDBF69E5C384BF043072B5F0D8D7B2EEA365F709FDA4352
+      exported_utc: '2026-11-29T17:36:20.8711124Z'
+    raw_sha256:
+      Application.evtx: e36591a29e9f134a4dbc41ecb6782f8726bfa9ca5aad7c0097903e3d6c932fc9
+      env.txt: 95d237f8c944731cca5cc43d7216605a14afd710608975f6b13e38a495b7a786
+      Microsoft-Windows-PowerShell_Operational.evtx: 7e5dc11dc11e73720d4d53a365662f3a5de5dbd3f3b741e1ae077fb855a2c5f0
+      Microsoft-Windows-Sysmon_Operational.evtx: 0257f62ac950e81d5ec188b279feacb3efb46e8bba893980772896b5d8cdce0f
+      Microsoft-Windows-TaskScheduler_Operational.evtx: 5038ecbe0a4d1053b3f981e93b63771c6ac411e1f685cfd87797d2a5332257fc
+      Microsoft-Windows-Windows_Defender_Operational.evtx: 59b7927fd851b1fb0b2c415e1d13e52da08d82f79a0f2ffaaa59a56a764a3ec7
+      Microsoft-Windows-WinRM_Operational.evtx: 13ee715834f5afd189eabc44abe49ff7661114fe6ed1c0208680327914df2f0f
+      Microsoft-Windows-WMI-Activity_Operational.evtx: 9915185cbecf85895d09991e713ca358ae7808ec62c882d2188458e2b4516b68
+      Security.evtx: 5f564149884d9030d77de2e9927dd4f07403fff34e45a85f3e03225e55186e87
+      System.evtx: d630feee92ff7ae6d83e6e09c6a838cce38aa247fe067de64cf628f9dc6fa620
+      Windows_PowerShell.evtx: 8d8f753e8edfb45fe53a63e3a4fd24be2dbb865cf7aa678d7f97ebfe2d756062
+      workload.log: b1c90f77b1cac504bef065b9bdd916856a580b793270eafbd6d3b33ee9d7958d
+    events:
+      Application.evtx:
+        raw_events: 166
+        in_window: 1
+        written: 1
+      Microsoft-Windows-PowerShell_Operational.evtx:
+        raw_events: 10520
+        in_window: 9481
+        written: 9481
+      Microsoft-Windows-Sysmon_Operational.evtx:
+        raw_events: 73888
+        in_window: 73688
+        written: 73688
+      Microsoft-Windows-TaskScheduler_Operational.evtx:
+        raw_events: 68
+        in_window: 68
+        written: 68
+      Microsoft-Windows-Windows_Defender_Operational.evtx:
+        raw_events: 429
+        in_window: 4
+        written: 4
+      Microsoft-Windows-WinRM_Operational.evtx:
+        raw_events: 2364
+        in_window: 2364
+        written: 2364
+      Microsoft-Windows-WMI-Activity_Operational.evtx:
+        raw_events: 536
+        in_window: 22
+        written: 22
+      Security.evtx:
+        raw_events: 45815
+        in_window: 24852
+        written: 24852
+      System.evtx:
+        raw_events: 905
+        in_window: 12
+        written: 12
+      Windows_PowerShell.evtx:
+        raw_events: 6505
+        in_window: 6505
+        written: 6505
+    redaction:
+      public_ipv4: 28
+      public_ipv6: 2
+      fields_changed:
+        ScriptBlockText: 33
+        Payload: 49
+        ContextInfo: 66
+        DestinationIp: 306
+        Details: 2
+        QueryResults: 17
+        OldValue: 2
+        NewValue: 2
+        Data: 228
+    jsonl:
+      path: baseline/windows/runner-baseline-1.jsonl.gz
+      sha256: 34bc8349cffe79ed3ca5a14375d3a26ff34ea4b260f67c90608a9a7403e0dba1

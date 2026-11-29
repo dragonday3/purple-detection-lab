@@ -1,0 +1,297 @@
+2026-11-29T17:25:45.2007685Z	winrm enable	ok
+2026-11-29T17:25:53.8270875Z	local user create/delete (net)	ok
+2026-11-29T17:25:54.0145691Z	local user create/delete (powershell)	ok
+2026-11-29T17:25:54.2182694Z	scheduled task create/run/delete	ok
+2026-11-29T17:25:59.3802152Z	scheduled task (powershell)	ok
+2026-11-29T17:26:00.0210827Z	service create/delete (sc)	ok
+2026-11-29T17:26:00.0523326Z	service create/delete (powershell)	ok
+2026-11-29T17:26:00.0679600Z	run key add/remove	ok
+2026-11-29T17:26:00.0992943Z	defender exclusion add/remove	ok
+2026-11-29T17:26:00.6805086Z	wmi process create	ok
+2026-11-29T17:26:00.7117723Z	inventory (cmd)	ok
+2026-11-29T17:26:04.1566183Z	inventory (powershell)	ok
+2026-11-29T17:26:05.0633244Z	wmic	ok
+2026-11-29T17:26:05.4857900Z	cim	ok
+2026-11-29T17:26:05.7049635Z	powershell encoded command	ok
+2026-11-29T17:26:06.1123975Z	event log queries	ok
+2026-11-29T17:26:08.4135257Z	admin share access	ok
+2026-11-29T17:26:08.4916426Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:26:09.3264783Z	winrm to localhost	ok
+2026-11-29T17:26:10.0293490Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:26:14.0141202Z	defender status	ok
+2026-11-29T17:26:14.1556887Z	lsass process lookup	ok
+2026-11-29T17:26:14.1713524Z	file maintenance	ok
+2026-11-29T17:26:35.2667636Z	inventory (cmd)	ok
+2026-11-29T17:26:37.2042479Z	inventory (powershell)	ok
+2026-11-29T17:26:37.4854995Z	wmic	ok
+2026-11-29T17:26:37.7045285Z	cim	ok
+2026-11-29T17:26:37.8799452Z	powershell encoded command	ok
+2026-11-29T17:26:38.2086282Z	event log queries	ok
+2026-11-29T17:26:38.5688250Z	admin share access	ok
+2026-11-29T17:26:38.6157512Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:26:39.3816553Z	winrm to localhost	ok
+2026-11-29T17:26:39.8352587Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:26:42.0796451Z	defender status	ok
+2026-11-29T17:26:42.2237404Z	lsass process lookup	ok
+2026-11-29T17:26:42.2237404Z	file maintenance	ok
+2026-11-29T17:27:02.9251868Z	inventory (cmd)	ok
+2026-11-29T17:27:04.8779375Z	inventory (powershell)	ok
+2026-11-29T17:27:05.1594441Z	wmic	ok
+2026-11-29T17:27:05.3782354Z	cim	ok
+2026-11-29T17:27:05.5688364Z	powershell encoded command	ok
+2026-11-29T17:27:05.8839310Z	event log queries	ok
+2026-11-29T17:27:06.2597955Z	admin share access	ok
+2026-11-29T17:27:06.2910269Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:27:07.0958582Z	winrm to localhost	ok
+2026-11-29T17:27:07.5495158Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:27:09.8278140Z	defender status	ok
+2026-11-29T17:27:09.9539156Z	lsass process lookup	ok
+2026-11-29T17:27:09.9539156Z	file maintenance	ok
+2026-11-29T17:27:30.6088342Z	inventory (cmd)	ok
+2026-11-29T17:27:32.5654694Z	inventory (powershell)	ok
+2026-11-29T17:27:32.8316174Z	wmic	ok
+2026-11-29T17:27:33.0503672Z	cim	ok
+2026-11-29T17:27:33.2407529Z	powershell encoded command	ok
+2026-11-29T17:27:33.5657122Z	event log queries	ok
+2026-11-29T17:27:33.9298674Z	admin share access	ok
+2026-11-29T17:27:33.9610910Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:27:34.7436856Z	winrm to localhost	ok
+2026-11-29T17:27:35.2123780Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:27:37.4599307Z	defender status	ok
+2026-11-29T17:27:37.5849475Z	lsass process lookup	ok
+2026-11-29T17:27:37.5849475Z	file maintenance	ok
+2026-11-29T17:27:58.2258008Z	inventory (cmd)	ok
+2026-11-29T17:28:00.1776859Z	inventory (powershell)	ok
+2026-11-29T17:28:00.4312128Z	wmic	ok
+2026-11-29T17:28:00.6500210Z	cim	ok
+2026-11-29T17:28:00.8381339Z	powershell encoded command	ok
+2026-11-29T17:28:01.1672023Z	event log queries	ok
+2026-11-29T17:28:01.5427934Z	admin share access	ok
+2026-11-29T17:28:01.5740461Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:28:02.4251213Z	winrm to localhost	ok
+2026-11-29T17:28:02.8950036Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:28:05.1317089Z	defender status	ok
+2026-11-29T17:28:05.2411670Z	lsass process lookup	ok
+2026-11-29T17:28:05.2567875Z	file maintenance	ok
+2026-11-29T17:28:25.9184724Z	inventory (cmd)	ok
+2026-11-29T17:28:27.8518079Z	inventory (powershell)	ok
+2026-11-29T17:28:28.1174416Z	wmic	ok
+2026-11-29T17:28:28.3363312Z	cim	ok
+2026-11-29T17:28:28.5238763Z	powershell encoded command	ok
+2026-11-29T17:28:28.8369933Z	event log queries	ok
+2026-11-29T17:28:29.2122991Z	admin share access	ok
+2026-11-29T17:28:29.2434247Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:28:30.0909700Z	winrm to localhost	ok
+2026-11-29T17:28:30.5447332Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:28:32.8189770Z	defender status	ok
+2026-11-29T17:28:32.9595758Z	lsass process lookup	ok
+2026-11-29T17:28:32.9595758Z	file maintenance	ok
+2026-11-29T17:28:53.5638310Z	inventory (cmd)	ok
+2026-11-29T17:28:55.5065344Z	inventory (powershell)	ok
+2026-11-29T17:28:55.7605248Z	wmic	ok
+2026-11-29T17:28:55.9757594Z	cim	ok
+2026-11-29T17:28:56.1724504Z	powershell encoded command	ok
+2026-11-29T17:28:56.5005986Z	event log queries	ok
+2026-11-29T17:28:56.8602100Z	admin share access	ok
+2026-11-29T17:28:56.8914414Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:28:57.7312834Z	winrm to localhost	ok
+2026-11-29T17:28:58.2040646Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:29:00.4594146Z	defender status	ok
+2026-11-29T17:29:00.5852446Z	lsass process lookup	ok
+2026-11-29T17:29:00.5852446Z	file maintenance	ok
+2026-11-29T17:29:21.2668333Z	inventory (cmd)	ok
+2026-11-29T17:29:23.1916833Z	inventory (powershell)	ok
+2026-11-29T17:29:23.4582987Z	wmic	ok
+2026-11-29T17:29:23.6774332Z	cim	ok
+2026-11-29T17:29:23.8655047Z	powershell encoded command	ok
+2026-11-29T17:29:24.1938032Z	event log queries	ok
+2026-11-29T17:29:24.5695032Z	admin share access	ok
+2026-11-29T17:29:24.6007251Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:29:25.3676841Z	winrm to localhost	ok
+2026-11-29T17:29:25.8210075Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:29:28.0739782Z	defender status	ok
+2026-11-29T17:29:28.1990123Z	lsass process lookup	ok
+2026-11-29T17:29:28.1990123Z	file maintenance	ok
+2026-11-29T17:29:48.8624133Z	inventory (cmd)	ok
+2026-11-29T17:29:50.8533048Z	inventory (powershell)	ok
+2026-11-29T17:29:51.1333019Z	wmic	ok
+2026-11-29T17:29:51.4369750Z	cim	ok
+2026-11-29T17:29:51.7173831Z	powershell encoded command	ok
+2026-11-29T17:29:52.2133825Z	event log queries	ok
+2026-11-29T17:29:52.6133766Z	admin share access	ok
+2026-11-29T17:29:52.6613778Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:29:53.5154637Z	winrm to localhost	ok
+2026-11-29T17:29:54.0310555Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:29:56.2977923Z	defender status	ok
+2026-11-29T17:29:56.4289636Z	lsass process lookup	ok
+2026-11-29T17:29:56.4289636Z	file maintenance	ok
+2026-11-29T17:30:17.0983349Z	inventory (cmd)	ok
+2026-11-29T17:30:19.0576092Z	inventory (powershell)	ok
+2026-11-29T17:30:19.3238149Z	wmic	ok
+2026-11-29T17:30:19.5425401Z	cim	ok
+2026-11-29T17:30:19.7282584Z	powershell encoded command	ok
+2026-11-29T17:30:20.0726929Z	event log queries	ok
+2026-11-29T17:30:20.4300763Z	admin share access	ok
+2026-11-29T17:30:20.4770275Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:30:21.3247892Z	winrm to localhost	ok
+2026-11-29T17:30:21.9035218Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:30:24.1396205Z	defender status	ok
+2026-11-29T17:30:24.2651644Z	lsass process lookup	ok
+2026-11-29T17:30:24.2651644Z	file maintenance	ok
+2026-11-29T17:30:44.9090870Z	inventory (cmd)	ok
+2026-11-29T17:30:46.8643530Z	inventory (powershell)	ok
+2026-11-29T17:30:47.1357397Z	wmic	ok
+2026-11-29T17:30:47.3696871Z	cim	ok
+2026-11-29T17:30:47.5418768Z	powershell encoded command	ok
+2026-11-29T17:30:47.8701406Z	event log queries	ok
+2026-11-29T17:30:48.2451849Z	admin share access	ok
+2026-11-29T17:30:48.2764512Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:30:49.1094616Z	winrm to localhost	ok
+2026-11-29T17:30:49.6878850Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:30:51.9035271Z	defender status	ok
+2026-11-29T17:30:52.0285189Z	lsass process lookup	ok
+2026-11-29T17:30:52.0285189Z	file maintenance	ok
+2026-11-29T17:31:12.6956372Z	inventory (cmd)	ok
+2026-11-29T17:31:14.6630183Z	inventory (powershell)	ok
+2026-11-29T17:31:14.9287573Z	wmic	ok
+2026-11-29T17:31:15.1475933Z	cim	ok
+2026-11-29T17:31:15.3369382Z	powershell encoded command	ok
+2026-11-29T17:31:15.6650640Z	event log queries	ok
+2026-11-29T17:31:16.0246714Z	admin share access	ok
+2026-11-29T17:31:16.0722402Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:31:16.8856545Z	winrm to localhost	ok
+2026-11-29T17:31:17.4642406Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:31:19.7002528Z	defender status	ok
+2026-11-29T17:31:19.8252402Z	lsass process lookup	ok
+2026-11-29T17:31:19.8252402Z	file maintenance	ok
+2026-11-29T17:31:40.4340097Z	inventory (cmd)	ok
+2026-11-29T17:31:42.3940100Z	inventory (powershell)	ok
+2026-11-29T17:31:42.6909893Z	wmic	ok
+2026-11-29T17:31:42.9255331Z	cim	ok
+2026-11-29T17:31:43.1287210Z	powershell encoded command	ok
+2026-11-29T17:31:43.4725913Z	event log queries	ok
+2026-11-29T17:31:43.8789275Z	admin share access	ok
+2026-11-29T17:31:43.9260594Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:31:44.7855952Z	winrm to localhost	ok
+2026-11-29T17:31:45.4109220Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:31:47.6192824Z	defender status	ok
+2026-11-29T17:31:47.7454681Z	lsass process lookup	ok
+2026-11-29T17:31:47.7454681Z	file maintenance	ok
+2026-11-29T17:32:08.3707206Z	inventory (cmd)	ok
+2026-11-29T17:32:10.3107140Z	inventory (powershell)	ok
+2026-11-29T17:32:10.5765857Z	wmic	ok
+2026-11-29T17:32:10.8109467Z	cim	ok
+2026-11-29T17:32:10.9988815Z	powershell encoded command	ok
+2026-11-29T17:32:11.3278327Z	event log queries	ok
+2026-11-29T17:32:11.7026780Z	admin share access	ok
+2026-11-29T17:32:11.7339206Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:32:12.5841656Z	winrm to localhost	ok
+2026-11-29T17:32:13.1467921Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:32:15.4010717Z	defender status	ok
+2026-11-29T17:32:15.5416929Z	lsass process lookup	ok
+2026-11-29T17:32:15.5416929Z	file maintenance	ok
+2026-11-29T17:32:36.1924063Z	inventory (cmd)	ok
+2026-11-29T17:32:38.1548282Z	inventory (powershell)	ok
+2026-11-29T17:32:38.4206281Z	wmic	ok
+2026-11-29T17:32:38.6395811Z	cim	ok
+2026-11-29T17:32:38.8273897Z	powershell encoded command	ok
+2026-11-29T17:32:39.1560738Z	event log queries	ok
+2026-11-29T17:32:39.5155537Z	admin share access	ok
+2026-11-29T17:32:39.5467929Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:32:40.3467754Z	winrm to localhost	ok
+2026-11-29T17:32:40.8001241Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:32:43.0551760Z	defender status	ok
+2026-11-29T17:32:43.1805118Z	lsass process lookup	ok
+2026-11-29T17:32:43.1805118Z	file maintenance	ok
+2026-11-29T17:33:03.8288260Z	inventory (cmd)	ok
+2026-11-29T17:33:05.7699352Z	inventory (powershell)	ok
+2026-11-29T17:33:06.0356815Z	wmic	ok
+2026-11-29T17:33:06.2550679Z	cim	ok
+2026-11-29T17:33:06.4323567Z	powershell encoded command	ok
+2026-11-29T17:33:06.7601434Z	event log queries	ok
+2026-11-29T17:33:07.1197275Z	admin share access	ok
+2026-11-29T17:33:07.1665630Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:33:07.9989241Z	winrm to localhost	ok
+2026-11-29T17:33:08.4522772Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:33:10.6786120Z	defender status	ok
+2026-11-29T17:33:10.8199301Z	lsass process lookup	ok
+2026-11-29T17:33:10.8199301Z	file maintenance	ok
+2026-11-29T17:33:31.4271926Z	inventory (cmd)	ok
+2026-11-29T17:33:33.3758396Z	inventory (powershell)	ok
+2026-11-29T17:33:33.6258761Z	wmic	ok
+2026-11-29T17:33:33.8446242Z	cim	ok
+2026-11-29T17:33:34.0327590Z	powershell encoded command	ok
+2026-11-29T17:33:34.3687493Z	event log queries	ok
+2026-11-29T17:33:34.7282752Z	admin share access	ok
+2026-11-29T17:33:34.7595190Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:33:35.6230747Z	winrm to localhost	ok
+2026-11-29T17:33:36.0804080Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:33:38.4076082Z	defender status	ok
+2026-11-29T17:33:38.5325600Z	lsass process lookup	ok
+2026-11-29T17:33:38.5482324Z	file maintenance	ok
+2026-11-29T17:33:59.1455535Z	inventory (cmd)	ok
+2026-11-29T17:34:01.0523434Z	inventory (powershell)	ok
+2026-11-29T17:34:01.3176153Z	wmic	ok
+2026-11-29T17:34:01.5364513Z	cim	ok
+2026-11-29T17:34:01.7306947Z	powershell encoded command	ok
+2026-11-29T17:34:02.0591013Z	event log queries	ok
+2026-11-29T17:34:02.4191937Z	admin share access	ok
+2026-11-29T17:34:02.4504110Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:34:03.3154499Z	winrm to localhost	ok
+2026-11-29T17:34:03.8940528Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:34:06.1335018Z	defender status	ok
+2026-11-29T17:34:06.2749402Z	lsass process lookup	ok
+2026-11-29T17:34:06.2749402Z	file maintenance	ok
+2026-11-29T17:34:26.9108283Z	inventory (cmd)	ok
+2026-11-29T17:34:28.8234686Z	inventory (powershell)	ok
+2026-11-29T17:34:29.0895962Z	wmic	ok
+2026-11-29T17:34:29.3174622Z	cim	ok
+2026-11-29T17:34:29.5116030Z	powershell encoded command	ok
+2026-11-29T17:34:29.8397190Z	event log queries	ok
+2026-11-29T17:34:30.1997213Z	admin share access	ok
+2026-11-29T17:34:30.2464866Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:34:31.1087712Z	winrm to localhost	ok
+2026-11-29T17:34:31.7185220Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:34:33.9763095Z	defender status	ok
+2026-11-29T17:34:34.1170909Z	lsass process lookup	ok
+2026-11-29T17:34:34.1170909Z	file maintenance	ok
+2026-11-29T17:34:54.8184489Z	inventory (cmd)	ok
+2026-11-29T17:34:56.7375835Z	inventory (powershell)	ok
+2026-11-29T17:34:56.9875876Z	wmic	ok
+2026-11-29T17:34:57.2220608Z	cim	ok
+2026-11-29T17:34:57.4019063Z	powershell encoded command	ok
+2026-11-29T17:34:57.7300042Z	event log queries	ok
+2026-11-29T17:34:58.0897434Z	admin share access	ok
+2026-11-29T17:34:58.1366305Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:34:58.9801344Z	winrm to localhost	ok
+2026-11-29T17:34:59.5742834Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:35:01.8119152Z	defender status	ok
+2026-11-29T17:35:01.9374622Z	lsass process lookup	ok
+2026-11-29T17:35:01.9374622Z	file maintenance	ok
+2026-11-29T17:35:22.5516445Z	inventory (cmd)	ok
+2026-11-29T17:35:24.4983070Z	inventory (powershell)	ok
+2026-11-29T17:35:24.7484685Z	wmic	ok
+2026-11-29T17:35:24.9672164Z	cim	ok
+2026-11-29T17:35:25.1691955Z	powershell encoded command	ok
+2026-11-29T17:35:25.4982733Z	event log queries	ok
+2026-11-29T17:35:25.8576235Z	admin share access	ok
+2026-11-29T17:35:25.9045015Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:35:26.7183261Z	winrm to localhost	ok
+2026-11-29T17:35:27.2966429Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:35:29.5298916Z	defender status	ok
+2026-11-29T17:35:29.6549551Z	lsass process lookup	ok
+2026-11-29T17:35:29.6549551Z	file maintenance	ok
+2026-11-29T17:35:50.3085551Z	inventory (cmd)	ok
+2026-11-29T17:35:52.2274468Z	inventory (powershell)	ok
+2026-11-29T17:35:52.5027658Z	wmic	ok
+2026-11-29T17:35:52.7218551Z	cim	ok
+2026-11-29T17:35:52.8939342Z	powershell encoded command	ok
+2026-11-29T17:35:53.2221797Z	event log queries	ok
+2026-11-29T17:35:53.5817740Z	admin share access	ok
+2026-11-29T17:35:53.6287601Z	remote SCM + schtasks on localhost	ok
+2026-11-29T17:35:54.4475109Z	winrm to localhost	ok
+2026-11-29T17:35:55.0387969Z	port checks	4 stderr/error record(s), first: localhost : This operation returned because the timeout period expired
+2026-11-29T17:35:57.2973789Z	defender status	ok
+2026-11-29T17:35:57.4229254Z	lsass process lookup	ok
+2026-11-29T17:35:57.4386214Z	file maintenance	ok
+2026-11-29T17:36:18.1086770Z	workload end	ok
