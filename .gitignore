@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Downloaded / derived data: never committed (third-party licences, incl. GPL-3.0).
+# Only the manifest and markdown reports under data/ are tracked.
+data/*
+!data/manifest.yml
+!data/*.md
+*.evtx
+*.zip
+*.jsonl
+*.db
+*.sqlite
+
+# Local tooling
+.claude/
+graphify-out/
+CLAUDE.local.md
+.env
+.env.*
