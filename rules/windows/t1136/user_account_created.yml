@@ -1,0 +1,23 @@
+title: User Account Created
+id: b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4
+status: experimental
+description: |
+  A local or domain user account was created. New accounts are a common persistence step; on
+  servers and workstations account creation should be rare and traceable to a change.
+  Data source: Security 4720 (User Account Management auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1136
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+  condition: selection
+falsepositives:
+  - Normal account provisioning by administrators or identity-management systems
+level: low
+provenance: original

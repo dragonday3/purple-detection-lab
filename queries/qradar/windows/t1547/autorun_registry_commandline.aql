@@ -1,0 +1,1 @@
+SELECT * FROM events WHERE devicetype=12 AND (LOWER(Command) LIKE '%\currentversion\run%' OR LOWER(Command) LIKE '%\currentversion\policies\explorer\run%' OR LOWER(Command) LIKE '%\currentversion\winlogon%') AND (LOWER(Command) LIKE '%reg add%' OR LOWER(Command) LIKE '%reg.exe add%' OR LOWER(Command) LIKE '%set-itemproperty%' OR LOWER(Command) LIKE '%new-itemproperty%')

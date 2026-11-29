@@ -1,0 +1,1 @@
+(CommandLine="*Set-MpPreference*" CommandLine="*-Disable*") OR CommandLine IN ("*Add-MpPreference -Exclusion*", "*Set-MpPreference -Exclusion*") OR (CommandLine="*\\Windows Defender*" CommandLine="*DisableAntiSpyware*") OR CommandLine IN ("*sc stop WinDefend*", "*sc config WinDefend*", "*Stop-Service WinDefend*")

@@ -1,0 +1,1 @@
+(registry.path:*\\SAM\\SAM\\Domains\\Account\\Users\\* AND registry.path:*\\F) AND (NOT process.executable.caseless:*\\lsass.exe)

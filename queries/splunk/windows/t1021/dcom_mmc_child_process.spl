@@ -1,0 +1,1 @@
+(ParentImage="*\\mmc.exe" ParentCommandLine="*-Embedding*") OR (ParentImage IN ("*\\excel.exe", "*\\outlook.exe") ParentCommandLine="*/automation -Embedding*") Image IN ("*\\cmd.exe", "*\\powershell.exe", "*\\pwsh.exe", "*\\mshta.exe", "*\\rundll32.exe", "*\\wscript.exe", "*\\cscript.exe")

@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where winlog.channel=="Security" and event.code=="4768" and winlog.event_data.PreAuthType=="0" and winlog.event_data.Status=="0x0" and not ends_with(winlog.event_data.TargetUserName, "$")

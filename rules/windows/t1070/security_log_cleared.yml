@@ -1,0 +1,22 @@
+title: Security Event Log Cleared
+id: f2561bd4-4940-4a49-91c3-0aeae711eb7a
+status: experimental
+description: |
+  The Security log was cleared. Attackers clear it to remove evidence of logons and process
+  creation; legitimate clearing is rare outside lab rebuilds. Data source: Security 1102.
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Planned log maintenance or image rebuilds
+level: high
+provenance: original

@@ -1,0 +1,38 @@
+title: Administrative Share Accessed From Remote Host
+id: 442e4768-426d-4ab2-bfb2-b0930c9febaf
+status: experimental
+description: |
+  A network logon session connects to a hidden administrative share (C$, ADMIN$ or another drive
+  share). Lateral movement tools copy payloads to these shares before remote execution. Loopback
+  connections are excluded because they cannot be lateral movement.
+  Data source: Security 5140/5145 (File Share / Detailed File Share auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.lateral-movement
+  - attack.t1021.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 5140
+      - 5145
+    ShareName|endswith:
+      - '\C$'
+      - '\ADMIN$'
+      - '\D$'
+      - '\E$'
+  filter_loopback:
+    IpAddress:
+      - '::1'
+      - '127.0.0.1'
+      - '-'
+  filter_machine:
+    SubjectUserName|endswith: '$'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Administrators and management tools (software deployment, backup) using admin shares
+level: medium
+provenance: original

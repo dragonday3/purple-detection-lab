@@ -1,0 +1,2 @@
+SecurityEvent
+| where (EventID == 4769 and TicketEncryptionType =~ "0x17" and Status =~ "0x0") and (not((ServiceName in~ ("krbtgt") or ServiceName endswith "$")))

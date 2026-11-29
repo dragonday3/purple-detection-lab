@@ -1,0 +1,33 @@
+title: Microsoft Defender Disabled Or Exclusion Added In PowerShell Script
+id: 52f0eeae-0135-49aa-a582-c1ea2bb2c9ba
+status: experimental
+description: |
+  Script block logging shows PowerShell turning off Defender protections, adding an exclusion,
+  or patching AMSI. Catches the same activity as the command-line rule when it is run inside a
+  script or an interactive session. Data source: PowerShell/Operational 4104.
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  mppref_disable:
+    ScriptBlockText|contains|all:
+      - 'Set-MpPreference'
+      - '-Disable'
+  mppref_exclusion:
+    ScriptBlockText|contains:
+      - 'Add-MpPreference -Exclusion'
+      - 'Set-MpPreference -Exclusion'
+  amsi:
+    ScriptBlockText|contains:
+      - 'amsiInitFailed'
+      - 'AmsiScanBuffer'
+  condition: 1 of them
+falsepositives:
+  - Build servers and developer machines where admins add exclusions for build folders
+level: high
+provenance: original

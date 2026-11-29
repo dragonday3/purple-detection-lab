@@ -1,0 +1,31 @@
+title: SAM Account Database Registry Opened By Unexpected Process
+id: 5f4fcebf-4e4c-4a6d-8fea-4648b17f27a2
+status: experimental
+description: |
+  A process other than LSASS and the service control manager opens the SAM\Domains\Account registry
+  key, where local password hashes are stored. Tools such as Mimikatz lsadump::sam, PowerDump and
+  secretsdump read it directly.
+  Data source: Security 4656/4663 (Registry auditing with a SACL on HKLM\SAM).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1003.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4656
+      - 4663
+    ObjectName|contains: '\REGISTRY\MACHINE\SAM\SAM\Domains\Account'
+  filter_system:
+    ProcessName|endswith:
+      - '\lsass.exe'
+      - '\services.exe'
+  condition: selection and not filter_system
+falsepositives:
+  - Backup software reading the SAM hive
+level: high
+provenance: original

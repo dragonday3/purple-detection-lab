@@ -1,0 +1,23 @@
+title: Windows Event Log Cleared (System, Application Or Other Channel)
+id: 8de7bd96-7076-458a-8493-f8ae67f9bd04
+status: experimental
+description: |
+  The Eventlog service reports that a log was cleared (wevtutil cl, Clear-EventLog, Event Viewer).
+  Covers every channel except Security, which logs 1102 instead. Data source: System 104.
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 104
+    Provider_Name: 'Microsoft-Windows-Eventlog'
+  condition: selection
+falsepositives:
+  - Administrators clearing noisy application logs
+level: medium
+provenance: original

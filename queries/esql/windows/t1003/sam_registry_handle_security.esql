@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where winlog.channel=="Security" and (event.code in ("4656", "4663")) and winlog.event_data.ObjectName like "*\\REGISTRY\\MACHINE\\SAM\\SAM\\Domains\\Account*" and not (ends_with(process.executable.caseless, "\\lsass.exe") or ends_with(process.executable.caseless, "\\services.exe"))

@@ -1,0 +1,44 @@
+title: Event Log Clearing Or File Timestamp Change Command
+id: 28859ddf-f2b6-4119-bf99-54283aee7aee
+status: experimental
+description: |
+  Command lines that remove evidence from the host: clearing event logs with wevtutil or PowerShell,
+  deleting the USN journal, or setting file timestamps from PowerShell (timestomping).
+  Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1070.001
+  - attack.t1070.006
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  wevtutil:
+    Image|endswith: '\wevtutil.exe'
+    CommandLine|contains:
+      - ' cl '
+      - ' clear-log '
+  powershell_clear:
+    CommandLine|contains:
+      - 'Clear-EventLog'
+      - 'Remove-EventLog'
+      - '.ClearLog('
+  usn:
+    CommandLine|contains|all:
+      - 'fsutil'
+      - 'usn'
+      - 'deletejournal'
+  timestomp:
+    CommandLine|contains:
+      - '.CreationTime ='
+      - '.LastWriteTime ='
+      - '.LastAccessTime ='
+      - '.CreationTime='
+      - '.LastWriteTime='
+  condition: 1 of them
+falsepositives:
+  - Administrators clearing logs during maintenance
+level: high
+provenance: original

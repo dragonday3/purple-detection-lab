@@ -1,0 +1,30 @@
+title: PowerShell Started With Encoded Command
+id: a0a281cf-b4ce-48fa-b1c5-37506a0d9146
+status: experimental
+description: |
+  powershell.exe or pwsh.exe launched with -EncodedCommand (or an abbreviation such as -enc / -ec),
+  which hides the script from simple command-line inspection. Common in loaders and post-exploitation
+  frameworks. Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  powershell:
+    - Image|endswith:
+        - '\powershell.exe'
+        - '\pwsh.exe'
+    - OriginalFileName:
+        - 'PowerShell.EXE'
+        - 'pwsh.dll'
+  encoded:
+    CommandLine|re|i: '\s[-/](e|ec|en|enc|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand)\s+[A-Za-z0-9+/=]{16,}'
+  condition: powershell and encoded
+falsepositives:
+  - Management agents and installers that pass scripts encoded to avoid quoting problems
+level: medium
+provenance: original

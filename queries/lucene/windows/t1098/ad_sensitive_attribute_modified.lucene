@@ -1,0 +1,1 @@
+winlog.channel:Security AND (event.code:5136 AND ((winlog.event_data.AttributeLDAPDisplayName:(servicePrincipalName OR msDS\-KeyCredentialLink OR msDS\-AllowedToActOnBehalfOfOtherIdentity OR msDS\-AllowedToDelegateTo OR sIDHistory OR scriptPath)) OR winlog.event_data.ObjectDN:*CN\=AdminSDHolder,CN\=System*))

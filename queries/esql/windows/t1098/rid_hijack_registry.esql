@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where registry.path like "*\\SAM\\SAM\\Domains\\Account\\Users\\*" and ends_with(registry.path, "\\F") and not ends_with(process.executable.caseless, "\\lsass.exe")

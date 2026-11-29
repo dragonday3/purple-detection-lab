@@ -1,0 +1,1 @@
+(process.executable.caseless:*\\sc.exe AND process.command_line:*binpath*) AND (process.command_line:(*\ create\ * OR *\ config\ *))

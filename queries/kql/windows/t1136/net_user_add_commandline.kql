@@ -1,0 +1,2 @@
+imProcessCreate
+| where ((TargetProcessName endswith "\\net.exe" or TargetProcessName endswith "\\net1.exe") and (TargetProcessCommandLine contains "user" and TargetProcessCommandLine contains "/add")) or (TargetProcessCommandLine contains "New-LocalUser" or TargetProcessCommandLine contains "New-ADUser")

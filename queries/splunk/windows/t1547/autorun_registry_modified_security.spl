@@ -1,0 +1,1 @@
+source="WinEventLog:Security" EventCode=4657 ObjectName IN ("*\\Microsoft\\Windows\\CurrentVersion\\Run*", "*\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run*") OR (ObjectName="*\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon" ObjectValueName IN ("Shell", "Userinit"))

@@ -1,0 +1,2 @@
+imProcessCreate
+| where (TargetProcessName endswith "\\sc.exe" and TargetProcessCommandLine contains "binpath") and (TargetProcessCommandLine contains " create " or TargetProcessCommandLine contains " config ")

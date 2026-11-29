@@ -1,0 +1,33 @@
+title: Autostart Registry Location Written From Command Line
+id: 4b0fd7a2-6c1e-4f43-9d55-3f0a2b8e7c61
+status: experimental
+description: |
+  reg.exe or PowerShell writes a value under a Run/RunOnce key or the Winlogon key, so a program
+  starts at boot or logon. Covers hosts that log process creation but not registry changes.
+  Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1547.001
+  - attack.t1547.004
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  key:
+    CommandLine|contains:
+      - '\CurrentVersion\Run'
+      - '\CurrentVersion\Policies\Explorer\Run'
+      - '\CurrentVersion\Winlogon'
+  write:
+    CommandLine|contains:
+      - 'reg add'
+      - 'reg.exe add'
+      - 'Set-ItemProperty'
+      - 'New-ItemProperty'
+  condition: key and write
+falsepositives:
+  - Software installers and login scripts registering programs to start at logon
+level: medium
+provenance: original

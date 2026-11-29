@@ -1,0 +1,42 @@
+title: Scheduled Task Created Or Updated With Shell Or Script Action
+id: ef35b0f2-7b2b-47a3-9356-2aecd12ba749
+status: experimental
+description: |
+  A scheduled task is registered or updated whose action runs a shell, script host or LOLBin, or a
+  binary in a user-writable directory. Attackers use tasks for persistence and for remote execution
+  (atexec), and update existing tasks to hide among legitimate ones.
+  Data source: Security 4698/4702 (Other Object Access Events auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  created:
+    EventID: 4698
+    TaskContent|contains: &action
+      - 'cmd.exe'
+      - 'cmd /c'
+      - 'powershell'
+      - 'pwsh'
+      - 'mshta'
+      - 'rundll32'
+      - 'regsvr32'
+      - 'wscript'
+      - 'cscript'
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+      - '\ProgramData\'
+  updated:
+    EventID: 4702
+    TaskContentNew|contains: *action
+  condition: created or updated
+falsepositives:
+  - Software installers and admins registering maintenance tasks that call scripts
+level: medium
+provenance: original

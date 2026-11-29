@@ -1,0 +1,25 @@
+title: File Created In A Startup Folder
+id: fa2934ce-f80b-4a28-a735-0287789f73cb
+status: experimental
+description: |
+  An executable, script or shortcut is written to a user or all-users Startup folder, so it runs at
+  the next logon. Also catches files dropped there over RDP drive redirection (mstsc / tsclient).
+  Data source: Sysmon 11 (file created).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  product: windows
+  category: file_event
+detection:
+  selection:
+    TargetFilename|contains: '\Start Menu\Programs\Startup\'
+  filter_desktop_ini:
+    TargetFilename|endswith: '\desktop.ini'
+  condition: selection and not filter_desktop_ini
+falsepositives:
+  - Installers adding a logon shortcut for their application
+level: medium
+provenance: original

@@ -1,0 +1,1 @@
+source="WinEventLog:Security" (EventCode=4719 AuditPolicyChanges IN ("*%%8448*", "*%%8450*", "*removed*")) OR EventCode=1100

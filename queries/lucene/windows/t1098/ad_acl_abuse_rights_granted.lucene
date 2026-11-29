@@ -1,0 +1,1 @@
+winlog.channel:Security AND (event.code:4662 AND ((winlog.event_data.ObjectType:*19195a5b\-6da0\-11d0\-afd3\-00c04fd930c9* AND (winlog.event_data.AccessMask:(0x40000 OR 0x80000))) OR (winlog.event_data.Properties:(*00299570\-246d\-11d0\-a768\-00aa006e0529* OR *f3a64788\-5306\-11d1\-a9c5\-0000f80367c1*))) AND (NOT user.name:*$))

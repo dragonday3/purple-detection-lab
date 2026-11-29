@@ -1,0 +1,25 @@
+title: Process Spawned By WinRM Remote Shell Host
+id: 284343f8-2db0-433e-866c-86dbb6b6fa0d
+status: experimental
+description: |
+  wsmprovhost.exe hosts PowerShell remoting / WinRM sessions on the target machine. Shells and
+  utilities started under it are commands run remotely (Invoke-Command, Enter-PSSession, evil-winrm).
+  Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.lateral-movement
+  - attack.t1021.006
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    ParentImage|endswith: '\wsmprovhost.exe'
+  filter_conhost:
+    Image|endswith: '\conhost.exe'
+  condition: selection and not filter_conhost
+falsepositives:
+  - Administrators and configuration-management tools that use PowerShell remoting
+level: medium
+provenance: original

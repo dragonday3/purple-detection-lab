@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where (ends_with(process.executable.caseless, "\\net.exe") or ends_with(process.executable.caseless, "\\net1.exe")) and process.command_line like "*user*" and process.command_line like "*/add*" or process.command_line like "*New-LocalUser*" or process.command_line like "*New-ADUser*"

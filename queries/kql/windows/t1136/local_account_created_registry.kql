@@ -1,0 +1,2 @@
+imRegistry
+| where RegistryKey endswith "\\SAM\\SAM\\Domains\\Account\\Users\\Names*"

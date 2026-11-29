@@ -1,0 +1,2 @@
+SecurityEvent
+| where ((EventID in~ ("5140", "5145")) and (ShareName endswith "\\C$" or ShareName endswith "\\ADMIN$" or ShareName endswith "\\D$" or ShareName endswith "\\E$")) and (not(((IpAddress in~ ("::1", "127.0.0.1", "-")) or SubjectUserName endswith "$")))

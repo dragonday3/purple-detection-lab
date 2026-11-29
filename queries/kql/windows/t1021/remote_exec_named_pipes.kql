@@ -1,0 +1,2 @@
+SecurityEvent
+| where (EventID == 5145 and ShareName endswith "\\IPC$" and (RelativeTargetName contains "PSEXESVC" or RelativeTargetName contains "RemCom" or RelativeTargetName contains "-stdin" or RelativeTargetName contains "-stdout" or RelativeTargetName contains "-stderr" or RelativeTargetName contains "svcctl" or RelativeTargetName contains "atsvc")) and (not((IpAddress in~ ("::1", "127.0.0.1"))))

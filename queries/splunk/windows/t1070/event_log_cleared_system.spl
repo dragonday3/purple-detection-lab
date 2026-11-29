@@ -1,0 +1,1 @@
+source="WinEventLog:System" EventCode=104 Provider_Name="Microsoft-Windows-Eventlog"

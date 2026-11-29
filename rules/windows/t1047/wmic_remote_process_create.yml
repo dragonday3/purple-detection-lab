@@ -1,0 +1,29 @@
+title: WMIC Process Creation Command
+id: e9087a3b-9576-43f4-87ba-845d4a5e7663
+status: experimental
+description: |
+  wmic.exe used with "process call create" to start a process, optionally on another host with
+  /node:. Attackers use it for remote execution and to break parent-child process lineage.
+  Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.execution
+  - attack.t1047
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains|all:
+      - 'process'
+      - 'call'
+      - 'create'
+  wmic:
+    - Image|endswith: '\wmic.exe'
+    - CommandLine|contains: 'wmic'
+  condition: selection and wmic
+falsepositives:
+  - Legacy admin scripts using wmic to start processes
+level: medium
+provenance: original

@@ -1,0 +1,43 @@
+title: Event Logging Or Defender Disabled Through Registry
+id: 85821585-c2ef-4dff-8586-76ec5b02e226
+status: experimental
+description: |
+  A registry write that stops or weakens logging or Defender: EventLog service start type, the MiniNt
+  key (which stops the Eventlog service from writing), 4688 command-line logging, PowerShell
+  script-block/module logging, or Defender's DisableAntiSpyware / real-time monitoring policies.
+  Data source: Sysmon 12/13 (registry events).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+  - attack.t1562.002
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  eventlog_start:
+    TargetObject|endswith: '\Services\EventLog\Start'
+  minint:
+    TargetObject|contains: '\Control\MiniNt'
+  logging_policy:
+    TargetObject|endswith:
+      - '\ProcessCreationIncludeCmdLine_Enabled'
+      - '\ScriptBlockLogging\EnableScriptBlockLogging'
+      - '\ModuleLogging\EnableModuleLogging'
+    Details: 'DWORD (0x00000000)'
+  defender:
+    TargetObject|endswith:
+      - '\Windows Defender\DisableAntiSpyware'
+      - '\Windows Defender\DisableAntiVirus'
+      - '\Real-Time Protection\DisableRealtimeMonitoring'
+      - '\Real-Time Protection\DisableBehaviorMonitoring'
+    Details: 'DWORD (0x00000001)'
+  filter_services:
+    TargetObject|endswith: '\Services\EventLog\Start'
+    Image|endswith: '\services.exe'
+  condition: (eventlog_start or minint or logging_policy or defender) and not filter_services
+falsepositives:
+  - Group Policy or hardening scripts that change these settings deliberately
+level: high
+provenance: original

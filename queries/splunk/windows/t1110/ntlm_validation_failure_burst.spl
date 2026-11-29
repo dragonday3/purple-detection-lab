@@ -1,0 +1,6 @@
+source="WinEventLog:Security" EventCode=4776 NOT Status="0x0"
+
+| bin _time span=5m
+| stats count as event_count by _time Workstation
+
+| search event_count >= 10

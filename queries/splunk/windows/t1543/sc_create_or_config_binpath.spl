@@ -1,0 +1,1 @@
+Image="*\\sc.exe" CommandLine="*binpath*" CommandLine IN ("* create *", "* config *")

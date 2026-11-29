@@ -1,0 +1,1 @@
+winlog.channel:Security AND (((event.code:(5140 OR 5145)) AND (winlog.event_data.ShareName:(*\\C$ OR *\\ADMIN$ OR *\\D$ OR *\\E$))) AND (NOT ((source.ip:(\:\:1 OR 127.0.0.1 OR \-)) OR user.name:*$)))

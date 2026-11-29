@@ -1,0 +1,2 @@
+imProcessCreate
+| where (TargetProcessCommandLine contains "\\CurrentVersion\\Run" or TargetProcessCommandLine contains "\\CurrentVersion\\Policies\\Explorer\\Run" or TargetProcessCommandLine contains "\\CurrentVersion\\Winlogon") and (TargetProcessCommandLine contains "reg add" or TargetProcessCommandLine contains "reg.exe add" or TargetProcessCommandLine contains "Set-ItemProperty" or TargetProcessCommandLine contains "New-ItemProperty")

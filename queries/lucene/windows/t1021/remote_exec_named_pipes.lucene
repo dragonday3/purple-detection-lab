@@ -1,0 +1,1 @@
+winlog.channel:Security AND ((event.code:5145 AND winlog.event_data.ShareName:*\\IPC$ AND (winlog.event_data.RelativeTargetName:(*PSEXESVC* OR *RemCom* OR *\-stdin* OR *\-stdout* OR *\-stderr* OR *svcctl* OR *atsvc*))) AND (NOT (source.ip:(\:\:1 OR 127.0.0.1))))

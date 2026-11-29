@@ -1,0 +1,38 @@
+title: Microsoft Defender Disabled Or Exclusion Added From Command Line
+id: 805c64f2-78c1-45f7-8615-318a9a2134a4
+status: experimental
+description: |
+  PowerShell Set-MpPreference / Add-MpPreference that turns off Defender protections or adds an
+  exclusion, or registry/service commands that disable Defender. Attackers do this before dropping
+  tools. Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  mppref_disable:
+    CommandLine|contains|all:
+      - 'Set-MpPreference'
+      - '-Disable'
+  mppref_exclusion:
+    CommandLine|contains:
+      - 'Add-MpPreference -Exclusion'
+      - 'Set-MpPreference -Exclusion'
+  registry:
+    CommandLine|contains|all:
+      - '\Windows Defender'
+      - 'DisableAntiSpyware'
+  service:
+    CommandLine|contains:
+      - 'sc stop WinDefend'
+      - 'sc config WinDefend'
+      - 'Stop-Service WinDefend'
+  condition: 1 of them
+falsepositives:
+  - Build servers and developer machines where admins add exclusions for build folders
+level: high
+provenance: original

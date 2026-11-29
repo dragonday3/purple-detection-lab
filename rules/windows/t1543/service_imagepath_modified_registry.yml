@@ -1,0 +1,33 @@
+title: Service ImagePath Changed By Process Other Than The Service Control Manager
+id: 6a05c03b-5263-4bdf-b98d-f5250803bd6c
+status: experimental
+description: |
+  A service's ImagePath is written directly in the registry by something other than services.exe
+  (which writes it for sc create/config) or Windows installers. Attackers repoint an existing
+  service to their payload, or register a service without the service API.
+  Data source: Sysmon 13 (registry value set).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1543.003
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|contains: '\CurrentControlSet\Services\'
+    TargetObject|endswith: '\ImagePath'
+  filter_system:
+    Image|endswith:
+      - '\services.exe'
+      - '\msiexec.exe'
+      - '\TrustedInstaller.exe'
+      - '\TiWorker.exe'
+      - '\poqexec.exe'
+  condition: selection and not filter_system
+falsepositives:
+  - Third-party installers and updaters that write service keys directly
+level: medium
+provenance: original

@@ -1,0 +1,1 @@
+((process.executable.caseless:(*\\net.exe OR *\\net1.exe)) AND (process.command_line:*user* AND process.command_line:*\/add*)) OR (process.command_line:(*New\-LocalUser* OR *New\-ADUser*))

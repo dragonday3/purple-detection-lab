@@ -1,0 +1,1 @@
+winlog.channel:Security AND ((event.code:4719 AND (winlog.event_data.AuditPolicyChanges:(*%%8448* OR *%%8450* OR *removed*))) OR event.code:1100)

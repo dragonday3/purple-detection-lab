@@ -1,0 +1,40 @@
+title: Event Logging Or Defender Disabled Through Registry (Security Audit)
+id: f8ea4a7b-5b43-47d7-abb0-f53b6ecf797b
+status: experimental
+description: |
+  Security-log view of registry changes that stop or weaken logging or Defender (EventLog service
+  start type, MiniNt key, command-line and script-block logging, Defender policies), for hosts with
+  registry auditing but no Sysmon. Data source: Security 4657 (Registry auditing with a SACL).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+  - attack.t1562.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4657
+  eventlog_start:
+    ObjectName|endswith: '\Services\EventLog'
+    ObjectValueName: 'Start'
+  minint:
+    ObjectName|contains: '\Control\MiniNt'
+  logging_policy:
+    ObjectValueName:
+      - 'ProcessCreationIncludeCmdLine_Enabled'
+      - 'EnableScriptBlockLogging'
+      - 'EnableModuleLogging'
+  defender:
+    ObjectValueName:
+      - 'DisableAntiSpyware'
+      - 'DisableAntiVirus'
+      - 'DisableRealtimeMonitoring'
+      - 'DisableBehaviorMonitoring'
+  condition: selection and (eventlog_start or minint or logging_policy or defender)
+falsepositives:
+  - Group Policy or hardening scripts that change these settings deliberately
+level: high
+provenance: original

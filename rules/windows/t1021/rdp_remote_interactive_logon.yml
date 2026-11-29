@@ -1,0 +1,24 @@
+title: Remote Desktop Logon (RemoteInteractive)
+id: 1834ceef-0234-4783-a0ae-55d1cf4a0ee1
+status: experimental
+description: |
+  A successful logon of type 10 (RemoteInteractive), i.e. an RDP session. On servers and
+  workstations where RDP is not normally used, this marks interactive lateral movement.
+  Data source: Security 4624 (Logon auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.lateral-movement
+  - attack.t1021.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 10
+  condition: selection
+falsepositives:
+  - Normal administrator RDP use; baseline per host and alert on new source/user pairs
+level: low
+provenance: original

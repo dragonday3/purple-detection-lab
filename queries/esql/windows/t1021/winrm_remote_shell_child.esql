@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where ends_with(process.parent.executable.caseless, "\\wsmprovhost.exe") and not ends_with(process.executable.caseless, "\\conhost.exe")

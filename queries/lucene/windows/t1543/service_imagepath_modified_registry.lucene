@@ -1,0 +1,1 @@
+(registry.path:*\\CurrentControlSet\\Services\\* AND registry.path:*\\ImagePath) AND (NOT (process.executable.caseless:(*\\services.exe OR *\\msiexec.exe OR *\\TrustedInstaller.exe OR *\\TiWorker.exe OR *\\poqexec.exe)))

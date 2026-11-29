@@ -1,0 +1,1 @@
+source="WinEventLog:Security" EventCode=4657 (ObjectName="*\\Services\\EventLog" ObjectValueName="Start") OR ObjectName="*\\Control\\MiniNt*" OR ObjectValueName IN ("ProcessCreationIncludeCmdLine_Enabled", "EnableScriptBlockLogging", "EnableModuleLogging") OR ObjectValueName IN ("DisableAntiSpyware", "DisableAntiVirus", "DisableRealtimeMonitoring", "DisableBehaviorMonitoring")

@@ -1,0 +1,1 @@
+ParentImage="*\\wsmprovhost.exe" NOT Image="*\\conhost.exe"

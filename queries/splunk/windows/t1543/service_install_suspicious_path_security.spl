@@ -1,0 +1,1 @@
+source="WinEventLog:Security" EventCode=4697 ServiceFileName IN ("*cmd.exe*", "*cmd /c*", "*%COMSPEC%*", "*powershell*", "*pwsh*", "*mshta*", "*rundll32*", "*regsvr32*", "*\\AppData\\*", "*\\Temp\\*", "*\\Users\\Public\\*", "*\\127.0.0.1\\*", "*ADMIN$*", "*PSEXESVC*", "*RemComSvc*")

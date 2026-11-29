@@ -1,0 +1,1 @@
+source="WinEventLog:Security" EventCode=4624 LogonType=10

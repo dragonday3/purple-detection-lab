@@ -1,0 +1,1 @@
+source="WinEventLog:Security" EventCode=4794 OR (EventCode=4724 NOT SubjectUserName="*$")

@@ -1,0 +1,2 @@
+imProcessCreate
+| where (ParentProcessName endswith "\\wsmprovhost.exe" or ActingProcessName endswith "\\wsmprovhost.exe") and (not(TargetProcessName endswith "\\conhost.exe"))

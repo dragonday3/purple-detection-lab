@@ -1,0 +1,1 @@
+winlog.channel:Security AND (event.code:4697 AND (winlog.event_data.ServiceFileName:(*cmd.exe* OR *cmd\ \/c* OR *%COMSPEC%* OR *powershell* OR *pwsh* OR *mshta* OR *rundll32* OR *regsvr32* OR *\\AppData\\* OR *\\Temp\\* OR *\\Users\\Public\\* OR *\\127.0.0.1\\* OR *ADMIN$* OR *PSEXESVC* OR *RemComSvc*)))

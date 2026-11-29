@@ -1,0 +1,47 @@
+title: LSASS Handle Requested With Memory Read Rights (Security Audit)
+id: dc5a6527-75ce-4469-a51e-33a904fdcc83
+status: experimental
+description: |
+  Object-access auditing records a handle request or access to the lsass.exe process with read
+  rights. This is the Security-log view of credential dumping from LSASS memory, for hosts without
+  Sysmon. Data source: Security 4656/4663 (Kernel Object auditing with a SACL on lsass).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4656
+      - 4663
+    ObjectName|endswith: '\lsass.exe'
+    AccessMask:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+      - '0x10'
+  filter_system:
+    ProcessName|endswith:
+      - '\System32\wininit.exe'
+      - '\System32\csrss.exe'
+      - '\System32\services.exe'
+      - '\System32\svchost.exe'
+      - '\System32\lsm.exe'
+      - '\System32\smss.exe'
+      - '\System32\wbem\WmiPrvSE.exe'
+      - '\System32\MRT.exe'
+  filter_defender:
+    ProcessName|startswith:
+      - 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+      - 'C:\Program Files\Windows Defender\'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Endpoint security products reading LSASS from non-system paths
+level: high
+provenance: original

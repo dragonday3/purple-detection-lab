@@ -1,0 +1,1 @@
+(process.command_line:(*\ kerberoast* OR *\ asreproast* OR *\ asktgt\ * OR *\ asktgs\ * OR *\ s4u\ * OR *\ golden\ * OR *\ silver\ * OR *\ ptt\ * OR *\ dump\ \/service\:krbtgt*)) OR (process.command_line:(*kerberos\:\:golden* OR *kerberos\:\:ptt* OR *kerberos\:\:list*)) OR (process.command_line:(*GetUserSPNs* OR *GetNPUsers* OR *ticketer.py* OR *getST.py*))

@@ -1,0 +1,42 @@
+title: Service Installed With Shell, Script Or Remote-Execution Binary Path (Security Audit)
+id: 3e1de09a-bbda-491b-b396-90823c85cca3
+status: experimental
+description: |
+  Security-log view of a new service whose file name runs a shell or script host, points at a
+  user-writable or admin-share location, or belongs to a remote execution tool.
+  Data source: Security 4697 (Security System Extension auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4697
+  path:
+    ServiceFileName|contains:
+      - 'cmd.exe'
+      - 'cmd /c'
+      - '%COMSPEC%'
+      - 'powershell'
+      - 'pwsh'
+      - 'mshta'
+      - 'rundll32'
+      - 'regsvr32'
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+      - '\\127.0.0.1\'
+      - 'ADMIN$'
+      - 'PSEXESVC'
+      - 'RemComSvc'
+  condition: selection and path
+falsepositives:
+  - Installers that register a temporary service from a temp directory
+  - Legitimate PsExec use
+level: high
+provenance: original

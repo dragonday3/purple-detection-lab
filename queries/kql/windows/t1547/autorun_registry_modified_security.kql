@@ -1,0 +1,2 @@
+SecurityEvent
+| where EventID == 4657 and ((ObjectName contains "\\Microsoft\\Windows\\CurrentVersion\\Run" or ObjectName contains "\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer\\Run") or (ObjectName endswith "\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon" and (ObjectValueName in~ ("Shell", "Userinit"))))

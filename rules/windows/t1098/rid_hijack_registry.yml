@@ -1,0 +1,27 @@
+title: Local Account F Value Modified (RID Hijacking)
+id: 6fe5ec52-5b3d-465b-ab8a-20b35b754159
+status: experimental
+description: |
+  A process other than LSASS writes the binary F value of a local account under
+  SAM\Domains\Account\Users. The F value holds the account's RID and flags; overwriting it (often on
+  the Guest account, RID 0x1F5) makes a low-privileged account log on as Administrator.
+  Data source: Sysmon 13 (registry value set).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|contains: '\SAM\SAM\Domains\Account\Users\'
+    TargetObject|endswith: '\F'
+  filter_lsass:
+    Image|endswith: '\lsass.exe'
+  condition: selection and not filter_lsass
+falsepositives:
+  - Unknown; only LSASS normally writes these values
+level: high
+provenance: original

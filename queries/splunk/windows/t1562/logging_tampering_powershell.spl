@@ -1,0 +1,1 @@
+(Payload="*EventLog*" Payload="*Disabled*") OR (Payload="*Stop-Service*" Payload="*EventLog*") OR Payload IN ("*\\Control\\MiniNt*", "*ProcessCreationIncludeCmdLine_Enabled*", "*EnableScriptBlockLogging*") OR (Payload="*Set-NetFirewallProfile*" Payload="*False*") OR (Payload="*Set-MpPreference*" Payload="*Disable*")

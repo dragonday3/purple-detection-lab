@@ -1,0 +1,1 @@
+winlog.channel:Security AND (((event.code:(4656 OR 4663)) AND winlog.event_data.ObjectName:*\\REGISTRY\\MACHINE\\SAM\\SAM\\Domains\\Account*) AND (NOT (process.executable.caseless:(*\\lsass.exe OR *\\services.exe))))

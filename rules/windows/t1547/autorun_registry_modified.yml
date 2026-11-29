@@ -1,0 +1,36 @@
+title: Autostart Registry Location Modified
+id: e6ea5bec-f440-45d4-a53c-df8db44ccf92
+status: experimental
+description: |
+  A value is written under a Run/RunOnce key, the Winlogon Shell/Userinit values, or the Startup
+  folder location in User Shell Folders, so a program starts at boot or logon.
+  Data source: Sysmon 13 (registry value set).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1547.001
+  - attack.t1547.004
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  run_keys:
+    TargetObject|contains:
+      - '\Microsoft\Windows\CurrentVersion\Run\'
+      - '\Microsoft\Windows\CurrentVersion\RunOnce\'
+      - '\Microsoft\Windows\CurrentVersion\RunOnceEx\'
+      - '\Microsoft\Windows\CurrentVersion\Policies\Explorer\Run\'
+  winlogon:
+    TargetObject|endswith:
+      - '\Microsoft\Windows NT\CurrentVersion\Winlogon\Shell'
+      - '\Microsoft\Windows NT\CurrentVersion\Winlogon\Userinit'
+      - '\Explorer\User Shell Folders\Startup'
+      - '\Explorer\User Shell Folders\Common Startup'
+  filter_delete:
+    Details: '(Empty)'
+  condition: (run_keys or winlogon) and not filter_delete
+falsepositives:
+  - Software installers and updaters registering themselves to start at logon
+level: medium
+provenance: original

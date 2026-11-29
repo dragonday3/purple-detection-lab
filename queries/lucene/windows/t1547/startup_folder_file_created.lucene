@@ -1,0 +1,1 @@
+file.path:*\\Start\ Menu\\Programs\\Startup\\* AND (NOT file.path:*\\desktop.ini)

@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where ends_with(process.executable.caseless, "\\sc.exe") and process.command_line like "*binpath*" and (process.command_line like "* create *" or process.command_line like "* config *")

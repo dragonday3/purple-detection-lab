@@ -1,0 +1,2 @@
+SecurityEvent
+| where (EventID == 4719 and (AuditPolicyChanges contains "%%8448" or AuditPolicyChanges contains "%%8450" or AuditPolicyChanges contains "removed")) or EventID == 1100

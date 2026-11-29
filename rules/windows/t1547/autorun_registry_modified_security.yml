@@ -1,0 +1,31 @@
+title: Autostart Registry Location Modified (Security Audit)
+id: f8ebf545-00d1-406b-9166-b0e6d7651781
+status: experimental
+description: |
+  Hosts without Sysmon: registry auditing records a value change (4657) under a Run/RunOnce key or
+  Winlogon Shell/Userinit. Data source: Security 4657 (Registry auditing with a SACL on the keys).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1547.001
+  - attack.t1547.004
+logsource:
+  product: windows
+  service: security
+detection:
+  audit:
+    EventID: 4657
+  audit_key:
+    - ObjectName|contains:
+        - '\Microsoft\Windows\CurrentVersion\Run'
+        - '\Microsoft\Windows\CurrentVersion\Policies\Explorer\Run'
+    - ObjectName|endswith: '\Microsoft\Windows NT\CurrentVersion\Winlogon'
+      ObjectValueName:
+        - 'Shell'
+        - 'Userinit'
+  condition: audit and audit_key
+falsepositives:
+  - Software installers registering themselves to start at logon
+level: medium
+provenance: original

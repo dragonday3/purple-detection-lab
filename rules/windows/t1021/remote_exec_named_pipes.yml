@@ -1,0 +1,38 @@
+title: Remote Execution Tool Named Pipe Opened Over SMB
+id: bc8be6d4-6889-4395-96d8-2ed8ba67c06e
+status: experimental
+description: |
+  A remote client opens, over IPC$, a named pipe used by remote execution tools: PsExec (PSEXESVC
+  and its -stdin/-stdout/-stderr pipes), RemCom, and the service-control and task-scheduler RPC
+  pipes used by smbexec/atexec-style tooling. Loopback access is excluded.
+  Data source: Security 5145 (Detailed File Share auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.lateral-movement
+  - attack.t1021.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5145
+    ShareName|endswith: '\IPC$'
+    RelativeTargetName|contains:
+      - 'PSEXESVC'
+      - 'RemCom'
+      - '-stdin'
+      - '-stdout'
+      - '-stderr'
+      - 'svcctl'
+      - 'atsvc'
+  filter_loopback:
+    IpAddress:
+      - '::1'
+      - '127.0.0.1'
+  condition: selection and not filter_loopback
+falsepositives:
+  - Remote service or task management by administrators (sc \\host, schtasks /s host)
+  - Legitimate PsExec use by IT staff
+level: medium
+provenance: original

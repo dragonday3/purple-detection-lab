@@ -1,0 +1,1 @@
+winlog.channel:Security AND (event.code:4794 OR (event.code:4724 AND (NOT user.name:*$)))

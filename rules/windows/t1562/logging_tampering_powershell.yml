@@ -1,0 +1,44 @@
+title: Event Logging, Firewall Or Defender Disabled In PowerShell (Module Logging)
+id: 99044d74-3e77-4d05-82e4-598b6bcd681a
+status: experimental
+description: |
+  PowerShell module logging records cmdlets that disable the EventLog service, stop event logging
+  through the MiniNt key, turn off command-line or script-block logging, disable firewall profiles,
+  or disable Defender. Catches tampering done from PowerShell sessions and C2 agents that never
+  start a separate process. Data source: PowerShell/Operational 4103 (module logging).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1562.001
+  - attack.t1562.002
+logsource:
+  product: windows
+  category: ps_module
+detection:
+  eventlog_service:
+    Payload|contains|all:
+      - 'EventLog'
+      - 'Disabled'
+  eventlog_stop:
+    Payload|contains|all:
+      - 'Stop-Service'
+      - 'EventLog'
+  registry:
+    Payload|contains:
+      - '\Control\MiniNt'
+      - 'ProcessCreationIncludeCmdLine_Enabled'
+      - 'EnableScriptBlockLogging'
+  firewall:
+    Payload|contains|all:
+      - 'Set-NetFirewallProfile'
+      - 'False'
+  defender:
+    Payload|contains|all:
+      - 'Set-MpPreference'
+      - 'Disable'
+  condition: 1 of them
+falsepositives:
+  - Administrative scripts managing logging, firewall or Defender settings
+level: high
+provenance: original

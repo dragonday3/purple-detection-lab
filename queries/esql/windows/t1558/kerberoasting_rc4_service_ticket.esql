@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where winlog.channel=="Security" and event.code=="4769" and winlog.event_data.TicketEncryptionType=="0x17" and winlog.event_data.Status=="0x0" and not (ends_with(service.name, "$") or service.name=="krbtgt")

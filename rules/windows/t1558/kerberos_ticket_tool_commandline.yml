@@ -1,0 +1,43 @@
+title: Kerberos Ticket Attack Tool On Command Line
+id: d4e34440-8e17-4bd8-934c-f36e731e073c
+status: experimental
+description: |
+  Command lines of tools that request, forge or pass Kerberos tickets: Rubeus verbs, Mimikatz
+  kerberos:: commands (golden/silver tickets, pass-the-ticket) and Impacket ticket scripts.
+  Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1558
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  rubeus:
+    CommandLine|contains:
+      - ' kerberoast'
+      - ' asreproast'
+      - ' asktgt '
+      - ' asktgs '
+      - ' s4u '
+      - ' golden '
+      - ' silver '
+      - ' ptt '
+      - ' dump /service:krbtgt'
+  mimikatz:
+    CommandLine|contains:
+      - 'kerberos::golden'
+      - 'kerberos::ptt'
+      - 'kerberos::list'
+  impacket:
+    CommandLine|contains:
+      - 'GetUserSPNs'
+      - 'GetNPUsers'
+      - 'ticketer.py'
+      - 'getST.py'
+  condition: 1 of them
+falsepositives:
+  - Red-team and penetration-testing exercises
+level: high
+provenance: original

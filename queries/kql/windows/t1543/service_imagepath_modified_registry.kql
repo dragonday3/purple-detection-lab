@@ -1,0 +1,2 @@
+imRegistry
+| where (RegistryKey endswith "\\CurrentControlSet\\Services*" and RegistryKey endswith "\\ImagePath") and (not((ActingProcessName endswith "\\services.exe" or ActingProcessName endswith "\\msiexec.exe" or ActingProcessName endswith "\\TrustedInstaller.exe" or ActingProcessName endswith "\\TiWorker.exe" or ActingProcessName endswith "\\poqexec.exe")))

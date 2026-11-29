@@ -1,0 +1,30 @@
+title: Service Created Or Reconfigured With Sc.exe
+id: 2a7b14d7-48bc-48c3-9dca-2d356ac64373
+status: experimental
+description: |
+  sc.exe used to create a service or change an existing service's binary path. Changing binPath of
+  an existing service is a quiet way to get code running as SYSTEM; creating a service on a remote
+  host (sc \\host create) is lateral movement.
+  Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1543.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  sc:
+    Image|endswith: '\sc.exe'
+    CommandLine|contains: 'binpath'
+  verb:
+    CommandLine|contains:
+      - ' create '
+      - ' config '
+  condition: sc and verb
+falsepositives:
+  - Software installers and administrators registering services from scripts
+level: medium
+provenance: original

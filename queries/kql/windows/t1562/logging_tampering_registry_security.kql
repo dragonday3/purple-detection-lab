@@ -1,0 +1,2 @@
+imRegistry
+| where ((RegistryKey endswith "\\Services\\EventLog" and RegistryValue =~ "Start") or RegistryKey contains "\\Control\\MiniNt" or (RegistryValue in~ ("ProcessCreationIncludeCmdLine_Enabled", "EnableScriptBlockLogging", "EnableModuleLogging")) or (RegistryValue in~ ("DisableAntiSpyware", "DisableAntiVirus", "DisableRealtimeMonitoring", "DisableBehaviorMonitoring")))

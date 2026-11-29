@@ -1,0 +1,29 @@
+title: User Account Created With Name Ending In Dollar Sign
+id: 0d8ed7ae-f64c-465e-9488-390be8da3398
+status: experimental
+description: |
+  A user account (4720) whose name ends with $, which hides it from "net user" output and makes it
+  look like a computer account, or a computer account (4741) created by a non-computer account,
+  which is how attackers create machine accounts for RBCD or relay attacks.
+  Data source: Security 4720/4741 (User and Computer Account Management auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1136
+logsource:
+  product: windows
+  service: security
+detection:
+  hidden_user:
+    EventID: 4720
+    TargetUserName|endswith: '$'
+  computer_by_user:
+    EventID: 4741
+  filter_machine_creator:
+    SubjectUserName|endswith: '$'
+  condition: hidden_user or (computer_by_user and not filter_machine_creator)
+falsepositives:
+  - Help-desk staff joining computers to the domain with their own account (4741)
+level: high
+provenance: original

@@ -1,0 +1,36 @@
+title: Sensitive Active Directory Attribute Or AdminSDHolder Modified
+id: b306bcfd-f184-4d56-ba73-9831f46d6779
+status: experimental
+description: |
+  A directory change writes an attribute that attackers abuse to keep or gain access: SPNs (to make
+  an account Kerberoastable), shadow credentials (msDS-KeyCredentialLink), resource-based or
+  constrained delegation, SID history, logon scripts, or any change to the AdminSDHolder object,
+  whose ACL is copied onto protected admin accounts.
+  Data source: Security 5136 on domain controllers (Directory Service Changes auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+  attribute:
+    AttributeLDAPDisplayName:
+      - 'servicePrincipalName'
+      - 'msDS-KeyCredentialLink'
+      - 'msDS-AllowedToActOnBehalfOfOtherIdentity'
+      - 'msDS-AllowedToDelegateTo'
+      - 'sIDHistory'
+      - 'scriptPath'
+  adminsdholder:
+    ObjectDN|contains: 'CN=AdminSDHolder,CN=System'
+  condition: selection and (attribute or adminsdholder)
+falsepositives:
+  - Service account provisioning that sets SPNs
+  - Windows Hello for Business key registration (msDS-KeyCredentialLink written by the device or ADFS/Entra service)
+level: medium
+provenance: original

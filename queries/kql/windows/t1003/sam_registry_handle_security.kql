@@ -1,0 +1,2 @@
+imRegistry
+| where RegistryKey contains "\\REGISTRY\\MACHINE\\SAM\\SAM\\Domains\\Account" and (not((ActingProcessName endswith "\\lsass.exe" or ActingProcessName endswith "\\services.exe")))

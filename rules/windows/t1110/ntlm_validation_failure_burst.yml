@@ -1,0 +1,44 @@
+title: NTLM Credential Validation Failure
+id: 7bea400a-d228-4e9f-94be-04ec6dd5b3b0
+name: windows_ntlm_validation_failure
+status: experimental
+description: Base rule for the NTLM brute-force correlation below; not an alert on its own.
+author: dragonday3
+date: 2026-11-29
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4776
+  filter_success:
+    Status: '0x0'
+  condition: selection and not filter_success
+level: informational
+provenance: original
+---
+title: Burst Of NTLM Credential Validation Failures From One Workstation
+id: 32eeb391-1b23-4010-9750-1f8151ed41f5
+status: experimental
+description: |
+  Ten or more failed NTLM credential validations (4776 with a non-zero status) reported for the same
+  source workstation within five minutes: password guessing over NTLM (SMB, RDP with NLA, OWA).
+  Data source: Security 4776 (Credential Validation auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1110
+correlation:
+  type: event_count
+  rules:
+    - windows_ntlm_validation_failure
+  group-by:
+    - Workstation
+  timespan: 5m
+  condition:
+    gte: 10
+falsepositives:
+  - Misconfigured services retrying stale credentials
+level: medium
+provenance: original

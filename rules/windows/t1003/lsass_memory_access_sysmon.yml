@@ -1,0 +1,48 @@
+title: LSASS Memory Read Access By Non-System Process
+id: c74371e4-ad5c-4f5b-a006-ae34e9bac3e7
+status: experimental
+description: |
+  A process opens lsass.exe with access rights that allow reading its memory (PROCESS_VM_READ
+  combined with query rights, or full access). Credential dumpers such as Mimikatz, procdump and
+  comsvcs MiniDump need this access to extract credentials. Data source: Sysmon event 10.
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+      - '0x1f3fff'
+      - '0x1f1fff'
+  # Only named system processes that open LSASS routinely; powershell.exe, rundll32.exe and
+  # taskmgr.exe also live in System32 and are common dumping hosts, so the folder is not excluded.
+  filter_system:
+    SourceImage|endswith:
+      - '\System32\wininit.exe'
+      - '\System32\csrss.exe'
+      - '\System32\services.exe'
+      - '\System32\svchost.exe'
+      - '\System32\lsm.exe'
+      - '\System32\smss.exe'
+      - '\System32\wbem\WmiPrvSE.exe'
+      - '\System32\MRT.exe'
+  filter_defender:
+    SourceImage|startswith:
+      - 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+      - 'C:\Program Files\Windows Defender\'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Security and backup agents installed outside the filtered system paths
+  - Performance and crash-dump tooling run by administrators
+level: high
+provenance: original

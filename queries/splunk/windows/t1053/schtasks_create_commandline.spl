@@ -1,0 +1,1 @@
+Image="*\\schtasks.exe" CommandLine="*/create*" CommandLine IN ("*/ru system*", "*/ru \"system\"*", "*/ru \"NT AUTHORITY\\SYSTEM\"*", "* /s *") OR (CommandLine="*/tr*" CommandLine IN ("*cmd*", "*powershell*", "*mshta*", "*rundll32*", "*regsvr32*", "*wscript*", "*cscript*", "*\\AppData\\*", "*\\Temp\\*", "*\\Users\\Public\\*", "*\\ProgramData\\*"))

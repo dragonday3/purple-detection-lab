@@ -1,0 +1,1 @@
+CommandLine IN ("* kerberoast*", "* asreproast*", "* asktgt *", "* asktgs *", "* s4u *", "* golden *", "* silver *", "* ptt *", "* dump /service:krbtgt*") OR CommandLine IN ("*kerberos::golden*", "*kerberos::ptt*", "*kerberos::list*") OR CommandLine IN ("*GetUserSPNs*", "*GetNPUsers*", "*ticketer.py*", "*getST.py*")

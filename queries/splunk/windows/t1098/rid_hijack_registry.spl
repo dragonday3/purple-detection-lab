@@ -1,0 +1,1 @@
+TargetObject="*\\SAM\\SAM\\Domains\\Account\\Users\\*" TargetObject="*\\F" NOT Image="*\\lsass.exe"

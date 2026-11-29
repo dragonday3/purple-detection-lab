@@ -1,10 +1,11 @@
 evtx==0.15.0
-pySigma==1.5.1
+luqum==1.0.0
 pySigma-backend-elasticsearch==2.1.1
 pySigma-backend-kusto==1.0.1
 pysigma-backend-splunk==2.1.0
 pySigma-backend-sqlite==2.0.0
 pysigma-pipeline-sysmon==2.0.0
 pysigma-pipeline-windows==2.0.1
+pySigma==1.5.1
 PyYAML==6.0.4
 sigma-cli==3.1.0

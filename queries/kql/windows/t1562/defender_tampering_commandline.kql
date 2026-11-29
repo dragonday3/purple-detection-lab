@@ -1,0 +1,2 @@
+imProcessCreate
+| where (TargetProcessCommandLine contains "Set-MpPreference" and TargetProcessCommandLine contains "-Disable") or (TargetProcessCommandLine contains "Add-MpPreference -Exclusion" or TargetProcessCommandLine contains "Set-MpPreference -Exclusion") or (TargetProcessCommandLine contains "\\Windows Defender" and TargetProcessCommandLine contains "DisableAntiSpyware") or (TargetProcessCommandLine contains "sc stop WinDefend" or TargetProcessCommandLine contains "sc config WinDefend" or TargetProcessCommandLine contains "Stop-Service WinDefend")

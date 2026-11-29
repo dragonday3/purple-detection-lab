@@ -1,0 +1,1 @@
+(process.command_line:*Set\-MpPreference* AND process.command_line:*\-Disable*) OR (process.command_line:(*Add\-MpPreference\ \-Exclusion* OR *Set\-MpPreference\ \-Exclusion*)) OR (process.command_line:*\\Windows\ Defender* AND process.command_line:*DisableAntiSpyware*) OR (process.command_line:(*sc\ stop\ WinDefend* OR *sc\ config\ WinDefend* OR *Stop\-Service\ WinDefend*))

@@ -1,0 +1,44 @@
+title: Kerberos Pre-Authentication Failure
+id: fc769585-2b7b-475f-9ce7-41e7ee0d82ae
+name: windows_kerberos_preauth_failure
+status: experimental
+description: Base rule for the Kerberos brute-force correlation below; not an alert on its own.
+author: dragonday3
+date: 2026-11-29
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4771
+    Status: '0x18'
+  condition: selection
+level: informational
+provenance: original
+---
+title: Burst Of Kerberos Pre-Authentication Failures (Password Spraying)
+id: 7ef21578-8df3-4adc-9a09-b5803a5ac8cd
+status: experimental
+description: |
+  Ten or more Kerberos pre-authentication failures with a bad password (4771, status 0x18) from the
+  same client address within five minutes: password guessing or spraying against domain accounts
+  over Kerberos, which does not produce 4625 on the DC.
+  Data source: Security 4771 on domain controllers (Kerberos Authentication Service auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1110
+correlation:
+  type: event_count
+  rules:
+    - windows_kerberos_preauth_failure
+  group-by:
+    - IpAddress
+  timespan: 5m
+  condition:
+    gte: 10
+falsepositives:
+  - Devices with cached old passwords after a password change
+level: medium
+provenance: original

@@ -1,0 +1,1 @@
+source="WinEventLog:Security" EventCode IN (4656, 4663) ObjectName="*\\REGISTRY\\MACHINE\\SAM\\SAM\\Domains\\Account*" NOT (ProcessName IN ("*\\lsass.exe", "*\\services.exe"))

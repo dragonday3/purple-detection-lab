@@ -1,0 +1,1 @@
+CommandLine IN ("*\\CurrentVersion\\Run*", "*\\CurrentVersion\\Policies\\Explorer\\Run*", "*\\CurrentVersion\\Winlogon*") CommandLine IN ("*reg add*", "*reg.exe add*", "*Set-ItemProperty*", "*New-ItemProperty*")

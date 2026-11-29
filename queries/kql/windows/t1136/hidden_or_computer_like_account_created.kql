@@ -1,0 +1,2 @@
+SecurityEvent
+| where (EventID == 4720 and TargetUserName endswith "$") or (EventID == 4741 and (not(SubjectUserName endswith "$")))

@@ -1,0 +1,30 @@
+title: Audit Policy Changed Or Event Logging Service Shut Down
+id: fcf01015-4ac4-4427-84a3-f8df1d4310af
+status: experimental
+description: |
+  The system audit policy was changed with a success or failure setting removed (4719), or the
+  event logging service shut down (1100). Attackers disable auditing to hide later actions.
+  Data source: Security 4719 (Audit Policy Change auditing) and 1100.
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.defense-evasion
+  - attack.t1562.002
+logsource:
+  product: windows
+  service: security
+detection:
+  policy_removed:
+    EventID: 4719
+    AuditPolicyChanges|contains:
+      - '%%8448'
+      - '%%8450'
+      - 'removed'
+  shutdown:
+    EventID: 1100
+  condition: policy_removed or shutdown
+falsepositives:
+  - Planned audit-policy changes pushed by Group Policy
+  - Host shutdown (1100 is also written on a normal shutdown)
+level: medium
+provenance: original

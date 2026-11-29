@@ -1,0 +1,1 @@
+(process.command_line:(*\\CurrentVersion\\Run* OR *\\CurrentVersion\\Policies\\Explorer\\Run* OR *\\CurrentVersion\\Winlogon*)) AND (process.command_line:(*reg\ add* OR *reg.exe\ add* OR *Set\-ItemProperty* OR *New\-ItemProperty*))

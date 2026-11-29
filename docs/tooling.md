@@ -57,3 +57,25 @@ Searched OTRF Security-Datasets and splunk/attack_data (commit `8c0e2c6d63546264
 normal captures: none found (splunk/attack_data has honeypot and suspicious-behaviour sets only, stored
 in git LFS). Until a benign Windows set exists, Windows alerts on other-technique files are reported as
 "cross-technique alerts", never as false positives.
+
+## Evaluator (`scripts/evaluate.py`, Phase 3)
+
+- Two conversion passes per rule with the pySigma sqlite backend, as pre-registered:
+  `sysmon` + `windows-logsources`, and `windows-audit` + `windows-logsources`. A rule fires on a file
+  when either pass matches an event.
+- Columns are declared `NUMERIC COLLATE NOCASE`:
+  - NOCASE makes `=` case-insensitive, as Sigma requires (LIKE already is).
+  - NUMERIC makes `EventID=4688` match whether a source stored 4688 or "4688". The same holds for
+    rule values written as numbers or strings.
+  - Integers outside SQLite's 64-bit range (e.g. the `Keywords` bitmask) are stored as text.
+- `REGEXP` uses Python `re.search`, so regex is case-sensitive unless the rule asks for `|i`.
+- Correlation rules (event_count) run through the backend's correlation SQL, which reads a
+  `timestamp` column; `timestamp` is set from `_time`.
+- An index on EventID cut a dev run from about 12 to 3.4 minutes (50 rules, 217 labelled dev files).
+- Fields a rule references but a file lacks are added as empty columns.
+
+## Lint
+
+`sigma check -x attacktag`: pySigma 1.5.1 bundles ATT&CK v19 data, which no longer has
+defense-evasion or T1070/T1562 (they were renumbered). The project uses pre-v19 IDs (PREREG
+section 3), so `scripts/check_metadata.py` checks tag format and the 13-technique scope instead.

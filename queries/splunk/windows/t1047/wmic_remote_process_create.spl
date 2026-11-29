@@ -1,0 +1,1 @@
+CommandLine="*process*" CommandLine="*call*" CommandLine="*create*" Image="*\\wmic.exe" OR CommandLine="*wmic*"

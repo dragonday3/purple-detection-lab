@@ -1,0 +1,48 @@
+title: Scheduled Task Created Via Schtasks As SYSTEM, On Remote Host Or With Script Action
+id: 152213c9-120a-4e85-b5c9-5cfb0181ac7c
+status: experimental
+description: |
+  schtasks.exe /create with a task that runs as SYSTEM, is created on another host (/s), or whose
+  action (/tr) starts a shell, script host, LOLBin or a binary in a user-writable folder. Common in
+  persistence, privilege escalation and lateral movement.
+  Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.execution
+  - attack.t1053.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  create:
+    Image|endswith: '\schtasks.exe'
+    CommandLine|contains: '/create'
+  option:
+    CommandLine|contains:
+      - '/ru system'
+      - '/ru "system"'
+      - '/ru "NT AUTHORITY\SYSTEM"'
+      - ' /s '
+  action:
+    CommandLine|contains|all:
+      - '/tr'
+  action_target:
+    CommandLine|contains:
+      - 'cmd'
+      - 'powershell'
+      - 'mshta'
+      - 'rundll32'
+      - 'regsvr32'
+      - 'wscript'
+      - 'cscript'
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+      - '\ProgramData\'
+  condition: create and (option or (action and action_target))
+falsepositives:
+  - Administrators deploying maintenance tasks as SYSTEM
+level: medium
+provenance: original

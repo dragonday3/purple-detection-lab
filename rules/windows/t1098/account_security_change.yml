@@ -1,0 +1,28 @@
+title: DSRM Password Set Or Account Password Reset By Another User
+id: bc5aa12a-76ed-4024-9f11-3a2037ae6bfb
+status: experimental
+description: |
+  The Directory Services Restore Mode administrator password was set (a persistence backdoor on
+  domain controllers), or an account's password was reset by a different account, which attackers
+  with reset rights use to take over accounts.
+  Data source: Security 4794 and 4724 (User Account Management auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  dsrm:
+    EventID: 4794
+  reset:
+    EventID: 4724
+  filter_machine:
+    SubjectUserName|endswith: '$'
+  condition: dsrm or (reset and not filter_machine)
+falsepositives:
+  - Helpdesk password resets (4724); restrict to privileged target accounts in production
+level: medium
+provenance: original

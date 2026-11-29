@@ -1,0 +1,42 @@
+title: Service Installed With Shell, Script Or Remote-Execution Binary Path
+id: 37156c58-86c3-49b9-a281-acb65d20542e
+status: experimental
+description: |
+  A new service whose binary path runs a shell or script host, points at a user-writable or
+  admin-share location, or matches the random-name pattern of remote execution tools (PsExec,
+  Impacket smbexec/psexec, Metasploit). Data source: System 7045 (Service Control Manager).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  path:
+    ImagePath|contains:
+      - 'cmd.exe'
+      - 'cmd /c'
+      - '%COMSPEC%'
+      - 'powershell'
+      - 'pwsh'
+      - 'mshta'
+      - 'rundll32'
+      - 'regsvr32'
+      - '\AppData\'
+      - '\Temp\'
+      - '\Users\Public\'
+      - '\\127.0.0.1\'
+      - 'ADMIN$'
+      - 'PSEXESVC'
+      - 'RemComSvc'
+  condition: selection and path
+falsepositives:
+  - Installers that register a temporary service from a temp directory
+  - Legitimate PsExec use
+level: high
+provenance: original

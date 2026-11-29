@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where file.path like "*\\Start Menu\\Programs\\Startup\\*" and not ends_with(file.path, "\\desktop.ini")

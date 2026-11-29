@@ -1,0 +1,2 @@
+imProcessCreate
+| where (ParentProcessName endswith "\\WmiPrvSE.exe" or ActingProcessName endswith "\\WmiPrvSE.exe") and (TargetProcessName endswith "\\cmd.exe" or TargetProcessName endswith "\\powershell.exe" or TargetProcessName endswith "\\pwsh.exe" or TargetProcessName endswith "\\mshta.exe" or TargetProcessName endswith "\\rundll32.exe" or TargetProcessName endswith "\\regsvr32.exe" or TargetProcessName endswith "\\wscript.exe" or TargetProcessName endswith "\\cscript.exe" or TargetProcessName endswith "\\certutil.exe")

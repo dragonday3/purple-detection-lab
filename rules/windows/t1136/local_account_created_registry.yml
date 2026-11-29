@@ -1,0 +1,23 @@
+title: Local Account Created (SAM Registry Key)
+id: b6445a71-ce29-49ba-81ec-00c8e09a65b7
+status: experimental
+description: |
+  A new key under SAM\Domains\Account\Users\Names means a local account was created; the key name is
+  the account name. Gives account creation on hosts that run Sysmon but do not audit account
+  management. Data source: Sysmon 12 (registry key created).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: windows
+  category: registry_add
+detection:
+  selection:
+    TargetObject|contains: '\SAM\SAM\Domains\Account\Users\Names\'
+  condition: selection
+falsepositives:
+  - Legitimate local account creation by administrators
+level: low
+provenance: original

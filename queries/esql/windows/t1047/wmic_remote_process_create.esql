@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where process.command_line like "*process*" and process.command_line like "*call*" and process.command_line like "*create*" and (ends_with(process.executable.caseless, "\\wmic.exe") or process.command_line like "*wmic*")

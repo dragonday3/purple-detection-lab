@@ -1,0 +1,1 @@
+source="WinEventLog:Security" EventCode=5136 AttributeLDAPDisplayName IN ("servicePrincipalName", "msDS-KeyCredentialLink", "msDS-AllowedToActOnBehalfOfOtherIdentity", "msDS-AllowedToDelegateTo", "sIDHistory", "scriptPath") OR ObjectDN="*CN=AdminSDHolder,CN=System*"

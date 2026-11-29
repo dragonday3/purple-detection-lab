@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where winlog.channel=="System" and event.code=="104" and winlog.provider_name=="Microsoft-Windows-Eventlog"

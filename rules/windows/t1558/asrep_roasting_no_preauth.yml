@@ -1,0 +1,27 @@
+title: Kerberos TGT Issued Without Pre-Authentication (AS-REP Roasting)
+id: 70911191-fc9f-4b1e-86f5-31fc8fc4d3b4
+status: experimental
+description: |
+  A ticket-granting ticket is issued for an account with pre-authentication disabled
+  (PreAuthType 0). Attackers request these to crack the encrypted part offline (AS-REP roasting).
+  Data source: Security 4768 on domain controllers (Kerberos Authentication Service auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1558.004
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4768
+    PreAuthType: 0
+    Status: '0x0'
+  filter_machine:
+    TargetUserName|endswith: '$'
+  condition: selection and not filter_machine
+falsepositives:
+  - Accounts that legitimately have pre-authentication disabled for old clients
+level: medium
+provenance: original

@@ -1,0 +1,41 @@
+title: Failed Logon
+id: 66391c62-9a43-43ef-81ba-a9549a7809bf
+name: windows_failed_logon
+status: experimental
+description: Base rule for the brute-force correlation below; not an alert on its own.
+author: dragonday3
+date: 2026-11-29
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4625
+  condition: selection
+level: informational
+provenance: original
+---
+title: Burst Of Failed Logons From One Source (Brute Force / Password Spraying)
+id: 088b1114-0d87-4ee7-aff8-1e0302add8c8
+status: experimental
+description: |
+  Ten or more failed logons (4625) from the same source address within five minutes: password
+  guessing against one account or spraying across many. Data source: Security 4625 (Logon auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1110
+correlation:
+  type: event_count
+  rules:
+    - windows_failed_logon
+  group-by:
+    - IpAddress
+  timespan: 5m
+  condition:
+    gte: 10
+falsepositives:
+  - A service or mapped drive retrying with an expired password
+level: medium
+provenance: original

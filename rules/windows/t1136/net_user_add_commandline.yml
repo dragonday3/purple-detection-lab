@@ -1,0 +1,32 @@
+title: Account Created With Net User Or New-LocalUser
+id: 7d8d5417-a9d7-4494-aadb-08481a4b333d
+status: experimental
+description: |
+  An account is created from the command line with "net user ... /add" or PowerShell New-LocalUser /
+  New-ADUser. Shows who created the account and how, which 4720 does not.
+  Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  net:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+    CommandLine|contains|all:
+      - 'user'
+      - '/add'
+  powershell:
+    CommandLine|contains:
+      - 'New-LocalUser'
+      - 'New-ADUser'
+  condition: net or powershell
+falsepositives:
+  - Administrators creating accounts by script
+level: medium
+provenance: original

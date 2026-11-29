@@ -1,0 +1,1 @@
+(Image="*\\wevtutil.exe" CommandLine IN ("* cl *", "* clear-log *")) OR CommandLine IN ("*Clear-EventLog*", "*Remove-EventLog*", "*.ClearLog(*") OR (CommandLine="*fsutil*" CommandLine="*usn*" CommandLine="*deletejournal*") OR CommandLine IN ("*.CreationTime =*", "*.LastWriteTime =*", "*.LastAccessTime =*", "*.CreationTime=*", "*.LastWriteTime=*")

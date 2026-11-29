@@ -1,0 +1,39 @@
+title: Shell Spawned By DCOM-Activated Application
+id: 9a085a91-3b77-4403-af25-e4f7c1a795f0
+status: experimental
+description: |
+  A command shell or script host started by an application that was launched through DCOM
+  (mmc.exe via MMC20.Application, excel.exe via Excel.Application, or explorer.exe via
+  ShellWindows/ShellBrowserWindow with -Embedding). This is DCOM lateral movement.
+  Data source: process creation (Sysmon 1 or Security 4688).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.lateral-movement
+  - attack.t1021.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent_mmc:
+    ParentImage|endswith: '\mmc.exe'
+    ParentCommandLine|contains: '-Embedding'
+  parent_office:
+    ParentImage|endswith:
+      - '\excel.exe'
+      - '\outlook.exe'
+    ParentCommandLine|contains: '/automation -Embedding'
+  child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\mshta.exe'
+      - '\rundll32.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+  condition: (parent_mmc or parent_office) and child
+falsepositives:
+  - MMC snap-ins or Office automation that launch scripts by design
+level: high
+provenance: original

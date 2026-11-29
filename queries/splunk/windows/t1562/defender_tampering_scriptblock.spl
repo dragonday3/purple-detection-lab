@@ -1,0 +1,1 @@
+(ScriptBlockText="*Set-MpPreference*" ScriptBlockText="*-Disable*") OR ScriptBlockText IN ("*Add-MpPreference -Exclusion*", "*Set-MpPreference -Exclusion*") OR ScriptBlockText IN ("*amsiInitFailed*", "*AmsiScanBuffer*")

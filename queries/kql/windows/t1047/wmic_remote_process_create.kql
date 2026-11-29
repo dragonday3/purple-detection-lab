@@ -1,0 +1,2 @@
+imProcessCreate
+| where (TargetProcessCommandLine contains "process" and TargetProcessCommandLine contains "call" and TargetProcessCommandLine contains "create") and (TargetProcessName endswith "\\wmic.exe" or TargetProcessCommandLine contains "wmic")

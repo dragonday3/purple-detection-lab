@@ -1,0 +1,32 @@
+title: Directory Replication Requested By Non-Computer Account (DCSync)
+id: d841daf2-1dfa-41ab-99e0-f3848ecd3bc7
+status: experimental
+description: |
+  An operation on the domain object uses the directory replication extended rights
+  (DS-Replication-Get-Changes, -Get-Changes-All, -Get-Changes-In-Filtered-Set). Domain controllers
+  replicate with computer accounts (names ending in $); a user account doing so is the DCSync
+  technique used to pull password hashes. Data source: Security 4662 on domain controllers
+  (Directory Service Access auditing).
+author: dragonday3
+date: 2026-11-29
+tags:
+  - attack.credential-access
+  - attack.t1003.006
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4662
+    Properties|contains:
+      - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+      - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+      - '89e95b76-444d-4c62-991a-0facbeda640c'
+  filter_machine:
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_machine
+falsepositives:
+  - Azure AD Connect / Entra Connect sync accounts (MSOL_*), which legitimately replicate
+  - Other directory sync products using a user service account
+level: high
+provenance: original

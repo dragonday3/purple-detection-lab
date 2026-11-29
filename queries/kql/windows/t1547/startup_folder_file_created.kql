@@ -1,0 +1,2 @@
+imFileEvent
+| where TargetFileName contains "\\Start Menu\\Programs\\Startup\\" and (not(TargetFileName endswith "\\desktop.ini"))
