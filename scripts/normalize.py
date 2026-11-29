@@ -49,15 +49,17 @@ def _eid(v):
         return v
 
 
-def _merge(out: dict, data: dict, prefix: str = ""):
-    """EventData fields go in flat; nested UserData keeps a dotted prefix only when a name would collide."""
+def _merge(out: dict, data: dict, parent: str = "Data"):
+    """Flatten EventData/UserData into `out`. Nested dicts are flattened by leaf name; on a name
+    collision the first value wins (System fields are set first). Unnamed <Data> values, which
+    the parser emits as '#text', are stored under the parent element's name (usually 'Data')."""
     for k, v in data.items():
         if k == "#attributes":
             continue
         if isinstance(v, dict):
-            _merge(out, v, prefix)
+            _merge(out, v, k)
         else:
-            out.setdefault(prefix + k, v if not isinstance(v, list) else json.dumps(v))
+            out.setdefault(parent if k == "#text" else k, v if not isinstance(v, list) else json.dumps(v))
 
 
 def otrf_events(zpath: Path):
@@ -102,15 +104,21 @@ def main():
             dest = WORK / rel.with_name(rel.name + ".jsonl")
             dest.parent.mkdir(parents=True, exist_ok=True)
             events = evtx_events(src) if src.suffix.lower() == ".evtx" else otrf_events(src)
+            part = dest.with_name(dest.name + ".part")
             try:
-                with open(dest, "w", encoding="utf-8") as out:
+                n = 0
+                with open(part, "w", encoding="utf-8") as out:
                     for e in events:
                         e["_file"] = rel.as_posix()
                         out.write(json.dumps(e, default=str) + "\n")
-                        n_events += 1
+                        n += 1
+                part.replace(dest)  # only complete files reach data/work
                 n_files += 1
+                n_events += n
             except Exception as exc:  # corrupt sample: record and move on, never silently
                 errors += 1
+                part.unlink(missing_ok=True)
+                dest.unlink(missing_ok=True)
                 print(f"ERROR {rel}: {exc}", file=sys.stderr)
     print(f"normalised {n_files} files, {n_events} events, {errors} errors ({', '.join(roles)})")
     sys.exit(1 if errors else 0)

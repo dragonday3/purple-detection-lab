@@ -7,6 +7,7 @@ Files land in data/raw/<role>/<source>/<repo path>. Nothing under data/raw is co
 """
 import argparse
 import hashlib
+import http.client
 import json
 import sys
 import time
@@ -55,7 +56,11 @@ def get(url: str, tries: int = 8) -> bytes:
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 return r.read()
-        except (urllib.error.URLError, ConnectionError, TimeoutError):
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or i == tries - 1:  # 4xx will not fix itself
+                raise
+            time.sleep(min(2 ** i, 10))
+        except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError):
             if i == tries - 1:
                 raise
             time.sleep(min(2 ** i, 10))
@@ -69,15 +74,22 @@ def local_path(name: str, src: dict, path: str) -> Path:
     return RAW / src["role"] / name / path
 
 
-def download(name: str, src: dict, path: str) -> str:
-    """Download one file (unless present) and return its sha256."""
+def download(name: str, src: dict, path: str, git_sha: str = None) -> str:
+    """Download one file (unless present) and return its sha256.
+
+    With git_sha (pin mode), the bytes must match the git blob hash GitHub reports for
+    that path at the pinned commit, so the manifest's sha256 is verified against the source.
+    """
     dest = local_path(name, src, path)
     if not dest.exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_name(dest.name + ".part")
         tmp.write_bytes(get(raw_url(src, path)))
         tmp.replace(dest)
-    return hashlib.sha256(dest.read_bytes()).hexdigest()
+    data = dest.read_bytes()
+    if git_sha and hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != git_sha:
+        raise SystemExit(f"{name}:{path} does not match the git blob at the pinned commit; delete it and re-run")
+    return hashlib.sha256(data).hexdigest()
 
 
 def pin() -> None:
@@ -88,7 +100,7 @@ def pin() -> None:
             sys.exit(f"{name}: git tree truncated, cannot pin")
         blobs = sorted((t for t in tree["tree"] if t["type"] == "blob" and src["include"](t["path"])), key=lambda t: t["path"])
         with ThreadPoolExecutor(4) as ex:
-            hashes = list(ex.map(lambda t: download(name, src, t["path"]), blobs))
+            hashes = list(ex.map(lambda t: download(name, src, t["path"], t["sha"]), blobs))
         manifest["sources"][name] = {
             "repo": src["repo"],
             "commit": src["commit"],
@@ -108,10 +120,11 @@ def fetch() -> None:
         src = {**SOURCES[name], "commit": m["commit"], "role": m["role"]}
         with ThreadPoolExecutor(4) as ex:
             hashes = list(ex.map(lambda f: download(name, src, f["path"]), m["files"]))
-        bad += [f["path"] for f, h in zip(m["files"], hashes) if h != f["sha256"]]
-        print(f"{name}: {len(m['files'])} files ok" if not bad else f"{name}: checked")
+        mismatched = [f"{name}:{f['path']}" for f, h in zip(m["files"], hashes) if h != f["sha256"]]
+        print(f"{name}: {len(m['files']) - len(mismatched)}/{len(m['files'])} files ok")
+        bad += mismatched
     if bad:
-        sys.exit("sha256 mismatch:\n  " + "\n  ".join(bad))
+        sys.exit("sha256 mismatch (delete these local files under data/raw and re-run):\n  " + "\n  ".join(bad))
 
 
 if __name__ == "__main__":

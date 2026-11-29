@@ -71,7 +71,6 @@ otrf,dev,datasets/atomic/windows/execution/host/cmd_sharpview_pcre_net.zip,T1059
 otrf,dev,datasets/atomic/windows/execution/host/empire_launcher_vbs.zip,T1059.005,source_metadata
 otrf,dev,datasets/atomic/windows/execution/host/psh_powershell_httplistener.zip,T1059.001,source_metadata
 otrf,dev,datasets/atomic/windows/execution/host/psh_python_webserver.zip,T1059,source_metadata
-otrf,dev,datasets/atomic/windows/lateral_movement/host/aadinternals_export_adfsdatabaseconfig_remotely.zip,T0000,source_metadata
 otrf,dev,datasets/atomic/windows/lateral_movement/host/covenant_copy_smb_CreateRequest.zip,T1021.002,source_metadata
 otrf,dev,datasets/atomic/windows/lateral_movement/host/covenant_dcom_executeexcel4macro_allowed.zip,T1021.003,source_metadata
 otrf,dev,datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip,T1021.003,source_metadata

@@ -62,20 +62,29 @@ def heldout_technique(path: str):
 
 
 def otrf_labels(files):
-    """Map each OTRF host zip to the ATT&CK techniques in its _metadata YAML (matched on file stem)."""
-    stem = lambda p: Path(p).name.split(".")[0]
-    zips = {stem(f["path"]): f["path"] for f in files if f["path"].endswith(".zip") and "/host/" in f["path"]}
+    """Map each OTRF host zip to the ATT&CK techniques in its _metadata YAML.
+
+    Matched on the repo path without extension (metadata links say .tar.gz, the tree has .zip);
+    the same file name exists under more than one tactic folder, so the stem alone is not unique.
+    Returns (labels, unlabelled zip paths).
+    """
+    key = lambda p: p[p.index("datasets/"):].split(".")[0] if "datasets/" in p else None
+    zips = {key(f["path"]): f["path"] for f in files if f["path"].endswith(".zip") and "/host/" in f["path"]}
     out = collections.defaultdict(set)
     for f in files:
         if not f["path"].endswith(".yaml"):
             continue
         meta = yaml.safe_load((RAW / "dev" / "otrf" / f["path"]).read_text(encoding="utf-8"))
-        techs = {(m["technique"] + (f".{m['sub-technique']}" if m.get("sub-technique") else "")) for m in meta.get("attack_mappings") or [] if m.get("technique")}
+        techs = {
+            m["technique"] + (f".{m['sub-technique']}" if m.get("sub-technique") else "")
+            for m in meta.get("attack_mappings") or []
+            if re.fullmatch(r"T\d{4}", str(m.get("technique"))) and m["technique"] != "T0000"
+        }
         for link in meta.get("files") or []:
-            z = zips.get(stem(link.get("link", "")))
-            if z:
+            z = zips.get(key(link.get("link", "")))
+            if z and techs:
                 out[z] |= techs
-    return out
+    return out, sorted(set(zips.values()) - set(out))
 
 
 def event_keys(path: Path) -> set:
@@ -96,7 +105,8 @@ def event_keys(path: Path) -> set:
 def main():
     manifest = yaml.safe_load((DATA / "manifest.yml").read_text(encoding="utf-8"))["sources"]
     rows = []
-    for t_path, techs in sorted(otrf_labels(manifest["otrf"]["files"]).items()):
+    otrf, unlabelled_otrf = otrf_labels(manifest["otrf"]["files"])
+    for t_path, techs in sorted(otrf.items()):
         rows += [("otrf", "dev", t_path, t, "source_metadata") for t in sorted(techs)]
     for f in manifest["evtx-attack-samples"]["files"]:
         name = Path(f["path"]).name.lower()
@@ -109,8 +119,8 @@ def main():
         else:
             unlabelled_heldout.append(f["path"])
 
-    # Leakage: dev vs held-out by sha256, then same file name or same size for a manual look.
-    dev = [(s, f) for s in ("otrf", "evtx-attack-samples") for f in manifest[s]["files"]]
+    # Leakage: dev vs held-out by sha256 and file name, then event-level overlap (below).
+    dev = [(s, f) for s in ("otrf", "evtx-attack-samples") for f in manifest[s]["files"] if f["path"].endswith((".zip", ".evtx"))]
     held = manifest["evtx-to-mitre"]["files"]
     dev_hash = {f["sha256"]: (s, f["path"]) for s, f in dev}
     dev_name = collections.defaultdict(list)
@@ -159,6 +169,8 @@ def main():
         c = count[t]
         both = "yes" if (c["otrf"] + c["evtx-attack-samples"]) and c["evtx-to-mitre"] else ""
         lines.append(f"| {t} | {c['otrf'] or ''} | {c['evtx-attack-samples'] or ''} | {c['evtx-to-mitre'] or ''} | {both} |")
+    lines += ["", f"OTRF host zips with no metadata technique label (not used for dev labels): {len(unlabelled_otrf)}", ""]
+    lines += [f"- `{p}`" for p in unlabelled_otrf]
     lines += ["", f"Held-out files dropped for leakage (see leakage_report.md): {len(dropped)}"]
     lines += ["", f"Held-out files with no technique folder (excluded from held-out scoring): {len(unlabelled_heldout)}", ""]
     lines += [f"- `{p}`" for p in unlabelled_heldout]
@@ -174,9 +186,11 @@ def main():
         f"- Held-out files: {len(held)}; dev files: {len(dev)}",
         f"- Identical content (sha256) in both: **{len(same_hash)}** (dropped from held-out scoring)",
         f"- Same file name: {len(same_name)} (manual look)",
-        f"- Sharing >= 1 event record with dev EVTX (Computer, SystemTime, EventRecordID, EventID): **{len(overlap)}** (dropped from held-out scoring)",
+        f"- Sharing >= 1 event record with dev EVTX (Computer, SystemTime, EventRecordID, EventID): **{len(overlap)}** (dropped)",
+        f"- Total held-out files dropped from scoring (union of the two checks): **{len(dropped)}**",
         "- Byte size is not compared: every EVTX file is 4096 + k*65536 bytes, so equal sizes carry no signal.",
-        "- OTRF (JSON in zip, different lab and schema) is covered by the sha256 check only.",
+        "- OTRF is not checked against held-out at event level: it is JSON in zip from a different lab, so its",
+        "  sha256 cannot match an EVTX file and its records use a different schema.",
         "",
         "## Identical sha256",
         *([f"- `{h}` = `{d[0]}:{d[1]}`" for h, d in same_hash] or ["- none"]),

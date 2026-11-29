@@ -7,7 +7,6 @@ for the candidate techniques in SAMPLES_PATTERNS, so its dev counts for other te
 
 | Technique | otrf (dev) | evtx-attack-samples (dev) | evtx-to-mitre (held-out) | dev+held-out |
 |---|---|---|---|---|
-| T0000 | 1 |  |  |  |
 | T1003 | 18 | 16 | 19 | yes |
 | T1012 | 1 |  |  |  |
 | T1016 |  |  | 5 |  |
@@ -70,6 +69,17 @@ for the candidate techniques in SAMPLES_PATTERNS, so its dev counts for other te
 | T1572 |  |  | 1 |  |
 | T1574 | 1 |  | 8 | yes |
 | T1649 |  |  | 5 |  |
+
+OTRF host zips with no metadata technique label (not used for dev labels): 8
+
+- `datasets/atomic/windows/credential_access/host/cmd_dumping_ntds_dit_file_volume_shadow_copy.zip`
+- `datasets/atomic/windows/credential_access/host/empire_mimikatz_lsadump_inject_protected_mode.zip`
+- `datasets/atomic/windows/defense_evasion/host/cmd_process_herpaderping_mimiexplorer.zip`
+- `datasets/atomic/windows/defense_evasion/host/empire_wmic_add_user_backdoor.zip`
+- `datasets/atomic/windows/lateral_movement/host/aadinternals_export_adfsdatabaseconfig_remotely.zip`
+- `datasets/atomic/windows/lateral_movement/host/covenant_com_wsman_automation.zip`
+- `datasets/atomic/windows/lateral_movement/host/covenant_dcom_executeexcel4macro_blocked.zip`
+- `datasets/atomic/windows/lateral_movement/host/covenant_psremoting_grunt.zip`
 
 Held-out files dropped for leakage (see leakage_report.md): 1
 
