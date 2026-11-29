@@ -1,0 +1,21 @@
+# Smoke-test fixture only: proves each backend converts. Not a detection rule,
+# not evaluated, technique (T1033) is outside the pre-registered list.
+title: Smoke Test - Whoami Execution
+id: 00000000-0000-4000-8000-000000000001
+status: test
+description: Fixture used to check that every pySigma backend converts a basic rule.
+author: dragonday3
+date: 2026-11-29
+tags:
+    - attack.discovery
+    - attack.t1033
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\whoami.exe'
+    condition: selection
+falsepositives:
+    - Admin activity
+level: low
