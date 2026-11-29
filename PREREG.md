@@ -78,9 +78,22 @@ Techniques with both dev and held-out data that are not selected, and why:
 
 Held-out files outside scoring:
 - the 1 leakage drop above;
-- 14 files with no technique folder, listed in `data/availability.md`: Antivirus/ and
-  EVTX_full_APT_attack_steps/ multi-technique captures, plus one file at tactic level. They are
-  not run.
+- 14 files with no technique folder (Antivirus/ and EVTX_full_APT_attack_steps/ multi-technique
+  captures, plus one file at tactic level). They are not run:
+  - `Antivirus/ID1116-1117-Defender threat detected.evtx`
+  - `Antivirus/ID1151-Defender health status.evtx`
+  - `EVTX_full_APT_attack_steps/ID11,13,17,18-PSexec as system execution.evtx`
+  - `EVTX_full_APT_attack_steps/ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx`
+  - `EVTX_full_APT_attack_steps/ID4674,5142-Mimikatz print spool privileges requested.evtx`
+  - `EVTX_full_APT_attack_steps/ID4674,6416 New external device connected (PrintNightmare).evtx`
+  - `EVTX_full_APT_attack_steps/ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx`
+  - `EVTX_full_APT_attack_steps/ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx`
+  - `EVTX_full_APT_attack_steps/ID4720,4698-Fortinet APT group abuse on Windows.evtx`
+  - `EVTX_full_APT_attack_steps/ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx`
+  - `EVTX_full_APT_attack_steps/ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx`
+  - `EVTX_full_APT_attack_steps/ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx`
+  - `EVTX_full_APT_attack_steps/ID5145-4624-DonPAPI full extraction.evtx`
+  - `TA0008-Lateral Movement/WSUS Remote Code Execution (CVE-2025-59287 filtered.evtx`
 
 The other 118 labelled held-out files (other techniques) are run only to count cross-technique
 alerts (section 5).
@@ -92,6 +105,9 @@ alerts (section 5).
 - Every rule carries:
   - an ATT&CK tag, description, falsepositives, level and logsource;
   - `provenance: original | adapted`.
+- **Tag rule.** A rule's ATT&CK technique tags name only the technique its detection logic
+  targets, and at most two parent techniques per rule. Tags are frozen with the rule commit used
+  for the registered run. The results report tags per rule for our rules and for SigmaHQ.
 - An **adapted** rule is derived from a specific SigmaHQ rule. It keeps:
   - the original author;
   - a `related:` entry with the SigmaHQ rule id (type `derived`);
@@ -111,6 +127,8 @@ alerts (section 5).
 - A pass that fails to convert is recorded. A rule that fails in both passes counts as "not
   converted" and is listed; it never fires.
 - The same pipeline is applied, unchanged, to the SigmaHQ baseline.
+- Checked before writing this: converting one rule with `sysmon` and
+  `windows-audit` together gives `EventID=4688 AND (EventID=1 AND ...)`.
 
 ## 5. Metrics
 
@@ -139,14 +157,15 @@ rule's ATT&CK tags has the same parent technique as the label.
     positives** and no FP rate is computed from them: attack captures often contain several
     techniques.
 - **Benign false positives:** every event a rule matches in the benign CI-runner baseline
-  (section 6). Reported as:
-  - matched events per rule;
+  (section 6), inside the fixed window defined there. Reported as:
+  - distinct matched events per rule (the union of pass A and pass B, so one event counts once);
   - the number of rules with at least one match;
-  - the baseline's duration.
+  - the window's duration.
 
   These are the only numbers called false positives for Windows.
-- **Dev metrics:** the same detection rate and cross-technique counts on dev. Reported as dev
-  numbers, never as generalisation.
+- **Dev metrics:** the same detection rate and cross-technique counts on dev, counted per
+  (file, label) pair because some dev files carry more than one label. Reported as dev numbers,
+  never as generalisation.
 - **Conversion:** per backend, the number of rules that convert.
   - Splunk SPL, QRadar AQL and ES|QL are "converted".
   - KQL and Lucene are "syntax-validated" only once a parser runs in CI.
@@ -163,34 +182,75 @@ following are committed with this file, before any rule:
   - Sysmon with `baseline/windows/sysmon-config.xml`;
   - the audit policy;
   - process command-line logging;
-  - PowerShell script-block and module logging;
+  - Windows PowerShell 5.1 script-block and module logging (the workload runs under 5.1, so its
+    own commands are logged);
   - log sizes;
 - `baseline/windows/workload.ps1`.
 
 The workload is about 10 minutes of scripted admin activity and deliberately includes
-attack-like admin actions:
-- PowerShell, including one benign `-EncodedCommand`;
+attack-like admin actions.
+
+Once, at the start:
+- WinRM enable;
+- local user create, add to and remove from a group, delete;
 - scheduled task create/run/delete;
 - service create/delete;
-- local user create/delete;
-- wmic and CIM, including WMI process create;
 - Run-key add/remove;
 - a Defender exclusion add/remove;
-- localhost "lateral" checks: admin shares, WinRM, remote SCM and schtasks against localhost.
+- WMI process create.
+
+Repeated in a loop, roughly every 1–2 minutes, until 10 minutes have passed:
+- inventory commands (whoami, net, systeminfo, tasklist, Get-Process and others);
+- wmic and CIM queries;
+- a benign PowerShell `-EncodedCommand`;
+- event-log queries;
+- localhost "lateral" checks: admin shares, WinRM, remote SCM and schtasks against localhost;
+- Defender status and an lsass process lookup.
+
+`workload.log` records each step's UTC time and any error, so actions that failed on the runner
+are visible.
 
 Label: **"synthetic CI-runner baseline (server, scripted admin workload, ~10 min)"**. It is
 small, scripted, server-only and has no real user. It measures noise from common admin actions,
 not production FP rates.
 
-Logging limits, fixed here:
-- Sysmon logs every event type except ImageLoad (7), which is off for volume, so rules on ImageLoad get no benign coverage;
-- every audit subcategory is enabled except Filtering Platform Packet Drop and Filtering Platform Connection (events 5152-5159), off for volume.
+Logging limits, fixed here. Rules on event types that are not logged get no benign coverage, and
+the results say so.
+- Sysmon logs every type in `sysmon-config.xml`. Not logged:
+  - ImageLoad (7), for volume;
+  - FileDelete (23), because it archives files (FileDeleteDetected, 26, is logged instead);
+  - ClipboardChange (24);
+  - FileBlockExecutable (27) and FileBlockShredding (28), because they block actions;
+  - FileExecutableDetected (29).
+- Every audit subcategory is enabled except Filtering Platform Packet Drop and Filtering Platform
+  Connection (events 5152–5159), off for volume.
+
+Fixed window: only events with a timestamp from `logging_enabled_utc` to `exported_utc` (both
+recorded in the run's `env.txt`) are evaluated. That excludes:
+- older history in the image's logs;
+- the logging setup itself, including the Sysmon service install.
+
+Background runner activity inside the window counts as benign. The window's length is the
+reported duration.
+
+Public IP rule, fixed here. The runner talks to GitHub and Azure endpoints, so the logs will
+contain public IPs. The committed artifact is not the raw EVTX:
+- It is the normalised JSONL, gzipped, produced by a committed redaction script.
+- The script maps each distinct public IPv4 address, consistently, to an address in the
+  documentation ranges 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 (762 addresses), and each
+  public IPv6 address to 2001:db8::/32. If there are more than 762 distinct public IPv4 addresses,
+  the script stops and the deviation is disclosed.
+- Private, loopback, link-local and multicast addresses are kept, so "public vs private" logic in
+  rules behaves the same.
+- Hostnames are not redacted. They are cloud-provider and runner names, not personal data.
+- Only rules that key on a specific public IP behave differently, and none of ours will.
 
 Procedure:
 1. Run the workflow once, after this file is pushed.
-2. Check the exported EVTX for public IPs and hostnames that are not the runner's own.
-3. Commit the EVTX, or attach it as a release asset, with its sha256 in `data/manifest.yml`
-   before any rule is written.
+2. Normalise and redact.
+3. Commit the redacted JSONL with the raw EVTX sha256 values (from the run's `sha256.txt`) and the
+   JSONL's sha256 in `data/manifest.yml`, before any rule is written. The raw EVTX stays only in
+   the workflow artifact, which expires after 7 days.
 4. Evaluate on that fixed file.
 
 If the workflow is unreliable, the baseline is dropped and listed as a limitation, and Windows
@@ -207,14 +267,20 @@ and the same metrics, then reported side by side with our rules.
 - **Mechanical selection** (`scripts/sigmahq_baseline.py`). A rule is selected when all of these
   hold:
   - it is a file under `rules/windows/`, so rules-emerging-threats, rules-threat-hunting,
-    rules-compliance, rules-dfir, rules-placeholder and deprecated are out;
+    rules-compliance, rules-dfir, rules-placeholder and deprecated are out. This is narrower
+    than "all SigmaHQ rules for the 13 techniques", and deliberately so: it leaves out 129 rules
+    that would otherwise match (88 emerging-threats, which are campaign-specific; 36
+    threat-hunting, which are hunting queries, not alerts; 3 placeholder; 2 deprecated);
   - `logsource.product: windows`;
   - `status` is test or stable;
   - at least one `attack.tNNNN[.NNN]` tag has its parent among the 13 techniques.
 - **Result: 794 rules**, frozen in `baseline/sigmahq_selection.csv` with each file's git blob
-  hash. All 794 were checked against the commit's git tree.
+  hash. All 794 were checked once against the commit's git tree (GitHub tree API).
+- The evaluator checks each downloaded rule's git blob against the CSV and aborts on any mismatch.
 - **Secondary cut, also fixed now:** the subset with level high or critical.
 - SigmaHQ rules are not edited. Conversion failures are counted and listed.
+- **When it runs:** on held-out only, in the same invocation as our registered run. Its held-out
+  results are not run or viewed before then, so they cannot inform our rules.
 - The rule counts differ a lot (about 13–25 ours vs 794), so the comparison table shows rule
   counts and cross-technique alerts next to detection rates.
 
@@ -231,10 +297,15 @@ and the same metrics, then reported side by side with our rules.
   runs. `results/README.md` indexes every run.
 - **The registered held-out run** is the first held-out run of the rules as committed at that
   time. Its numbers are the headline.
-- After any rule change made once held-out results have been seen, the new number is labelled
-  **"after tuning"**. It is reported next to the original, never instead of it.
-- A harness bug found after the registered run may be fixed. Both runs are then kept, the fix is
-  disclosed, and our rules and the SigmaHQ baseline are re-run together.
+- The registered run stays the headline whatever happens later. Later re-runs are reported next
+  to it, never instead of it:
+  - **"after tuning":** any change, after held-out results have been seen, to our rules, to the
+    pipelines, to field mappings, or to `normalize.py` handling that affects which events match.
+  - **"after harness fix":** a fix to code that only scores or counts (for example, a bug in
+    tallying pairs), re-run for our rules and the SigmaHQ baseline together. The diff is linked
+    and the change is disclosed.
+
+  If it is unclear which label applies, "after tuning" is used.
 - Held-out JSONL is produced only for the registered run (`normalize.py --heldout`). Held-out
   file contents are opened by a person only after that run, to assign miss reasons.
 
@@ -245,7 +316,12 @@ and the same metrics, then reported side by side with our rules.
 - **Label: "attack known, logs unseen".** The author ran the attack and knows the steps, but has
   not read the logs.
 - Rules are written from this protocol and public knowledge before the log contents are read.
-- **TP:** a rule fires within ±2 minutes of a timeline step, on the service that step targeted.
+- **Steps scored:** every step in the lab's `timeline.md` that targets one of the four logged
+  services. The step list is fixed before the rules are run.
+- **TP:** a step is detected when a rule fires within ±2 minutes of it, on the service that step
+  targeted. Detection rate = detected steps / scored steps.
+- Matches inside the attack capture but outside every ±2-minute window are reported as
+  "unattributed alerts". They are not FP.
 - **FP:** any match in the lab's benign capture.
 - The chain is a single run, so it is held-out only, with no lab dev split.
 - The lab credential is redacted as `<REDACTED_LAB_CRED>` in every committed log or parser

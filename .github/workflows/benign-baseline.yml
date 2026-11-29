@@ -8,14 +8,18 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
       - name: Enable logging (Sysmon, audit policy, PowerShell logging)
         shell: pwsh
         run: ./baseline/windows/setup-logging.ps1 -Out baseline-out
+      # Windows PowerShell 5.1, so script-block/module logging policy applies to the workload itself.
       - name: Scripted admin workload (~10 min)
-        shell: pwsh
+        shell: powershell
         run: ./baseline/windows/workload.ps1 -Minutes 10 -Out baseline-out
       - name: Export event logs
+        if: always()
         shell: pwsh
         run: |
           $channels = "Security", "System", "Application", "Microsoft-Windows-Sysmon/Operational",
@@ -28,10 +32,13 @@ jobs:
             if ($LASTEXITCODE -ne 0) { Add-Content baseline-out/env.txt "export_failed=$ch" }
           }
           Add-Content baseline-out/env.txt "exported_utc=$((Get-Date).ToUniversalTime().ToString('o'))"
-          Get-ChildItem baseline-out -File | Get-FileHash -Algorithm SHA256 |
+          $files = @(Get-ChildItem baseline-out -File)
+          $files | Get-FileHash -Algorithm SHA256 |
             ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content baseline-out/sha256.txt
-      - uses: actions/upload-artifact@v4
+          $global:LASTEXITCODE = 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        if: always()
         with:
           name: benign-baseline
           path: baseline-out
-          retention-days: 30
+          retention-days: 7

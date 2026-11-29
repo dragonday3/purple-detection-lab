@@ -1,6 +1,7 @@
 # Scripted benign admin workload for the synthetic CI-runner baseline (PREREG.md section 6).
 # Includes attack-like but legitimate admin actions on purpose, so rules are tested against them.
-# Runs on a disposable GitHub Actions runner only; every change it makes is reverted.
+# Runs on a disposable GitHub Actions runner only. Every change is reverted except WinRM, which
+# stays enabled for the localhost checks. Runs under Windows PowerShell 5.1 (shell: powershell).
 param([int]$Minutes = 10, [string]$Out = "baseline-out")
 $ErrorActionPreference = "Continue"
 New-Item -ItemType Directory -Force $Out | Out-Null
@@ -8,9 +9,14 @@ $log = Join-Path $Out "workload.log"
 
 function Step([string]$name, [scriptblock]$body) {
     $t = (Get-Date).ToUniversalTime().ToString("o")
+    # Every error raised in the step (terminating or not) is counted and the first one logged, so
+    # workload.log never says "ok" for an action that failed.
     $global:LASTEXITCODE = 0
-    try { & $body *> $null; $r = if ($LASTEXITCODE) { "done, last native exit code $LASTEXITCODE" } else { "ok" } }
-    catch { $r = "error: $($_.Exception.Message)" }
+    $before = $Error.Count
+    try { & $body *> $null } catch { }
+    $n = $Error.Count - $before
+    $r = if ($n -gt 0) { "$n error(s), first: $($Error[$n - 1].ToString())" } else { "ok" }
+    if ($LASTEXITCODE) { $r += "; last native exit code $LASTEXITCODE" }
     Add-Content $log "$t`t$name`t$r"
 }
 
@@ -18,7 +24,8 @@ function Step([string]$name, [scriptblock]$body) {
 Step "winrm enable" { Enable-PSRemoting -Force -SkipNetworkProfileCheck }
 Step "local user create/delete (net)" {
     net user baseline_user /add /random /comment:"benign baseline"   # password generated, never on the command line
-    net localgroup Users baseline_user /add
+    net localgroup "Remote Desktop Users" baseline_user /add
+    net localgroup "Remote Desktop Users" baseline_user /delete
     net user baseline_user /delete
 }
 Step "local user create/delete (powershell)" {

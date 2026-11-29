@@ -1,29 +1,59 @@
 <!--
-  Benign-baseline Sysmon config (PREREG.md section 6). Log everything except ImageLoad (7).
-  An empty onmatch="exclude" logs every event of that type; an empty onmatch="include" logs none.
+  Benign-baseline Sysmon config (PREREG.md section 6). An empty onmatch="exclude" logs every event of
+  that type. Logged: every type listed below. Not logged: ImageLoad (7, volume), FileDelete (23, it
+  archives deleted files; FileDeleteDetected 26 is logged instead), ClipboardChange (24),
+  FileBlockExecutable (27) and FileBlockShredding (28) (they block actions), FileExecutableDetected (29).
 -->
 <Sysmon schemaversion="4.90">
   <HashAlgorithms>SHA256</HashAlgorithms>
   <CheckRevocation>False</CheckRevocation>
   <EventFiltering>
-    <RuleGroup name="all" groupRelation="or">
+    <RuleGroup name="ProcessCreate" groupRelation="or">
       <ProcessCreate onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="FileCreateTime" groupRelation="or">
       <FileCreateTime onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="NetworkConnect" groupRelation="or">
       <NetworkConnect onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="ProcessTerminate" groupRelation="or">
       <ProcessTerminate onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="DriverLoad" groupRelation="or">
       <DriverLoad onmatch="exclude"/>
-      <ImageLoad onmatch="include"/>
+    </RuleGroup>
+    <RuleGroup name="CreateRemoteThread" groupRelation="or">
       <CreateRemoteThread onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="RawAccessRead" groupRelation="or">
       <RawAccessRead onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="ProcessAccess" groupRelation="or">
       <ProcessAccess onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="FileCreate" groupRelation="or">
       <FileCreate onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="RegistryEvent" groupRelation="or">
       <RegistryEvent onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="FileCreateStreamHash" groupRelation="or">
       <FileCreateStreamHash onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="PipeEvent" groupRelation="or">
       <PipeEvent onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="WmiEvent" groupRelation="or">
       <WmiEvent onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="DnsQuery" groupRelation="or">
       <DnsQuery onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="FileDeleteDetected" groupRelation="or">
       <FileDeleteDetected onmatch="exclude"/>
-      <ClipboardChange onmatch="include"/>
+    </RuleGroup>
+    <RuleGroup name="ProcessTampering" groupRelation="or">
       <ProcessTampering onmatch="exclude"/>
     </RuleGroup>
   </EventFiltering>
