@@ -15,6 +15,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.10"
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
+        with:
+          dotnet-version: "8.0.x"
       - name: Install (main venv + separate QRadar venv, which needs pySigma 0.11)
         run: |
           python -m pip install -r requirements.txt
@@ -37,10 +40,14 @@ jobs:
         run: |
           python scripts/convert.py --report
           cat queries/README.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Committed queries match the rules
-        run: git diff --exit-code -- queries ':(exclude)queries/README.md' ':(exclude)queries/*/_validated.json'
+      - name: Committed queries match the rules (changed, deleted or new files)
+        run: |
+          changes=$(git status --porcelain --untracked-files=all -- queries ':(exclude)queries/README.md' ':(exclude)queries/*/_validated.json')
+          if [ -n "$changes" ]; then echo "$changes"; echo "queries/ is out of date: run scripts/convert.py and commit"; exit 1; fi
       - name: Script self-tests
-        run: python scripts/redact_baseline.py --selftest
+        run: |
+          python scripts/redact_baseline.py --selftest
+          python scripts/evaluate.py --selftest
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:

@@ -1,2 +1,2 @@
-imRegistry
-| where RegistryKey contains "\\REGISTRY\\MACHINE\\SAM\\SAM\\Domains\\Account" and (not((ActingProcessName endswith "\\lsass.exe" or ActingProcessName endswith "\\services.exe")))
+SecurityEvent
+| where ((EventID in~ ("4656", "4663")) and ObjectName contains "\\REGISTRY\\MACHINE\\SAM\\SAM\\Domains\\Account") and (not((NewProcessName endswith "\\lsass.exe" or NewProcessName endswith "\\services.exe")))

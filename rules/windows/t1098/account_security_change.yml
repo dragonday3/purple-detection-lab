@@ -1,10 +1,11 @@
-title: DSRM Password Set Or Account Password Reset By Another User
+title: DSRM Password Set Or Account Password Reset By A User Account
 id: bc5aa12a-76ed-4024-9f11-3a2037ae6bfb
 status: experimental
 description: |
   The Directory Services Restore Mode administrator password was set (a persistence backdoor on
-  domain controllers), or an account's password was reset by a different account, which attackers
-  with reset rights use to take over accounts.
+  domain controllers), or an account's password was reset through the reset right (4724) by a user
+  account, which attackers with reset rights use to take over accounts. 4724 also covers admins
+  resetting passwords; the rule does not compare subject and target.
   Data source: Security 4794 and 4724 (User Account Management auditing).
 author: dragonday3
 date: 2026-11-29

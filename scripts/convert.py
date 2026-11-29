@@ -10,6 +10,7 @@ Wording (PREREG section 5): Splunk SPL, QRadar AQL and ES|QL are "converted"; KQ
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -17,6 +18,7 @@ from sigma.collection import SigmaCollection
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "queries"
+KQL_LITERAL_STAR = re.compile(r'(startswith|endswith|contains|has|==)(_cs)?\s+"[^"]*\*[^"]*"')
 
 
 def targets():
@@ -32,11 +34,12 @@ def targets():
         from sigma.backends.kusto import KustoBackend
         from sigma.pipelines.azuremonitor import azure_monitor_pipeline
         from sigma.pipelines.sentinelasim import sentinel_asim_pipeline
-        chain = [("sentinel_asim", lambda: KustoBackend(sentinel_asim_pipeline())),
-                 ("azure_monitor", lambda: KustoBackend(azure_monitor_pipeline()))]
+        # Security-log rules go to SecurityEvent only: ASIM would remap e.g. 4656 handle requests
+        # onto imRegistry and lose their meaning.
         if service == "security":
-            chain.append(("azure_monitor SecurityEvent", lambda: KustoBackend(azure_monitor_pipeline(query_table="SecurityEvent"))))
-        return chain
+            return [("azure_monitor SecurityEvent", lambda: KustoBackend(azure_monitor_pipeline(query_table="SecurityEvent")))]
+        return [("sentinel_asim", lambda: KustoBackend(sentinel_asim_pipeline())),
+                ("azure_monitor", lambda: KustoBackend(azure_monitor_pipeline()))]
 
     def lucene():
         from sigma.backends.elasticsearch import LuceneBackend
@@ -76,6 +79,10 @@ def convert(names):
                     queries = make().convert(SigmaCollection.from_yaml(text))
                     if not queries:
                         raise ValueError("backend returned no query")
+                    if name == "kql" and any(KQL_LITERAL_STAR.search(str(q)) for q in queries):
+                        # seen with ASIM on registry rules: contains -> endswith "...*", which KQL
+                        # matches literally, so the query could never fire
+                        raise ValueError("pipeline left a literal * inside a KQL string match")
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     dest.write_text("\n".join(str(q) for q in queries) + "\n", encoding="utf-8")
                     status[rel.as_posix()] = "ok" + (f" ({label})" if label else "")
@@ -103,7 +110,10 @@ def report():
              "**converted** (no parser run). KQL and Lucene are **syntax-validated** where the CI parser step passed",
              "(`tools/kql-validate`, Microsoft Kusto.Language; `luqum` for Lucene); syntax only, not run against a SIEM.",
              "KQL uses the Sentinel ASIM pipeline where it applies, else azure_monitor (SecurityEvent for the Security",
-             "log); the pipeline used per rule is in `kql/_status.json`.", "",
+             "log); the pipeline used per rule is in `kql/_status.json`. A KQL query with a literal `*` inside a",
+             "string match is counted as a failure (it could never match).",
+             "The three brute-force correlations use fixed 5-minute bins in Splunk and ES|QL (backend output), but",
+             "a sliding 5-minute window in the offline evaluator, so counts near a bin edge can differ.", "",
              "| Target | Converted | Syntax-validated |", "|---|---|---|"]
     for n, s in status.items():
         ok = sum(v.startswith("ok") for v in s.values())

@@ -38,13 +38,28 @@ dates show that order.
 | T1562 Impair defenses | 7 | process creation, Sysmon 12/13, Security 4657/4719/1100, PowerShell 4103/4104 |
 
 **Dev results (development data only, not a generalisation claim)**
-- Run: [`results/runs/20261129T190026Z-dev-own-iteration_2`](results/runs).
+- Latest run: see [results/README.md](results/README.md).
 - 91 of 174 dev (file, label) pairs detected, 52%; macro average 56%.
-- 120 cross-technique alerts on 71 files. Most come from Security-log clears that open the
-  EVTX-ATTACK-SAMPLES captures.
-- 12 rules never fire on dev because the dev sets have no data for them.
+- 120 cross-technique alerts on 71 files. The largest share, 39 pairs, comes from
+  `security_log_cleared`: most EVTX-ATTACK-SAMPLES captures start with a Security-log clear.
+- 12 rules never fire on dev because dev has no matching activity for them. These 12 were written
+  from documentation and general knowledge, not tested on dev data:
+
+  | Technique | Rules |
+  |---|---|
+  | T1003 | `sam_registry_handle_security` |
+  | T1021 | `dcom_mmc_child_process` |
+  | T1070 | `log_clear_commandline` |
+  | T1098 | `ad_sensitive_attribute_modified` |
+  | T1110 | the three brute-force correlations. The one dev spray file has 2 failures, under the threshold of 10. |
+  | T1543 | `service_imagepath_modified_registry` |
+  | T1547 | `autorun_registry_commandline`, `autorun_registry_modified_security` |
+  | T1558 | `asrep_roasting_no_preauth` |
+  | T1562 | `defender_tampering_commandline` |
 - The held-out and benign numbers come from the single registered run (PREREG section 8). They
   are not available yet.
+- Deviations from PREREG and disclosures made after it are listed in
+  [results/README.md](results/README.md#disclosures-and-deviations-since-prereg).
 
 ## Conversion
 
@@ -54,8 +69,8 @@ See [queries/README.md](queries/README.md) for the full table and every failure.
 |---|---|---|
 | Splunk SPL | 50/50 | converted |
 | Elastic ES\|QL | 50/50 | converted |
-| Elastic Lucene | 47/50 | syntax-validated with luqum in CI. Correlations can't be expressed. |
-| Sentinel KQL | 36/50 | syntax-validated with Microsoft Kusto.Language in CI. Uses the ASIM tables, else SecurityEvent. No correlations. |
+| Elastic Lucene | 47/50 | converted, and all 47 parse with luqum (runs in CI). Correlations can't be expressed. |
+| Sentinel KQL | 32/50 | converted. Kusto.Language parse step runs in CI; see queries/README.md for its result. Security-log rules use SecurityEvent, others use ASIM tables. No correlations. Queries a pipeline broke (a literal `*` in a string match) count as failures. |
 | QRadar AQL | 19/50 | converted, best effort. Backend 0.3.2 lacks many Windows field mappings. |
 
 CI (`.github/workflows/ci.yml`) runs metadata checks, `sigma check`, all conversions and both

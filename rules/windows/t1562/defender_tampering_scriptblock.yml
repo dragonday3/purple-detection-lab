@@ -26,6 +26,7 @@ detection:
     ScriptBlockText|contains:
       - 'amsiInitFailed'
       - 'AmsiScanBuffer'
+      - 'AmsiUtils'
   condition: 1 of them
 falsepositives:
   - Build servers and developer machines where admins add exclusions for build folders

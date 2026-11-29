@@ -48,14 +48,14 @@ def parents(rule) -> set:
     return {t.name.upper().split(".")[0] for t in rule.tags if t.namespace == "attack" and re.fullmatch(r"t\d{4}(\.\d{3})?", t.name)}
 
 
-def load_rules(kind: str):
-    """-> list of (rule_id, title, parent techniques, sha256 of file, {pass: sql or None}, {pass: error})."""
+def load_rules(kind: str, paths=None):
+    """-> list of (rule_id, title, parent techniques, sha256 of file, {pass: sql or None}, {pass: error}, path)."""
     if kind != "own":
         sys.exit("--rules sigmahq runs only with the registered run (PREREG section 7); Phase 4")
     resolver = InstalledSigmaPlugins.autodiscover().get_pipeline_resolver()
     backends = {p: sqliteBackend(resolver.resolve(names)) for p, names in PASSES.items()}
     out = []
-    for path in sorted((ROOT / "rules").rglob("*.yml")):
+    for path in paths or sorted((ROOT / "rules").rglob("*.yml")):
         text = path.read_text(encoding="utf-8")
         coll = SigmaCollection.from_yaml(text)
         # A correlation rule (e.g. brute force) carries the id, title and tags of the file.
@@ -69,9 +69,17 @@ def load_rules(kind: str):
                     err[p] = f"{len(q)} queries"
             except Exception as e:  # recorded, never silent (PREREG section 4)
                 sql[p], err[p] = None, f"{type(e).__name__}: {e}"
-        out.append((str(rule.id), rule.title, parents(rule), hashlib.sha256(text.encode()).hexdigest(),
-                    sql, err, path.relative_to(ROOT).as_posix()))
+        rel = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+        out.append((str(rule.id), rule.title, parents(rule), hashlib.sha256(text.encode()).hexdigest(), sql, err, rel))
     return out
+
+
+def _value(v):
+    if isinstance(v, bool):  # before int: bool is an int subclass; Sigma writes 'true'/'false'
+        return "true" if v else "false"
+    if isinstance(v, float) or (isinstance(v, int) and -2**63 <= v < 2**63):  # SQLite ints are 64-bit
+        return v
+    return str(v)
 
 
 def _row(line: str) -> dict:
@@ -79,7 +87,7 @@ def _row(line: str) -> dict:
     d = {}
     for k, v in json.loads(line).items():
         if v is not None and k.lower() not in d:
-            d[k.lower()] = v if isinstance(v, float) or (isinstance(v, int) and -2**63 <= v < 2**63) else str(v)  # SQLite ints are 64-bit
+            d[k.lower()] = _value(v)
     d.setdefault("timestamp", d.get("_time"))  # correlation SQL reads `timestamp`
     return d
 
@@ -175,7 +183,7 @@ def score(rules, labels, hits):
             by = sorted(rid for rid in fired if p in tags[rid])
             per[p][0] += bool(by)
             per[p][1] += 1
-            rows.append((f, lab, "yes" if by else "no", " ".join(by)))
+            rows.append((f, lab, "yes" if by else "no", " ".join(by), " ".join(sorted(fired))))
     det = sum(v[0] for v in per.values())
     tot = sum(v[1] for v in per.values())
     return rows, {
@@ -216,13 +224,14 @@ def main():
         w.writerows((rid, rel(f), n) for f, h in sorted(hits.items()) for rid, n in sorted(h.items()))
     with open(out / "files.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["file", "label", "detected", "rules"])
-        w.writerows((rel(f), lab, d, r) for f, lab, d, r in rows)
+        w.writerow(["file", "label", "detected", "matching_rules", "all_fired"])
+        w.writerows((rel(f), lab, d, r, allr) for f, lab, d, r, allr in rows)
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    dirty = bool(subprocess.run(["git", "status", "--porcelain", "rules"], cwd=ROOT, capture_output=True, text=True).stdout.strip())
+    dirty = subprocess.run(["git", "status", "--porcelain", "rules", "scripts"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     run = {
         "set": a.set, "rules": a.rules, "label": a.label, "utc": stamp,
-        "git_commit": commit, "rules_dir_uncommitted_changes": dirty,
+        "git_commit": commit, "uncommitted_changes_in_rules_or_scripts": dirty.splitlines(),
+        "script_sha256": {s: hashlib.sha256((ROOT / "scripts" / s).read_bytes()).hexdigest() for s in ("evaluate.py", "normalize.py")},
         "packages": {p: md.version(p) for p in ("pySigma", "pySigma-backend-sqlite", "pysigma-pipeline-sysmon", "pysigma-pipeline-windows", "evtx")},
         "passes": PASSES,
         "rule_files": {r[6]: {"id": r[0], "title": r[1], "techniques": sorted(r[2]), "sha256": r[3], "conversion_errors": r[5]} for r in rules},
@@ -234,5 +243,39 @@ def main():
     print(json.dumps({"run": out.relative_to(ROOT).as_posix(), **summary}, indent=1))
 
 
+def selftest():
+    """Synthetic end-to-end check of conversion, matching, correlation and scoring (no real data)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        (t / "simple.yml").write_text(
+            "title: t\nid: 00000000-0000-4000-8000-0000000000a1\nstatus: test\ntags: [attack.t1136.001]\n"
+            "logsource: {product: windows, service: security}\n"
+            "detection: {sel: {EventID: 4720, TargetUserName|endswith: '$'}, condition: sel}\nlevel: high\n", encoding="utf-8")
+        (t / "corr.yml").write_text(
+            "title: base\nid: 00000000-0000-4000-8000-0000000000a2\nname: base_fail\nstatus: test\n"
+            "logsource: {product: windows, service: security}\ndetection: {sel: {EventID: 4625}, condition: sel}\n---\n"
+            "title: burst\nid: 00000000-0000-4000-8000-0000000000a3\nstatus: test\ntags: [attack.t1110]\n"
+            "correlation: {type: event_count, rules: [base_fail], group-by: [IpAddress], timespan: 5m, condition: {gte: 10}}\n", encoding="utf-8")
+        rules = load_rules("own", [t / "simple.yml", t / "corr.yml"])
+        ev = lambda eid, sec, **kw: json.dumps({"EventID": eid, "Channel": "Security", "_time": f"2026-01-01T00:{sec // 60:02d}:{sec % 60:02d}Z", **kw})
+        files = {
+            t / "a.jsonl": [ev(4720, 1, TargetUserName="HIDDEN$")] + [ev(4625, i, IpAddress="10.0.0.9") for i in range(12)],
+            t / "b.jsonl": [ev(4720, 1, TargetUserName="alice")] + [ev(4625, i * 60, IpAddress="10.0.0.9") for i in range(9)],
+            t / "c.jsonl": [json.dumps({"EventID": "4720", "Channel": "security", "TargetUserName": "x$", "_time": "2026-01-01T00:00:00Z"})],
+        }
+        for f, lines in files.items():
+            f.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        hits = {f: h for f in files if (h := run_file(f, rules, tmp))}
+        simple, burst = rules[0][0], rules[1][0]
+        assert hits[t / "a.jsonl"] == {simple: 1, burst: 12}, hits
+        assert t / "b.jsonl" not in hits, hits  # 9 failures, spread out, and a normal user name
+        assert hits[t / "c.jsonl"] == {simple: 1}, hits  # text EventID + lower-case channel still match
+        labels = {t / "a.jsonl": {"T1110"}, t / "b.jsonl": {"T1110"}, t / "c.jsonl": {"T1003"}}
+        rows, s = score(rules, labels, hits)
+        assert (s["detected"], s["scored"]) == (1, 3), s
+        assert s["cross_technique_alerts"] == {"pairs": 2, "files": 2}, s  # simple on a (T1110), simple on c (T1003)
+    print("evaluate selftest ok")
+
+
 if __name__ == "__main__":
-    main()
+    selftest() if sys.argv[1:] == ["--selftest"] else main()

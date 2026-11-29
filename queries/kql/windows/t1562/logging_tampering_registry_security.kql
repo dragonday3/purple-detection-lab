@@ -1,2 +1,2 @@
-imRegistry
-| where ((RegistryKey endswith "\\Services\\EventLog" and RegistryValue =~ "Start") or RegistryKey contains "\\Control\\MiniNt" or (RegistryValue in~ ("ProcessCreationIncludeCmdLine_Enabled", "EnableScriptBlockLogging", "EnableModuleLogging")) or (RegistryValue in~ ("DisableAntiSpyware", "DisableAntiVirus", "DisableRealtimeMonitoring", "DisableBehaviorMonitoring")))
+SecurityEvent
+| where EventID == 4657 and ((ObjectName endswith "\\Services\\EventLog" and ObjectValueName =~ "Start" and NewValue == 4) or ObjectName contains "\\Control\\MiniNt" or ((ObjectValueName in~ ("ProcessCreationIncludeCmdLine_Enabled", "EnableScriptBlockLogging", "EnableModuleLogging")) and NewValue == 0) or ((ObjectValueName in~ ("DisableAntiSpyware", "DisableAntiVirus", "DisableRealtimeMonitoring", "DisableBehaviorMonitoring")) and NewValue == 1))

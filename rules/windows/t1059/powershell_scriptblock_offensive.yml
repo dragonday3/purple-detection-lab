@@ -3,8 +3,10 @@ id: ddc8fbdc-8281-4139-a7b5-25ff25fb1cef
 status: experimental
 description: |
   Script block logging records PowerShell code that downloads and executes content in memory
-  (download cradles with Invoke-Expression), reflectively loads assemblies, bypasses AMSI, or calls
-  well-known offensive modules. Data source: PowerShell/Operational 4104 (script block logging).
+  (download cradles with Invoke-Expression), reflectively loads assemblies or allocates executable
+  memory, or calls well-known offensive modules. Credential dumping, Kerberos and AMSI tooling
+  are left to the T1003, T1558 and T1562 rules.
+  Data source: PowerShell/Operational 4104 (script block logging).
 author: dragonday3
 date: 2026-11-29
 tags:
@@ -25,15 +27,11 @@ detection:
       - 'Invoke-Expression'
   offensive:
     ScriptBlockText|contains:
-      - 'Invoke-Mimikatz'
-      - 'Invoke-Kerberoast'
       - 'Invoke-ShareFinder'
       - 'Invoke-TokenManipulation'
       - 'Invoke-ReflectivePEInjection'
       - 'Invoke-Shellcode'
       - 'PowerView'
-      - 'AmsiUtils'
-      - 'amsiInitFailed'
       - '[System.Reflection.Assembly]::Load('
       - 'VirtualAlloc'
   condition: (cradle and exec) or offensive

@@ -67,12 +67,16 @@ in git LFS). Until a benign Windows set exists, Windows alerts on other-techniqu
   - NOCASE makes `=` case-insensitive, as Sigma requires (LIKE already is).
   - NUMERIC makes `EventID=4688` match whether a source stored 4688 or "4688". The same holds for
     rule values written as numbers or strings.
-  - Integers outside SQLite's 64-bit range (e.g. the `Keywords` bitmask) are stored as text.
+  - Side effects of NUMERIC affinity: integers outside SQLite's 64-bit range (e.g. the `Keywords`
+    bitmask) are passed as text but become an approximate REAL. Numeric-looking text is normalised:
+    '10.0' becomes 10 and ' 42' becomes 42. No rule matches on these fields or forms.
+  - JSON booleans are stored as 'true'/'false', the way Sigma rules write them.
 - `REGEXP` uses Python `re.search`, so regex is case-sensitive unless the rule asks for `|i`.
 - Correlation rules (event_count) run through the backend's correlation SQL, which reads a
   `timestamp` column; `timestamp` is set from `_time`.
-- An index on EventID cut a dev run from about 12 to 3.4 minutes (50 rules, 217 labelled dev files).
+- An index on EventID cut a dev run from about 12 to 3.4–4.7 minutes (50 rules, 217 labelled dev files).
 - Fields a rule references but a file lacks are added as empty columns.
+- `--selftest` runs a synthetic end-to-end check (matching, case/type handling, correlation, scoring); CI runs it.
 
 ## Lint
 

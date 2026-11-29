@@ -1,0 +1,609 @@
+{
+ "set": "dev",
+ "rules": "own",
+ "label": "iteration-3-review-fixes",
+ "utc": "20261129T191930Z",
+ "git_commit": "4ab3bac89a144513a02444ae062ff560d203d08d",
+ "uncommitted_changes_in_rules_or_scripts": [
+  "M rules/windows/t1003/credential_dump_commandline.yml",
+  " M rules/windows/t1021/dcom_mmc_child_process.yml",
+  " M rules/windows/t1059/powershell_scriptblock_offensive.yml",
+  " M rules/windows/t1098/account_security_change.yml",
+  " M rules/windows/t1136/hidden_or_computer_like_account_created.yml",
+  " M rules/windows/t1562/defender_tampering_scriptblock.yml",
+  " M rules/windows/t1562/logging_tampering_registry.yml",
+  " M rules/windows/t1562/logging_tampering_registry_security.yml",
+  " M scripts/convert.py",
+  " M scripts/evaluate.py"
+ ],
+ "script_sha256": {
+  "evaluate.py": "572bcbb6a6935f3517007976abe68c5d77deae4b85d62b2711d34908935fddbd",
+  "normalize.py": "0bda5e55e9af506816ba5467ba5f35b54b836d43e632bece5dccd923379dc7bf"
+ },
+ "packages": {
+  "pySigma": "1.5.1",
+  "pySigma-backend-sqlite": "2.0.0",
+  "pysigma-pipeline-sysmon": "2.0.0",
+  "pysigma-pipeline-windows": "2.0.1",
+  "evtx": "0.15.0"
+ },
+ "passes": {
+  "A": [
+   "sysmon",
+   "windows-logsources"
+  ],
+  "B": [
+   "windows-audit",
+   "windows-logsources"
+  ]
+ },
+ "rule_files": {
+  "rules/windows/t1003/credential_dump_commandline.yml": {
+   "id": "cb7b4aa1-7389-4630-804f-2c663a8b9a66",
+   "title": "Credential Dumping Tool Or Technique On Command Line",
+   "techniques": [
+    "T1003"
+   ],
+   "sha256": "be0aff32f2df064bb308dee07a8fdeb3e15abac8aa8dc4124d6e9d52d77b8b25",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1003/credential_dump_powershell.yml": {
+   "id": "1e874f67-e487-43b5-a6e9-9c50d5e27c10",
+   "title": "Credential Dumping Tooling In PowerShell Script Or Module Logs",
+   "techniques": [
+    "T1003"
+   ],
+   "sha256": "e664d0cdae94abc7598b6e7dc3708cf540e490220713f3e64a937adc92dcc653",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1003/dcsync_replication_request.yml": {
+   "id": "d841daf2-1dfa-41ab-99e0-f3848ecd3bc7",
+   "title": "Directory Replication Requested By Non-Computer Account (DCSync)",
+   "techniques": [
+    "T1003"
+   ],
+   "sha256": "a3e39fea054bed72b12ad81b3514ca35ed3078f719f1b2b69a104f777c760f6c",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1003/lsass_handle_request_security.yml": {
+   "id": "dc5a6527-75ce-4469-a51e-33a904fdcc83",
+   "title": "LSASS Handle Requested With Memory Read Rights (Security Audit)",
+   "techniques": [
+    "T1003"
+   ],
+   "sha256": "7297220d95e5db313fc806addedfc758ba26b73bfb3fcdd00f14c5d69b9334ba",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1003/lsass_memory_access_sysmon.yml": {
+   "id": "c74371e4-ad5c-4f5b-a006-ae34e9bac3e7",
+   "title": "LSASS Memory Read Access By Non-System Process",
+   "techniques": [
+    "T1003"
+   ],
+   "sha256": "d71a4c560b66e5025c6674622dea853e4d4ba1816df1c0674ece9505eb1aa911",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1003/sam_registry_handle_security.yml": {
+   "id": "5f4fcebf-4e4c-4a6d-8fea-4648b17f27a2",
+   "title": "SAM Account Database Registry Opened By Unexpected Process",
+   "techniques": [
+    "T1003"
+   ],
+   "sha256": "0c49ae77ecd1a2cedeb58df6b094480fd77e4c4d8b368005e05eeb1dddf22f94",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1021/admin_share_access_remote.yml": {
+   "id": "442e4768-426d-4ab2-bfb2-b0930c9febaf",
+   "title": "Administrative Share Accessed From Remote Host",
+   "techniques": [
+    "T1021"
+   ],
+   "sha256": "568295604e30b5ada128532591959c68a3ee29d11e175bd7f2729fa5e03b25dc",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1021/dcom_mmc_child_process.yml": {
+   "id": "9a085a91-3b77-4403-af25-e4f7c1a795f0",
+   "title": "Shell Spawned By DCOM-Activated MMC Or Office Application",
+   "techniques": [
+    "T1021"
+   ],
+   "sha256": "1d3585dc228d2b8a7cbc19aacc9985ad3b9cb7f3e44c6f29dea78ced9b764117",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1021/rdp_remote_interactive_logon.yml": {
+   "id": "1834ceef-0234-4783-a0ae-55d1cf4a0ee1",
+   "title": "Remote Desktop Logon (RemoteInteractive)",
+   "techniques": [
+    "T1021"
+   ],
+   "sha256": "f56b8c9275c93addd3b634e6f3640e35d9abf82e09b234c03417bac12cb77d58",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1021/remote_exec_named_pipes.yml": {
+   "id": "bc8be6d4-6889-4395-96d8-2ed8ba67c06e",
+   "title": "Remote Execution Tool Named Pipe Opened Over SMB",
+   "techniques": [
+    "T1021"
+   ],
+   "sha256": "e6083e20886f2bddb9bea55d1de0257aece36ddf22dd9a733ded9f4d7dde586b",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1021/winrm_remote_shell_child.yml": {
+   "id": "284343f8-2db0-433e-866c-86dbb6b6fa0d",
+   "title": "Process Spawned By WinRM Remote Shell Host",
+   "techniques": [
+    "T1021"
+   ],
+   "sha256": "42dcaef9cf1d3b7d693848f13d7f4d366be1ed46726d13d90ebf345ad4834cb8",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1047/wmic_remote_process_create.yml": {
+   "id": "e9087a3b-9576-43f4-87ba-845d4a5e7663",
+   "title": "WMIC Process Creation Command",
+   "techniques": [
+    "T1047"
+   ],
+   "sha256": "f0e4e5065e32f09be90c20eee8fb60c3ddabfbd249e289e9d1f309d8010b306a",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1047/wmiprvse_spawns_shell.yml": {
+   "id": "57176aa7-4b8b-447b-916d-8b11e63c3e35",
+   "title": "Shell Or LOLBin Spawned By WMI Provider Host",
+   "techniques": [
+    "T1047"
+   ],
+   "sha256": "9bfa3fcd828b623dd04e3398cc470f66f250a45148f7b7bc7b115f1137c33b9c",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1053/scheduled_task_suspicious_action.yml": {
+   "id": "ef35b0f2-7b2b-47a3-9356-2aecd12ba749",
+   "title": "Scheduled Task Created Or Updated With Shell Or Script Action",
+   "techniques": [
+    "T1053"
+   ],
+   "sha256": "5bdca12c1a5181e288fdfefa99ff9c4663682189991b11180ed6413304b6d3f2",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1053/schtasks_create_commandline.yml": {
+   "id": "152213c9-120a-4e85-b5c9-5cfb0181ac7c",
+   "title": "Scheduled Task Created Via Schtasks As SYSTEM, On Remote Host Or With Script Action",
+   "techniques": [
+    "T1053"
+   ],
+   "sha256": "0e7fb2049ecf09e2dc0cc4bb4a3c8570c4e4e0a38922e4f52a48f7574ff1c5a3",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1059/powershell_encoded_command.yml": {
+   "id": "a0a281cf-b4ce-48fa-b1c5-37506a0d9146",
+   "title": "PowerShell Started With Encoded Command",
+   "techniques": [
+    "T1059"
+   ],
+   "sha256": "11237dfc1fd9bd0e136be717154305e30c13942198d9d9aa481596f04b250fe0",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1059/powershell_scriptblock_offensive.yml": {
+   "id": "ddc8fbdc-8281-4139-a7b5-25ff25fb1cef",
+   "title": "PowerShell Script Block With Download Cradle Or Offensive Tooling",
+   "techniques": [
+    "T1059"
+   ],
+   "sha256": "6130660ba238dda9fdf1773e4f06114f5bf53e5b1559b8e90a0852966ab60c47",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1070/event_log_cleared_system.yml": {
+   "id": "8de7bd96-7076-458a-8493-f8ae67f9bd04",
+   "title": "Windows Event Log Cleared (System, Application Or Other Channel)",
+   "techniques": [
+    "T1070"
+   ],
+   "sha256": "4ccf57fbd800e0e2f4ebf7764d33c68420c6d0a12b86b2cbcc2cc4183bf5771d",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1070/log_clear_commandline.yml": {
+   "id": "28859ddf-f2b6-4119-bf99-54283aee7aee",
+   "title": "Event Log Clearing Or File Timestamp Change Command",
+   "techniques": [
+    "T1070"
+   ],
+   "sha256": "adeb9bcd3644e6ffab6209e8f51f54b28a6ae101135572be46bf5a3e35b011d4",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1070/security_log_cleared.yml": {
+   "id": "f2561bd4-4940-4a49-91c3-0aeae711eb7a",
+   "title": "Security Event Log Cleared",
+   "techniques": [
+    "T1070"
+   ],
+   "sha256": "94f3a7c1c612bf2cfd6a5398254dd261c110d0619f7459f10157389b1406d8b2",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1098/account_security_change.yml": {
+   "id": "bc5aa12a-76ed-4024-9f11-3a2037ae6bfb",
+   "title": "DSRM Password Set Or Account Password Reset By A User Account",
+   "techniques": [
+    "T1098"
+   ],
+   "sha256": "582b1c79cf265588097895c827e826f5872c3a1f74481c6bf7865a5b888d944b",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1098/ad_acl_abuse_rights_granted.yml": {
+   "id": "1a641bc8-a3a0-4a95-856c-9255313125c2",
+   "title": "Directory Object Permissions Or Owner Changed, Or Force-Password-Reset Right Used",
+   "techniques": [
+    "T1098"
+   ],
+   "sha256": "81d76738bbf8aba1f686ebd7ecf19a12612f43baa9c7c9c1faf183cc438c2605",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1098/ad_sensitive_attribute_modified.yml": {
+   "id": "b306bcfd-f184-4d56-ba73-9831f46d6779",
+   "title": "Sensitive Active Directory Attribute Or AdminSDHolder Modified",
+   "techniques": [
+    "T1098"
+   ],
+   "sha256": "47c91d165fdc298148c17a0800e784673db79899040f4c512fe71e06206c128a",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1098/privileged_group_member_added.yml": {
+   "id": "3e1c6495-797f-46d1-a785-4f7f2ee7ac8d",
+   "title": "Member Added To Privileged Local Or Domain Group",
+   "techniques": [
+    "T1098"
+   ],
+   "sha256": "ee1fb2a6da2f47d5f412b86762e797c7bb5d14a823749283a764bf6a020ffbed",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1098/rid_hijack_registry.yml": {
+   "id": "6fe5ec52-5b3d-465b-ab8a-20b35b754159",
+   "title": "Local Account F Value Modified (RID Hijacking)",
+   "techniques": [
+    "T1098"
+   ],
+   "sha256": "67626a8ce4c911a159043a9b91659065ccc925649e30a9c17969d8d7646681e4",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1110/failed_logon_burst.yml": {
+   "id": "088b1114-0d87-4ee7-aff8-1e0302add8c8",
+   "title": "Burst Of Failed Logons From One Source (Brute Force / Password Spraying)",
+   "techniques": [
+    "T1110"
+   ],
+   "sha256": "21586593082eb31448c0d6400399f07035a1fa3158f6873bcebef58568afeb65",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1110/kerberos_preauth_failure_burst.yml": {
+   "id": "7ef21578-8df3-4adc-9a09-b5803a5ac8cd",
+   "title": "Burst Of Kerberos Pre-Authentication Failures (Password Spraying)",
+   "techniques": [
+    "T1110"
+   ],
+   "sha256": "a8614bb281a6896e3efd1ed00980caf53b1b6b9e295a13e02e3482a27995c8c6",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1110/ntlm_validation_failure_burst.yml": {
+   "id": "32eeb391-1b23-4010-9750-1f8151ed41f5",
+   "title": "Burst Of NTLM Credential Validation Failures From One Workstation",
+   "techniques": [
+    "T1110"
+   ],
+   "sha256": "819929909810e24d9fd214c3296f792e3bb9342bae4d6e3dc43a4ede422d3bce",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1136/hidden_or_computer_like_account_created.yml": {
+   "id": "0d8ed7ae-f64c-465e-9488-390be8da3398",
+   "title": "Hidden User Account (Name Ending In $) Or Computer Account Created By A User",
+   "techniques": [
+    "T1136"
+   ],
+   "sha256": "9f0e7fca62e530e4094362476bd925ce2e91ce4193730d1ab542ab54c8da0369",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1136/local_account_created_registry.yml": {
+   "id": "b6445a71-ce29-49ba-81ec-00c8e09a65b7",
+   "title": "Local Account Created (SAM Registry Key)",
+   "techniques": [
+    "T1136"
+   ],
+   "sha256": "780c81132c5e1a3dc9778da9309f92d20af6d1f4ae5aaf7cd457eca055e70494",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1136/net_user_add_commandline.yml": {
+   "id": "7d8d5417-a9d7-4494-aadb-08481a4b333d",
+   "title": "Account Created With Net User Or New-LocalUser",
+   "techniques": [
+    "T1136"
+   ],
+   "sha256": "18f361e405d7ba3b9db0512b02c17beb8ff66e183062fd550ce2f1a70f3c5501",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1136/user_account_created.yml": {
+   "id": "b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4",
+   "title": "User Account Created",
+   "techniques": [
+    "T1136"
+   ],
+   "sha256": "beae0f0456cd3a7348a1140e082c5c88fb65b612f824bd68937048878df4b4f2",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1543/sc_create_or_config_binpath.yml": {
+   "id": "2a7b14d7-48bc-48c3-9dca-2d356ac64373",
+   "title": "Service Created Or Reconfigured With Sc.exe",
+   "techniques": [
+    "T1543"
+   ],
+   "sha256": "192a0754f90282d0629321fbf25dbfe1d38dfb6a125f154bd6a8c0fea55a7b78",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1543/service_imagepath_modified_registry.yml": {
+   "id": "6a05c03b-5263-4bdf-b98d-f5250803bd6c",
+   "title": "Service ImagePath Changed By Process Other Than The Service Control Manager",
+   "techniques": [
+    "T1543"
+   ],
+   "sha256": "2a1ff5fe1ed803192aa1374b305558e39024487e8edf8d9ca79d9252337c08bc",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1543/service_install_suspicious_path_security.yml": {
+   "id": "3e1de09a-bbda-491b-b396-90823c85cca3",
+   "title": "Service Installed With Shell, Script Or Remote-Execution Binary Path (Security Audit)",
+   "techniques": [
+    "T1543"
+   ],
+   "sha256": "635d64b7dae9e3a05564828a51b145b2210d075deb076e4222dabe88ecfcd5ff",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1543/service_install_suspicious_path_system.yml": {
+   "id": "37156c58-86c3-49b9-a281-acb65d20542e",
+   "title": "Service Installed With Shell, Script Or Remote-Execution Binary Path",
+   "techniques": [
+    "T1543"
+   ],
+   "sha256": "12590f797a9c05654603c6bf3031145bd1de2ac326597c3739445e787f9e1481",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1547/autorun_registry_commandline.yml": {
+   "id": "4b0fd7a2-6c1e-4f43-9d55-3f0a2b8e7c61",
+   "title": "Autostart Registry Location Written From Command Line",
+   "techniques": [
+    "T1547"
+   ],
+   "sha256": "f5c9f1f9637d3c241e613e9fbdb34fb690918ecd324478653e5b127e3a25eb27",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1547/autorun_registry_modified.yml": {
+   "id": "e6ea5bec-f440-45d4-a53c-df8db44ccf92",
+   "title": "Autostart Registry Location Modified",
+   "techniques": [
+    "T1547"
+   ],
+   "sha256": "3817bf7556e2922859e727ef92acc922b82b7ebf73c87e113054eae6d5537950",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1547/autorun_registry_modified_security.yml": {
+   "id": "f8ebf545-00d1-406b-9166-b0e6d7651781",
+   "title": "Autostart Registry Location Modified (Security Audit)",
+   "techniques": [
+    "T1547"
+   ],
+   "sha256": "951207f5368e505d47eddcfaa5234f956a0f4e0bd1e049c56e6dcc20b24b2cea",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1547/startup_folder_file_created.yml": {
+   "id": "fa2934ce-f80b-4a28-a735-0287789f73cb",
+   "title": "File Created In A Startup Folder",
+   "techniques": [
+    "T1547"
+   ],
+   "sha256": "52238f103862fe62947dd8f1a9371f15243bf966a50a61b741c92633131f261e",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1558/asrep_roasting_no_preauth.yml": {
+   "id": "70911191-fc9f-4b1e-86f5-31fc8fc4d3b4",
+   "title": "Kerberos TGT Issued Without Pre-Authentication (AS-REP Roasting)",
+   "techniques": [
+    "T1558"
+   ],
+   "sha256": "fe5ad8c17838cb4f9309918d5e2464c003adb10d88b0bb6697636210ae3abf9a",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1558/kerberoasting_rc4_service_ticket.yml": {
+   "id": "84e33bbb-98a6-44bb-95e3-d7a0c0c73a5a",
+   "title": "Kerberos Service Ticket Requested With RC4 Encryption (Kerberoasting)",
+   "techniques": [
+    "T1558"
+   ],
+   "sha256": "47213bb901b68e0779fd545b8bcd433333df45ef236a83a822054b2ede15e86e",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1558/kerberos_ticket_tool_commandline.yml": {
+   "id": "d4e34440-8e17-4bd8-934c-f36e731e073c",
+   "title": "Kerberos Ticket Attack Tool On Command Line",
+   "techniques": [
+    "T1558"
+   ],
+   "sha256": "a5cc9c79577ffc83f37a13795c17e562613a6886f7a64d2b82cee4906343917f",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1562/audit_policy_or_eventlog_tampering_security.yml": {
+   "id": "fcf01015-4ac4-4427-84a3-f8df1d4310af",
+   "title": "Audit Policy Changed Or Event Logging Service Shut Down",
+   "techniques": [
+    "T1562"
+   ],
+   "sha256": "2fcad4e7ad0983b7c295f47d7fba2f6b8b42c3f227e6f909c4d390fc387c0648",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1562/defender_tampering_commandline.yml": {
+   "id": "805c64f2-78c1-45f7-8615-318a9a2134a4",
+   "title": "Microsoft Defender Disabled Or Exclusion Added From Command Line",
+   "techniques": [
+    "T1562"
+   ],
+   "sha256": "d2d179846b12934fb805fdbbda748b7e29db48135bd418e433569a94a2342246",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1562/defender_tampering_scriptblock.yml": {
+   "id": "52f0eeae-0135-49aa-a582-c1ea2bb2c9ba",
+   "title": "Microsoft Defender Disabled Or Exclusion Added In PowerShell Script",
+   "techniques": [
+    "T1562"
+   ],
+   "sha256": "4251c68469ae3940b1ccd94421fbc1ec0432a15e873459d380687491935f3fb3",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1562/logging_or_firewall_tampering_commandline.yml": {
+   "id": "56e53b8e-388c-4cf6-94b0-6ad4d429bd05",
+   "title": "Event Logging, Audit Policy Or Firewall Disabled From Command Line",
+   "techniques": [
+    "T1562"
+   ],
+   "sha256": "182ab15e322dd848804dcce79608b28deef92dbc53399a3c595ca739b89dc977",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1562/logging_tampering_powershell.yml": {
+   "id": "99044d74-3e77-4d05-82e4-598b6bcd681a",
+   "title": "Event Logging, Firewall Or Defender Disabled In PowerShell (Module Logging)",
+   "techniques": [
+    "T1562"
+   ],
+   "sha256": "621ebbd2cd09ac2b07491008248ddbbebd9b0f6626b0544942e2174e54841195",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1562/logging_tampering_registry.yml": {
+   "id": "85821585-c2ef-4dff-8586-76ec5b02e226",
+   "title": "Event Logging Or Defender Disabled Through Registry",
+   "techniques": [
+    "T1562"
+   ],
+   "sha256": "7d477366bfe86ab89e5afcdbc7ff7a9475eab276d597554444d5538f6e9e582d",
+   "conversion_errors": {}
+  },
+  "rules/windows/t1562/logging_tampering_registry_security.yml": {
+   "id": "f8ea4a7b-5b43-47d7-abb0-f53b6ecf797b",
+   "title": "Event Logging Or Defender Disabled Through Registry (Security Audit)",
+   "techniques": [
+    "T1562"
+   ],
+   "sha256": "7061c05eec0c9c1ec1fd37ec6ae4f3b95b07945dc83ffe3d84f07e8166bc8db3",
+   "conversion_errors": {}
+  }
+ },
+ "not_converted": [],
+ "per_rule_files_fired": {
+  "cb7b4aa1-7389-4630-804f-2c663a8b9a66": 7,
+  "1e874f67-e487-43b5-a6e9-9c50d5e27c10": 1,
+  "d841daf2-1dfa-41ab-99e0-f3848ecd3bc7": 3,
+  "dc5a6527-75ce-4469-a51e-33a904fdcc83": 17,
+  "c74371e4-ad5c-4f5b-a006-ae34e9bac3e7": 19,
+  "5f4fcebf-4e4c-4a6d-8fea-4648b17f27a2": 0,
+  "442e4768-426d-4ab2-bfb2-b0930c9febaf": 10,
+  "9a085a91-3b77-4403-af25-e4f7c1a795f0": 0,
+  "1834ceef-0234-4783-a0ae-55d1cf4a0ee1": 5,
+  "bc8be6d4-6889-4395-96d8-2ed8ba67c06e": 12,
+  "284343f8-2db0-433e-866c-86dbb6b6fa0d": 3,
+  "e9087a3b-9576-43f4-87ba-845d4a5e7663": 1,
+  "57176aa7-4b8b-447b-916d-8b11e63c3e35": 7,
+  "ef35b0f2-7b2b-47a3-9356-2aecd12ba749": 8,
+  "152213c9-120a-4e85-b5c9-5cfb0181ac7c": 4,
+  "a0a281cf-b4ce-48fa-b1c5-37506a0d9146": 12,
+  "ddc8fbdc-8281-4139-a7b5-25ff25fb1cef": 14,
+  "8de7bd96-7076-458a-8493-f8ae67f9bd04": 1,
+  "28859ddf-f2b6-4119-bf99-54283aee7aee": 0,
+  "f2561bd4-4940-4a49-91c3-0aeae711eb7a": 39,
+  "bc5aa12a-76ed-4024-9f11-3a2037ae6bfb": 2,
+  "1a641bc8-a3a0-4a95-856c-9255313125c2": 2,
+  "b306bcfd-f184-4d56-ba73-9831f46d6779": 0,
+  "3e1c6495-797f-46d1-a785-4f7f2ee7ac8d": 1,
+  "6fe5ec52-5b3d-465b-ab8a-20b35b754159": 1,
+  "088b1114-0d87-4ee7-aff8-1e0302add8c8": 0,
+  "7ef21578-8df3-4adc-9a09-b5803a5ac8cd": 0,
+  "32eeb391-1b23-4010-9750-1f8151ed41f5": 0,
+  "0d8ed7ae-f64c-465e-9488-390be8da3398": 1,
+  "b6445a71-ce29-49ba-81ec-00c8e09a65b7": 2,
+  "7d8d5417-a9d7-4494-aadb-08481a4b333d": 1,
+  "b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4": 2,
+  "2a7b14d7-48bc-48c3-9dca-2d356ac64373": 1,
+  "6a05c03b-5263-4bdf-b98d-f5250803bd6c": 0,
+  "3e1de09a-bbda-491b-b396-90823c85cca3": 3,
+  "37156c58-86c3-49b9-a281-acb65d20542e": 5,
+  "4b0fd7a2-6c1e-4f43-9d55-3f0a2b8e7c61": 0,
+  "e6ea5bec-f440-45d4-a53c-df8db44ccf92": 11,
+  "f8ebf545-00d1-406b-9166-b0e6d7651781": 0,
+  "fa2934ce-f80b-4a28-a735-0287789f73cb": 3,
+  "70911191-fc9f-4b1e-86f5-31fc8fc4d3b4": 0,
+  "84e33bbb-98a6-44bb-95e3-d7a0c0c73a5a": 1,
+  "d4e34440-8e17-4bd8-934c-f36e731e073c": 2,
+  "fcf01015-4ac4-4427-84a3-f8df1d4310af": 5,
+  "805c64f2-78c1-45f7-8615-318a9a2134a4": 0,
+  "52f0eeae-0135-49aa-a582-c1ea2bb2c9ba": 1,
+  "56e53b8e-388c-4cf6-94b0-6ad4d429bd05": 9,
+  "99044d74-3e77-4d05-82e4-598b6bcd681a": 5,
+  "85821585-c2ef-4dff-8586-76ec5b02e226": 12,
+  "f8ea4a7b-5b43-47d7-abb0-f53b6ecf797b": 5
+ },
+ "summary": {
+  "detected": 91,
+  "scored": 174,
+  "rate": 0.523,
+  "macro_rate": 0.5638,
+  "per_technique": {
+   "T1003": {
+    "detected": 22,
+    "scored": 34
+   },
+   "T1021": {
+    "detected": 16,
+    "scored": 42
+   },
+   "T1047": {
+    "detected": 5,
+    "scored": 13
+   },
+   "T1053": {
+    "detected": 9,
+    "scored": 13
+   },
+   "T1059": {
+    "detected": 1,
+    "scored": 19
+   },
+   "T1070": {
+    "detected": 2,
+    "scored": 2
+   },
+   "T1098": {
+    "detected": 4,
+    "scored": 6
+   },
+   "T1110": {
+    "detected": 0,
+    "scored": 3
+   },
+   "T1136": {
+    "detected": 2,
+    "scored": 3
+   },
+   "T1543": {
+    "detected": 3,
+    "scored": 5
+   },
+   "T1547": {
+    "detected": 9,
+    "scored": 9
+   },
+   "T1558": {
+    "detected": 1,
+    "scored": 2
+   },
+   "T1562": {
+    "detected": 17,
+    "scored": 23
+   }
+  },
+  "cross_technique_alerts": {
+   "pairs": 120,
+   "files": 71
+  }
+ }
+}

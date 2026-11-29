@@ -1,11 +1,12 @@
-title: Shell Spawned By DCOM-Activated Application
+title: Shell Spawned By DCOM-Activated MMC Or Office Application
 id: 9a085a91-3b77-4403-af25-e4f7c1a795f0
 status: experimental
 description: |
-  A command shell or script host started by an application that was launched through DCOM
-  (mmc.exe via MMC20.Application, excel.exe via Excel.Application, or explorer.exe via
-  ShellWindows/ShellBrowserWindow with -Embedding). This is DCOM lateral movement.
-  Data source: process creation (Sysmon 1 or Security 4688).
+  A command shell or script host started by mmc.exe or an Office application that was launched
+  through DCOM (MMC20.Application, Excel.Application; the parent command line carries -Embedding).
+  This is DCOM lateral movement. Not covered: the ShellWindows/ShellBrowserWindow variant, whose
+  parent is the already-running explorer.exe and looks like a user starting a shell.
+  Data source: Sysmon 1 only (needs ParentCommandLine, which Security 4688 does not record).
 author: dragonday3
 date: 2026-11-29
 tags:
