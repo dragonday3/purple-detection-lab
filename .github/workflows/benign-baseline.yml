@@ -1,0 +1,37 @@
+# Synthetic CI-runner benign baseline (PREREG.md section 6). Run manually, once.
+name: benign-baseline
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable logging (Sysmon, audit policy, PowerShell logging)
+        shell: pwsh
+        run: ./baseline/windows/setup-logging.ps1 -Out baseline-out
+      - name: Scripted admin workload (~10 min)
+        shell: pwsh
+        run: ./baseline/windows/workload.ps1 -Minutes 10 -Out baseline-out
+      - name: Export event logs
+        shell: pwsh
+        run: |
+          $channels = "Security", "System", "Application", "Microsoft-Windows-Sysmon/Operational",
+            "Microsoft-Windows-PowerShell/Operational", "Windows PowerShell",
+            "Microsoft-Windows-TaskScheduler/Operational", "Microsoft-Windows-WMI-Activity/Operational",
+            "Microsoft-Windows-Windows Defender/Operational", "Microsoft-Windows-WinRM/Operational"
+          foreach ($ch in $channels) {
+            $file = "baseline-out/" + ($ch -replace '[/ ]', '_') + ".evtx"
+            wevtutil epl $ch $file
+            if ($LASTEXITCODE -ne 0) { Add-Content baseline-out/env.txt "export_failed=$ch" }
+          }
+          Add-Content baseline-out/env.txt "exported_utc=$((Get-Date).ToUniversalTime().ToString('o'))"
+          Get-ChildItem baseline-out -File | Get-FileHash -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content baseline-out/sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benign-baseline
+          path: baseline-out
+          retention-days: 30

@@ -5,10 +5,10 @@ Splunk SPL, Microsoft Sentinel KQL, Elastic and QRadar AQL, and evaluated offlin
 against labelled attack logs (public EVTX datasets plus logs from a self-built
 pentest lab).
 
-**Status: setup.** No rules or results yet. The evaluation protocol (technique
-list, true/false-positive definitions, dev vs held-out split) will be committed
-and pushed in `PREREG.md` before any rule is written; the push date on GitHub
-shows the order.
+**Status: pre-registered.** No rules or results yet. The evaluation protocol is in
+[PREREG.md](PREREG.md): 13 techniques, 160 scored held-out files, true/false-positive definitions,
+the dev vs held-out split, a synthetic benign baseline and a stock SigmaHQ comparison. It was
+committed and pushed before any rule was written; the push date on GitHub shows the order.
 
 ## Scope and honesty notes
 
