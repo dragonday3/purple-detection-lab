@@ -1,6 +1,10 @@
 # Synthetic CI-runner benign baseline (PREREG.md section 6). Run manually, once.
+# Started by pushing a tag baseline-run-* (the tag marks the exact commit that ran) or by dispatch.
 name: benign-baseline
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    tags: ["baseline-run-*"]
 permissions:
   contents: read
 jobs:
