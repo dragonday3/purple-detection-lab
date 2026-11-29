@@ -12,7 +12,7 @@ a sliding 5-minute window in the offline evaluator, so counts near a bin edge ca
 | Target | Converted | Syntax-validated |
 |---|---|---|
 | Splunk SPL | 50/50 | n/a |
-| Sentinel KQL | 32/50 | not run |
+| Sentinel KQL | 32/50 | 32/32 |
 | Elastic Lucene | 47/50 | 47/47 |
 | Elastic ES|QL | 50/50 | n/a |
 | QRadar AQL | 19/50 | n/a |

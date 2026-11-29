@@ -69,8 +69,8 @@ See [queries/README.md](queries/README.md) for the full table and every failure.
 |---|---|---|
 | Splunk SPL | 50/50 | converted |
 | Elastic ES\|QL | 50/50 | converted |
-| Elastic Lucene | 47/50 | converted, and all 47 parse with luqum (runs in CI). Correlations can't be expressed. |
-| Sentinel KQL | 32/50 | converted. Kusto.Language parse step runs in CI; see queries/README.md for its result. Security-log rules use SecurityEvent, others use ASIM tables. No correlations. Queries a pipeline broke (a literal `*` in a string match) count as failures. |
+| Elastic Lucene | 47/50 | syntax-validated: all 47 parse with luqum in CI. Correlations can't be expressed. |
+| Sentinel KQL | 32/50 | syntax-validated: all 32 parse with Microsoft Kusto.Language in CI ([run 46300867625](https://github.com/dragonday3/purple-detection-lab/actions/runs/46300867625)). This is a syntax check only: tables and columns aren't checked. Security-log rules use SecurityEvent, others use ASIM tables. No correlations. Queries a pipeline broke (a literal `*` in a string match) count as failures. |
 | QRadar AQL | 19/50 | converted, best effort. Backend 0.3.2 lacks many Windows field mappings. |
 
 CI (`.github/workflows/ci.yml`) runs metadata checks, `sigma check`, all conversions and both
