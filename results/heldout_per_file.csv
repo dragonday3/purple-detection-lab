@@ -1,161 +1,161 @@
-label,file,events,detected_ours,detected_sigmahq,our_rules,miss_reason
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID1-12-13-Wdigest authentication activation,3,no,no,,rule logic did not match: credential_dump_commandline
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID1-LSASS dump with LSASSY (SYSMON),14,yes,yes,credential_dump_commandline lsass_memory_access_sysmon,
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID10-Mimikatz LSASS process dump,3,yes,yes,lsass_memory_access_sysmon,
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID11-LSASS credentials dump via Task Manager,1,no,yes,,event type read only by rules for other techniques
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID11-Mimikatz LSA SSP clear text password exfiltration,1,no,no,,event type read only by rules for other techniques
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID325-327-IFM created - ESENT,4,no,yes,,no rule for these event types
-T1003,"TA0006-Credential Access/T1003-Credential dumping/ID4656, 5145, 4674-Impacket secret dump via SMB",41,no,yes,,"fired under another technique: admin_share_access_remote, remote_exec_named_pipes, security_log_cleared"
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4656-4663-4658 Mimikatz sekurlsa password dump,7,yes,yes,lsass_handle_request_security,
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4661-4658 Mimikatz sekurlsa password dump SAM,186,no,no,,no rule for these event types
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4661-Suspicious SAM access to password attributes by LSASS (Dcshadow),20,no,no,,no rule for these event types
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4662-DCsync attack using Mimikatz,20,yes,yes,dcsync_replication_request,
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4663-Task Manager used to dump LSASS process,2,yes,no,lsass_handle_request_security,
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4688-4663-4656-LSASS dump with LSASSY (process),28,yes,yes,credential_dump_commandline lsass_handle_request_security,
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4688-Diskshadow abuse,4,no,no,,rule logic did not match: credential_dump_commandline
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4688-IFM created,5,yes,yes,credential_dump_commandline,
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4688-Task Manager access indicator for potential LSASS dump,9,no,no,,rule logic did not match: credential_dump_commandline
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4756-Exchange critical group change (DCsync),3,no,no,,event type read only by rules for other techniques
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID4794-4688-DSRM password set with NTDSutil,2,no,yes,,fired under another technique: account_security_change
-T1003,TA0006-Credential Access/T1003-Credential dumping/ID800-4103-4104-LSASS dump with LSASSY (PowerShell),56,no,yes,,rule logic did not match: credential_dump_powershell
-T1021.001,"TA0008-Lateral Movement/T1021.001-Remote Desktop Protocol/ID4688,4778,4779 RDP hijack direct",14,no,yes,,"rule logic did not match: dcom_mmc_child_process, winrm_remote_shell_child"
-T1021.001,TA0008-Lateral Movement/T1021.001-Remote Desktop Protocol/ID4688-4778 RDP hijack command execution,22,no,yes,,"rule logic did not match: dcom_mmc_child_process, winrm_remote_shell_child"
-T1021.001,TA0008-Lateral Movement/T1021.001-Remote Desktop Protocol/ID4825-Denied RDP connection with valid credentials,2,no,yes,,no rule for these event types
-T1021.002,"TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID4688,4697,5140-5145 PSexec remote execution + admin share",30,yes,yes,admin_share_access_remote remote_exec_named_pipes,
-T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID4688-4648 Lateral movement with net use,2,no,yes,,"rule logic did not match: dcom_mmc_child_process, winrm_remote_shell_child"
-T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID4688-Network share manipulation via commandline,3,no,no,,fired under another technique: security_log_cleared
-T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5140-ADMIN$ share connection with Golden ticket,2,yes,no,admin_share_access_remote,
-T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5142- New file share created,4,yes,no,admin_share_access_remote,
-T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5142-5143-Mimispool print share created and modified,2,no,no,,no rule for these event types
-T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5145-remote shell execution via SMB admin share,2,yes,no,admin_share_access_remote remote_exec_named_pipes,
-T1021.003,"TA0008-Lateral Movement/T1021.003-Distributed Component Object Model (DCOM)/ID4103,4104-DCOMexec native via PowerShell",5,no,no,,event type read only by rules for other techniques
-T1021.003,"TA0008-Lateral Movement/T1021.003-Distributed Component Object Model (DCOM)/ID4688,4674-DCOMexec process spawned",12,no,yes,,"rule logic did not match: dcom_mmc_child_process, rdp_remote_interactive_logon, winrm_remote_shell_child"
-T1021.004,TA0008-Lateral Movement/T1021.004-Remote Service SSH/ID4-OpenSSH server listening,6,no,yes,,no rule for these event types
-T1021.004,TA0008-Lateral Movement/T1021.004-Remote Service SSH/ID4103-4104-OpenSSH server activation and config,240,no,no,,event type read only by rules for other techniques
-T1021.004,TA0008-Lateral Movement/T1021.004-Remote Service SSH/ID4103-4104-OpenSSH server install,30,no,no,,event type read only by rules for other techniques
-T1021.006,TA0008-Lateral Movement/T1021.006-Windows Remote Management/ID4656-WS Management listener enumeration,29,no,no,,event type read only by rules for other techniques
-T1047,TA0002-Execution/T1047-Windows Management Instrumentation/ID1-WMI spwaning PowerShell process - WMImplant,1,yes,yes,wmiprvse_spawns_shell,
-T1047,TA0002-Execution/T1047-Windows Management Instrumentation/ID1-WMIexec process execution,1,no,no,,"rule logic did not match: wmic_remote_process_create, wmiprvse_spawns_shell"
-T1047,TA0002-Execution/T1047-Windows Management Instrumentation/ID3-7-10-Suspicious DLL loaded (CME+Mimikatz),5,no,no,,fired under another technique: lsass_memory_access_sysmon
-T1047,TA0002-Execution/T1047-Windows Management Instrumentation/ID4688-5145-WMIexec execution via SMB,1023,no,yes,,"fired under another technique: admin_share_access_remote, security_log_cleared"
-T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID4688-4698 Persistent scheduled task with SYSTEM privileges creation,4,yes,yes,schtasks_create_commandline,
-T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID4688-Interactive shell using AT schedule task,1,no,yes,,rule logic did not match: schtasks_create_commandline
-T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID4688-Scheduled task creation,1,yes,yes,schtasks_create_commandline,
-T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID4698-4699-Fast created & deleted task by ATexec (susp. arg.),2,yes,no,scheduled_task_suspicious_action,
-T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID4698-4699-Fast created & deleted task by SMBexec (sups. arg.),2,yes,no,scheduled_task_suspicious_action,
-T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID5145-Remote schedule task creation (ATexec),4,no,no,,"fired under another technique: admin_share_access_remote, remote_exec_named_pipes"
-T1059.001,TA0002-Execution/T1059.001-PowerShell/ID4103-4104-Payload download via PowerShell,3,yes,yes,powershell_scriptblock_offensive,
-T1059.001,TA0002-Execution/T1059.001-PowerShell/ID4688-Encoded PowerShell MSF payload via process execution,59,no,yes,,fired under another technique: service_install_suspicious_path_security
-T1059.001,TA0002-Execution/T1059.001-PowerShell/ID800-4103-Interactive PipeShell over named pipe (server and client),30,no,no,,rule logic did not match: powershell_scriptblock_offensive
-T1059.003,TA0002-Execution/T1059.003-Windows Command Shell/ID4688-SQL Server payload injectection for reverse shell (MSF),140,no,yes,,rule logic did not match: powershell_encoded_command
-T1070.001,TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID104-1102-Event log cleared,91,yes,yes,event_log_cleared_system security_log_cleared,
-T1070.001,TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID4688-Clear event log attempt (native),28,yes,yes,log_clear_commandline,
-T1070.001,TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID4688-Clear event log attempt (wmi),2,yes,yes,security_log_cleared,
-T1070.001,TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID800-4103-4104-Clear event log attempt,6,no,yes,,event type read only by rules for other techniques
-T1070.006,TA0005-Defense Evasion/T1070.006-Timestomp/ID4616-system time changed,8,no,yes,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID33205-SQL Server member added to database role,1,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID33205-SQL Server member added to server role,1,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID33205-SQL Server user linked to a database,1,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4688-SPN added to an account,2,no,no,,event type read only by rules for other techniques
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4723-5145-password reset with changeNTLM (Mimikatz),1,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4724-5145-password reset with setNTLM (Mimikatz),8,yes,no,account_security_change,
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4728-4756-Member added to sensitive domain groups,4,yes,yes,privileged_group_member_added,
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4728-Massive account group membership change,11,no,yes,,rule logic did not match: privileged_group_member_added
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4728-Member adding to a group by the same account,1,no,yes,,rule logic did not match: privileged_group_member_added
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-4733-Quick added-removed user from local group,5,yes,yes,privileged_group_member_added,
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-DNSadmin new member added,1,yes,no,privileged_group_member_added,
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-User added to local admin groups,3,yes,yes,privileged_group_member_added,
-T1098,"TA0003-Persistence/T1098.xxx-Account manipulation/ID4738,5136-SPN set on user account",4,yes,yes,ad_sensitive_attribute_modified,
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Account is sensitive and cannot be delegated,2,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Account with password not required,2,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Do not require Kerberos preauthentication,2,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Password cannot be changed,2,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Password never expires,2,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Use only Kerberos DES encryption types,2,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-User set with reversible psw encryption,2,no,no,,no rule for these event types
-T1098,"TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-Enable Trust this computer for delegation (to any service, Kerberos only)",3,no,no,,rule logic did not match: ad_sensitive_attribute_modified
-T1098,"TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-Enable Trust this computer for delegation (to specified service, Kerberos only)",9,yes,yes,ad_sensitive_attribute_modified,
-T1098,"TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-Enable Trust this computer for delegation (to specified service, any protocol)",9,yes,yes,ad_sensitive_attribute_modified,
-T1098,"TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-SPN set on computer account",2,yes,no,ad_sensitive_attribute_modified,
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4742-SPN set on computer account (DCshadow),3,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4756-Exchange admin group change,15,no,no,,rule logic did not match: privileged_group_member_added
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4781-4738-User renamed to admin or likely,2,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4781-Computer account renamed without a trailing $ (CVE-2021-42278),2,no,no,,no rule for these event types
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID5136-4662 AD object owner changed,9,no,no,,"rule logic did not match: ad_acl_abuse_rights_granted, ad_sensitive_attribute_modified"
-T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID5136-Computer account set for RBCD delegation,5,yes,yes,ad_sensitive_attribute_modified,
-T1110,"TA0006-Credential Access/T1110.xxx-Brut force/ID 4776,4625-AccountRestore local bruteforce",16,yes,no,failed_logon_burst,
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID18456-SQL Server failed login because only Windows auth,6,no,yes,,no rule for these event types
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID33205-SQL Server failed login because only Windows auth,6,no,no,,no rule for these event types
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID33205-SQL Server failed login with SA wrong password,27,no,no,,no rule for these event types
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID33205-SQL Server failed login with non existing accounts,72,no,no,,no rule for these event types
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4-OpenSSH brutforce with non existing users (sshd logs),7,no,no,,no rule for these event types
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4-OpenSSH brutforce with valid users,7,no,no,,no rule for these event types
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4625-OpenSSH brutforce with non existing users,20,no,no,,fired under another technique: security_log_cleared
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4625-OpenSSH brutforce with valid users,11,no,no,,below correlation threshold: failed_logon_burst
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4768-4771-Kerberos brutforce with non existing users,52,no,no,,fired under another technique: asrep_roasting_no_preauth
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4768-4771-Kerberos user enumeration (Kerbrute),42,yes,no,kerberos_preauth_failure_burst,
-T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4771-Kerberos brutforce with valid user,54,yes,no,kerberos_preauth_failure_burst,
-T1136,TA0003-Persistence/T1136-Create account/ID33205-SQL Server Disabled SA user activated,1,no,no,,no rule for these event types
-T1136,TA0003-Persistence/T1136-Create account/ID33205-SQL Server local user created,1,no,no,,no rule for these event types
-T1136,TA0003-Persistence/T1136-Create account/ID4688-User creation via commandline,9,yes,yes,net_user_add_commandline user_account_created,
-T1136,"TA0003-Persistence/T1136-Create account/ID472, 4728 Hidden user creation",21,yes,yes,hidden_or_computer_like_account_created user_account_created,
-T1136,TA0003-Persistence/T1136-Create account/ID4720-4726 Fast created-deleted user,2,yes,yes,user_account_created,
-T1136,TA0003-Persistence/T1136-Create account/ID4720-Admin like user created,1,yes,yes,user_account_created,
-T1136,TA0003-Persistence/T1136-Create account/ID4720-Fake computer account created,1,yes,yes,hidden_or_computer_like_account_created user_account_created,
-T1136,TA0003-Persistence/T1136-Create account/ID4720-Local user created,2,yes,yes,user_account_created,
-T1136,TA0003-Persistence/T1136-Create account/ID4722-Guest account activated,1,no,no,,no rule for these event types
-T1136,TA0003-Persistence/T1136-Create account/ID4741-Computer account created with privileges,1,yes,no,hidden_or_computer_like_account_created,
-T1136,TA0003-Persistence/T1136-Create account/ID4742-4743-Fast created & deleted computer account,3,no,no,,no rule for these event types
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID13-New service for Mimikatz,2,no,no,,rule logic did not match: service_imagepath_modified_registry
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-4697 RDP hijack via service creation,3,yes,yes,sc_create_or_config_binpath service_install_suspicious_path_security,
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Command SC to create service on remote host,1,yes,yes,sc_create_or_config_binpath,
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service abuse with Failure Command,2,no,yes,,rule logic did not match: sc_create_or_config_binpath
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service abuse with malicious path,3,yes,yes,sc_create_or_config_binpath,
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service created (command),2,yes,yes,sc_create_or_config_binpath,
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service permissions modified (registry),2,no,no,,rule logic did not match: sc_create_or_config_binpath
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service permissions modified (sc),1,no,yes,,rule logic did not match: sc_create_or_config_binpath
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4697-MSF payload deployed via service,1,yes,yes,service_install_suspicious_path_security,
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4697-New service for Mimikatz,2,no,no,,fired under another technique: security_log_cleared
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-4697-SMBexec service registration,2,yes,yes,service_install_suspicious_path_security service_install_suspicious_path_system,
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-7036 PSexec service installation,4,yes,no,service_install_suspicious_path_system,
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-New service for Mimikatz +npcap,6,no,no,,rule logic did not match: service_install_suspicious_path_system
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-Random service installation,2,no,no,,fired under another technique: event_log_cleared_system
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID800-4103-4104-Service abuse with Failure Command,10,no,no,,event type read only by rules for other techniques
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID800-4103-4104-Service abuse with malicious path,10,no,no,,event type read only by rules for other techniques
-T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID800-4103-4104-Service creation (PowerShell),8,no,no,,event type read only by rules for other techniques
-T1547,TA0003-Persistence/T1547-Boot or Logon Autostart Execution/ID12-LSA Protect mode enabled RunAsPPL,3,no,no,,event type read only by rules for other techniques
-T1547,TA0003-Persistence/T1547-Boot or Logon Autostart Execution/ID4622-New SSP loaded in LSA (only legitim),420,no,no,,no rule for these event types
-T1547,TA0003-Persistence/T1547-Boot or Logon Autostart Execution/ID4664-symbolic link created,1,no,no,,no rule for these event types
-T1558,TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4624-Success login with Golden ticket,10,no,no,,event type read only by rules for other techniques
-T1558,TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4768-4769-Kerberos host ticket without a trailing $,2,no,no,,"rule logic did not match: asrep_roasting_no_preauth, kerberoasting_rc4_service_ticket"
-T1558,TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4768-Kerberos AS-REP Roasting,1,yes,no,asrep_roasting_no_preauth,
-T1558,TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4769-Golden ticket issued,10,no,no,,rule logic did not match: kerberoasting_rc4_service_ticket
-T1558,TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4769-Kerberoast ticket with low encryption,10,yes,yes,kerberoasting_rc4_service_ticket,
-T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID1-SYSMON driver unload (FilterManager),1,no,no,,"rule logic did not match: defender_tampering_commandline, logging_or_firewall_tampering_commandline"
-T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID13-Defender service configuration disabled,2,no,no,,rule logic did not match: logging_tampering_registry
-T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID4688-Defender critical features disabled (command),9,no,no,,"rule logic did not match: defender_tampering_commandline, logging_or_firewall_tampering_commandline"
-T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID4688-Defender service deactivation attempt,5,no,yes,,"rule logic did not match: defender_tampering_commandline, logging_or_firewall_tampering_commandline"
-T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID5007-Defender threat exclusion (native),4,no,no,,no rule for these event types
-T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID8-Module Virtualization disabled (Credential Guard),32,no,no,,event type read only by rules for other techniques
-T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID800-4103-4104 Defender critical features disabled (PowerShell),50,yes,yes,defender_tampering_scriptblock logging_tampering_powershell,
-T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID800-4103-4104 Defender default action allow any (PowerShell),10,yes,no,logging_tampering_powershell,
-T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID800-4103-4104 Defender exclusion added (PowerShell),20,yes,yes,defender_tampering_scriptblock logging_tampering_powershell,
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server  audit object disabled,4,no,no,,no rule for these event types
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server Database audit specification deleted,4,no,no,,no rule for these event types
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server Database audit specification disabled,2,no,no,,no rule for these event types
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server audit object deleted,4,no,no,,no rule for these event types
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server audit specification deleted,2,no,no,,no rule for these event types
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server audit specification disabled,2,no,no,,no rule for these event types
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4688-Audit policy clear attempt,2,yes,yes,logging_or_firewall_tampering_commandline,
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4688-Audit policy deactivation attempt,3,yes,yes,logging_or_firewall_tampering_commandline,
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4719-Audit policy deactivation,30,yes,yes,audit_policy_or_eventlog_tampering_security,
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4739-Domain policy changed by non system account,1,no,no,,no rule for these event types
-T1562.002,"TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4885,4876,4877,5123,5124-ADCS PKI OCSP",13,no,no,,no rule for these event types
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4908-Special group table changed,4,no,no,,no rule for these event types
-T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID541-DNS server auditing changed,6,no,no,,no rule for these event types
-T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID2003-4950-Firewall disabled,6,no,yes,,no rule for these event types
-T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID2004-Any any firewall rule created,1,no,yes,,no rule for these event types
-T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID2004-New firewall rule created by PowerShell,1,no,no,,no rule for these event types
-T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID4103-4104-2004-OpenSSH firewall rule activation,391,no,yes,,"rule logic did not match: defender_tampering_commandline, defender_tampering_scriptblock, logging_or_firewall_tampering_commandline, logging_tampering_powershell"
-T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID4688-5447-4950-Firewall disabled (command),998,yes,yes,logging_or_firewall_tampering_commandline,
-T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID800-4103-Firewall disabled,10,yes,yes,logging_tampering_powershell,
+label,file,events,detected_ours,detected_sigmahq,our_matching_rules,our_other_rules_fired,sigmahq_matching_rules,miss_reason
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID1-12-13-Wdigest authentication activation,3,no,no,,,,"technique rule reads the event, did not match: credential_dump_commandline"
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID1-LSASS dump with LSASSY (SYSMON),14,yes,yes,credential_dump_commandline lsass_memory_access_sysmon,wmiprvse_spawns_shell,proc_access_win_lsass_dump_comsvcs_dll proc_access_win_lsass_memdump proc_creation_win_rundll32_process_dump_via_comsvcs proc_creation_win_susp_lsass_dmp_cli_keywords,
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID10-Mimikatz LSASS process dump,3,yes,yes,lsass_memory_access_sysmon,,proc_access_win_hktl_generic_access proc_creation_win_hktl_mimikatz_command_line,
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID11-LSASS credentials dump via Task Manager,1,no,yes,,,file_event_win_lsass_default_dump_file_names file_event_win_taskmgr_lsass_dump,event read only by other-technique rules
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID11-Mimikatz LSA SSP clear text password exfiltration,1,no,no,,,,event read only by other-technique rules
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID325-327-IFM created - ESENT,4,no,yes,,,win_esent_ntdsutil_abuse,no rule reads these events
+T1003,"TA0006-Credential Access/T1003-Credential dumping/ID4656, 5145, 4674-Impacket secret dump via SMB",41,no,yes,,admin_share_access_remote remote_exec_named_pipes security_log_cleared,win_security_impacket_secretdump,"technique rule reads the event, did not match: lsass_handle_request_security, sam_registry_handle_security"
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4656-4663-4658 Mimikatz sekurlsa password dump,7,yes,yes,lsass_handle_request_security,security_log_cleared,win_security_lsass_access_non_system_account win_security_susp_lsass_dump_generic,
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4661-4658 Mimikatz sekurlsa password dump SAM,186,no,no,,,,no rule reads these events
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4661-Suspicious SAM access to password attributes by LSASS (Dcshadow),20,no,no,,,,no rule reads these events
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4662-DCsync attack using Mimikatz,20,yes,yes,dcsync_replication_request,,win_security_ad_replication_non_machine_account win_security_dcsync,
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4663-Task Manager used to dump LSASS process,2,yes,no,lsass_handle_request_security,,,
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4688-4663-4656-LSASS dump with LSASSY (process),28,yes,yes,credential_dump_commandline lsass_handle_request_security,admin_share_access_remote,proc_creation_win_rundll32_process_dump_via_comsvcs proc_creation_win_susp_lsass_dmp_cli_keywords win_security_lsass_access_non_system_account win_security_susp_lsass_dump_generic,
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4688-Diskshadow abuse,4,no,no,,,,"technique rule reads the event, did not match: credential_dump_commandline"
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4688-IFM created,5,yes,yes,credential_dump_commandline,,proc_creation_win_ntdsutil_susp_usage proc_creation_win_ntdsutil_usage proc_creation_win_susp_ntds,
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4688-Task Manager access indicator for potential LSASS dump,9,no,no,,,,"technique rule reads the event, did not match: credential_dump_commandline"
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4756-Exchange critical group change (DCsync),3,no,no,,,,event read only by other-technique rules
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID4794-4688-DSRM password set with NTDSutil,2,no,yes,,account_security_change,proc_creation_win_ntdsutil_usage,"technique rule reads the event, did not match: credential_dump_commandline"
+T1003,TA0006-Credential Access/T1003-Credential dumping/ID800-4103-4104-LSASS dump with LSASSY (PowerShell),56,no,yes,,,posh_ps_susp_getprocess_lsass,"technique rule reads the event, did not match: credential_dump_powershell"
+T1021.001,"TA0008-Lateral Movement/T1021.001-Remote Desktop Protocol/ID4688,4778,4779 RDP hijack direct",14,no,yes,,,proc_creation_win_tscon_rdp_redirect,"technique rule reads the event, did not match: dcom_mmc_child_process, winrm_remote_shell_child"
+T1021.001,TA0008-Lateral Movement/T1021.001-Remote Desktop Protocol/ID4688-4778 RDP hijack command execution,22,no,yes,,,proc_creation_win_tscon_rdp_redirect,"technique rule reads the event, did not match: dcom_mmc_child_process, winrm_remote_shell_child"
+T1021.001,TA0008-Lateral Movement/T1021.001-Remote Desktop Protocol/ID4825-Denied RDP connection with valid credentials,2,no,yes,,,win_security_not_allowed_rdp_access,no rule reads these events
+T1021.002,"TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID4688,4697,5140-5145 PSexec remote execution + admin share",30,yes,yes,admin_share_access_remote remote_exec_named_pipes,service_install_suspicious_path_security,win_security_lm_namedpipe,
+T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID4688-4648 Lateral movement with net use,2,no,yes,,,proc_creation_win_net_use_mount_admin_share proc_creation_win_net_use_mount_share,"technique rule reads the event, did not match: dcom_mmc_child_process, winrm_remote_shell_child"
+T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID4688-Network share manipulation via commandline,3,no,no,,security_log_cleared,,"technique rule reads the event, did not match: dcom_mmc_child_process, winrm_remote_shell_child"
+T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5140-ADMIN$ share connection with Golden ticket,2,yes,no,admin_share_access_remote,,,
+T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5142- New file share created,4,yes,no,admin_share_access_remote,,,
+T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5142-5143-Mimispool print share created and modified,2,no,no,,,,no rule reads these events
+T1021.002,TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5145-remote shell execution via SMB admin share,2,yes,no,admin_share_access_remote remote_exec_named_pipes,,,
+T1021.003,"TA0008-Lateral Movement/T1021.003-Distributed Component Object Model (DCOM)/ID4103,4104-DCOMexec native via PowerShell",5,no,no,,,,event read only by other-technique rules
+T1021.003,"TA0008-Lateral Movement/T1021.003-Distributed Component Object Model (DCOM)/ID4688,4674-DCOMexec process spawned",12,no,yes,,,proc_creation_win_mmc_mmc20_lateral_movement,"technique rule reads the event, did not match: dcom_mmc_child_process, rdp_remote_interactive_logon, winrm_remote_shell_child"
+T1021.004,TA0008-Lateral Movement/T1021.004-Remote Service SSH/ID4-OpenSSH server listening,6,no,yes,,,win_sshd_openssh_server_listening_on_socket,no rule reads these events
+T1021.004,TA0008-Lateral Movement/T1021.004-Remote Service SSH/ID4103-4104-OpenSSH server activation and config,240,no,no,,,,event read only by other-technique rules
+T1021.004,TA0008-Lateral Movement/T1021.004-Remote Service SSH/ID4103-4104-OpenSSH server install,30,no,no,,,,event read only by other-technique rules
+T1021.006,TA0008-Lateral Movement/T1021.006-Windows Remote Management/ID4656-WS Management listener enumeration,29,no,no,,,,event read only by other-technique rules
+T1047,TA0002-Execution/T1047-Windows Management Instrumentation/ID1-WMI spwaning PowerShell process - WMImplant,1,yes,yes,wmiprvse_spawns_shell,,proc_creation_win_wmiprvse_spawning_process proc_creation_win_wmiprvse_spawns_powershell,
+T1047,TA0002-Execution/T1047-Windows Management Instrumentation/ID1-WMIexec process execution,1,no,no,,,,"technique rule reads the event, did not match: wmic_remote_process_create, wmiprvse_spawns_shell"
+T1047,TA0002-Execution/T1047-Windows Management Instrumentation/ID3-7-10-Suspicious DLL loaded (CME+Mimikatz),5,no,no,,lsass_memory_access_sysmon,,fired under another technique: lsass_memory_access_sysmon
+T1047,TA0002-Execution/T1047-Windows Management Instrumentation/ID4688-5145-WMIexec execution via SMB,1023,no,yes,,admin_share_access_remote security_log_cleared,proc_creation_win_hktl_crackmapexec_execution_patterns,"technique rule reads the event, did not match: wmic_remote_process_create, wmiprvse_spawns_shell"
+T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID4688-4698 Persistent scheduled task with SYSTEM privileges creation,4,yes,yes,schtasks_create_commandline,,proc_creation_win_schtasks_creation proc_creation_win_schtasks_susp_pattern,
+T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID4688-Interactive shell using AT schedule task,1,no,yes,,,proc_creation_win_at_interactive_execution,"technique rule reads the event, did not match: schtasks_create_commandline"
+T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID4688-Scheduled task creation,1,yes,yes,schtasks_create_commandline,,proc_creation_win_schtasks_creation,
+T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID4698-4699-Fast created & deleted task by ATexec (susp. arg.),2,yes,no,scheduled_task_suspicious_action,,,
+T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID4698-4699-Fast created & deleted task by SMBexec (sups. arg.),2,yes,no,scheduled_task_suspicious_action,,,
+T1053.005,TA0002-Execution/T1053.005-Scheduled Task/ID5145-Remote schedule task creation (ATexec),4,no,no,,admin_share_access_remote remote_exec_named_pipes,,"fired under another technique: admin_share_access_remote, remote_exec_named_pipes"
+T1059.001,TA0002-Execution/T1059.001-PowerShell/ID4103-4104-Payload download via PowerShell,3,yes,yes,powershell_scriptblock_offensive,,posh_ps_susp_invocation_specific,
+T1059.001,TA0002-Execution/T1059.001-PowerShell/ID4688-Encoded PowerShell MSF payload via process execution,59,no,yes,,service_install_suspicious_path_security,proc_creation_win_powershell_cmdline_special_characters proc_creation_win_powershell_frombase64string proc_creation_win_powershell_non_interactive_execution,"technique rule reads the event, did not match: powershell_encoded_command"
+T1059.001,TA0002-Execution/T1059.001-PowerShell/ID800-4103-Interactive PipeShell over named pipe (server and client),30,no,no,,,,"technique rule reads the event, did not match: powershell_scriptblock_offensive"
+T1059.003,TA0002-Execution/T1059.003-Windows Command Shell/ID4688-SQL Server payload injectection for reverse shell (MSF),140,no,yes,,,proc_creation_win_mshta_inline_vbscript proc_creation_win_susp_script_exec_from_env_folder proc_creation_win_wscript_cscript_mshta_dropper,"technique rule reads the event, did not match: powershell_encoded_command"
+T1070.001,TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID104-1102-Event log cleared,91,yes,yes,event_log_cleared_system security_log_cleared,,win_security_audit_log_cleared win_system_susp_eventlog_cleared,
+T1070.001,TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID4688-Clear event log attempt (native),28,yes,yes,log_clear_commandline,,proc_creation_win_susp_eventlog_clear,
+T1070.001,TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID4688-Clear event log attempt (wmi),2,yes,yes,security_log_cleared,,win_security_audit_log_cleared,
+T1070.001,TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID800-4103-4104-Clear event log attempt,6,no,yes,,,posh_ps_susp_clear_eventlog,event read only by other-technique rules
+T1070.006,TA0005-Defense Evasion/T1070.006-Timestomp/ID4616-system time changed,8,no,yes,,,win_security_susp_time_modification,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID33205-SQL Server member added to database role,1,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID33205-SQL Server member added to server role,1,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID33205-SQL Server user linked to a database,1,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4688-SPN added to an account,2,no,no,,,,event read only by other-technique rules
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4723-5145-password reset with changeNTLM (Mimikatz),1,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4724-5145-password reset with setNTLM (Mimikatz),8,yes,no,account_security_change,,,
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4728-4756-Member added to sensitive domain groups,4,yes,yes,privileged_group_member_added,,win_security_member_added_security_enabled_global_group,
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4728-Massive account group membership change,11,no,yes,,,win_security_member_added_security_enabled_global_group,"technique rule reads the event, did not match: privileged_group_member_added"
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4728-Member adding to a group by the same account,1,no,yes,,,win_security_member_added_security_enabled_global_group,"technique rule reads the event, did not match: privileged_group_member_added"
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-4733-Quick added-removed user from local group,5,yes,yes,privileged_group_member_added,,win_security_user_added_to_local_administrators,
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-DNSadmin new member added,1,yes,no,privileged_group_member_added,,,
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-User added to local admin groups,3,yes,yes,privileged_group_member_added,,win_security_user_added_to_local_administrators,
+T1098,"TA0003-Persistence/T1098.xxx-Account manipulation/ID4738,5136-SPN set on user account",4,yes,yes,ad_sensitive_attribute_modified,,win_security_alert_ad_user_backdoors,
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Account is sensitive and cannot be delegated,2,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Account with password not required,2,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Do not require Kerberos preauthentication,2,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Password cannot be changed,2,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Password never expires,2,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Use only Kerberos DES encryption types,2,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-User set with reversible psw encryption,2,no,no,,,,no rule reads these events
+T1098,"TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-Enable Trust this computer for delegation (to any service, Kerberos only)",3,no,no,,,,"technique rule reads the event, did not match: ad_sensitive_attribute_modified"
+T1098,"TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-Enable Trust this computer for delegation (to specified service, Kerberos only)",9,yes,yes,ad_sensitive_attribute_modified,,win_security_alert_ad_user_backdoors,
+T1098,"TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-Enable Trust this computer for delegation (to specified service, any protocol)",9,yes,yes,ad_sensitive_attribute_modified,,win_security_alert_ad_user_backdoors,
+T1098,"TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-SPN set on computer account",2,yes,no,ad_sensitive_attribute_modified,,,
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4742-SPN set on computer account (DCshadow),3,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4756-Exchange admin group change,15,no,no,,,,"technique rule reads the event, did not match: privileged_group_member_added"
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4781-4738-User renamed to admin or likely,2,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID4781-Computer account renamed without a trailing $ (CVE-2021-42278),2,no,no,,,,no rule reads these events
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID5136-4662 AD object owner changed,9,no,no,,,,"technique rule reads the event, did not match: ad_acl_abuse_rights_granted, ad_sensitive_attribute_modified"
+T1098,TA0003-Persistence/T1098.xxx-Account manipulation/ID5136-Computer account set for RBCD delegation,5,yes,yes,ad_sensitive_attribute_modified,,win_security_account_backdoor_dcsync_rights win_security_alert_ad_user_backdoors,
+T1110,"TA0006-Credential Access/T1110.xxx-Brut force/ID 4776,4625-AccountRestore local bruteforce",16,yes,no,failed_logon_burst,,,
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID18456-SQL Server failed login because only Windows auth,6,no,yes,,,win_mssql_failed_logon,no rule reads these events
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID33205-SQL Server failed login because only Windows auth,6,no,no,,,,no rule reads these events
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID33205-SQL Server failed login with SA wrong password,27,no,no,,,,no rule reads these events
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID33205-SQL Server failed login with non existing accounts,72,no,no,,,,no rule reads these events
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4-OpenSSH brutforce with non existing users (sshd logs),7,no,no,,,,no rule reads these events
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4-OpenSSH brutforce with valid users,7,no,no,,,,no rule reads these events
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4625-OpenSSH brutforce with non existing users,20,no,no,,security_log_cleared,,"below correlation threshold: failed_logon_burst, ntlm_validation_failure_burst"
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4625-OpenSSH brutforce with valid users,11,no,no,,,,below correlation threshold: failed_logon_burst
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4768-4771-Kerberos brutforce with non existing users,52,no,no,,asrep_roasting_no_preauth,,below correlation threshold: kerberos_preauth_failure_burst
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4768-4771-Kerberos user enumeration (Kerbrute),42,yes,no,kerberos_preauth_failure_burst,asrep_roasting_no_preauth,,
+T1110,TA0006-Credential Access/T1110.xxx-Brut force/ID4771-Kerberos brutforce with valid user,54,yes,no,kerberos_preauth_failure_burst,,,
+T1136,TA0003-Persistence/T1136-Create account/ID33205-SQL Server Disabled SA user activated,1,no,no,,,,no rule reads these events
+T1136,TA0003-Persistence/T1136-Create account/ID33205-SQL Server local user created,1,no,no,,,,no rule reads these events
+T1136,TA0003-Persistence/T1136-Create account/ID4688-User creation via commandline,9,yes,yes,net_user_add_commandline user_account_created,,proc_creation_win_net_user_add win_security_user_creation,
+T1136,"TA0003-Persistence/T1136-Create account/ID472, 4728 Hidden user creation",21,yes,yes,hidden_or_computer_like_account_created user_account_created,account_security_change privileged_group_member_added security_log_cleared,win_security_hidden_user_creation win_security_user_creation,
+T1136,TA0003-Persistence/T1136-Create account/ID4720-4726 Fast created-deleted user,2,yes,yes,user_account_created,,win_security_user_creation,
+T1136,TA0003-Persistence/T1136-Create account/ID4720-Admin like user created,1,yes,yes,user_account_created,,win_security_user_creation,
+T1136,TA0003-Persistence/T1136-Create account/ID4720-Fake computer account created,1,yes,yes,hidden_or_computer_like_account_created user_account_created,,win_security_hidden_user_creation win_security_user_creation,
+T1136,TA0003-Persistence/T1136-Create account/ID4720-Local user created,2,yes,yes,user_account_created,,win_security_user_creation,
+T1136,TA0003-Persistence/T1136-Create account/ID4722-Guest account activated,1,no,no,,,,no rule reads these events
+T1136,TA0003-Persistence/T1136-Create account/ID4741-Computer account created with privileges,1,yes,no,hidden_or_computer_like_account_created,,,
+T1136,TA0003-Persistence/T1136-Create account/ID4742-4743-Fast created & deleted computer account,3,no,no,,,,no rule reads these events
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID13-New service for Mimikatz,2,no,no,,,,"technique rule reads the event, did not match: service_imagepath_modified_registry"
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-4697 RDP hijack via service creation,3,yes,yes,sc_create_or_config_binpath service_install_suspicious_path_security,security_log_cleared,proc_creation_win_sc_create_service proc_creation_win_susp_service_creation,
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Command SC to create service on remote host,1,yes,yes,sc_create_or_config_binpath,,proc_creation_win_sc_create_service,
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service abuse with Failure Command,2,no,yes,,,proc_creation_win_sc_service_tamper_for_persistence,"technique rule reads the event, did not match: sc_create_or_config_binpath"
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service abuse with malicious path,3,yes,yes,sc_create_or_config_binpath,,proc_creation_win_sc_service_tamper_for_persistence,
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service created (command),2,yes,yes,sc_create_or_config_binpath,,proc_creation_win_sc_create_service,
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service permissions modified (registry),2,no,no,,,,"technique rule reads the event, did not match: sc_create_or_config_binpath"
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service permissions modified (sc),1,no,yes,,,proc_creation_win_sc_sdset_allow_service_changes,"technique rule reads the event, did not match: sc_create_or_config_binpath"
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4697-MSF payload deployed via service,1,yes,yes,service_install_suspicious_path_security,,win_security_cobaltstrike_service_installs,
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4697-New service for Mimikatz,2,no,no,,security_log_cleared,,"technique rule reads the event, did not match: service_install_suspicious_path_security"
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-4697-SMBexec service registration,2,yes,yes,service_install_suspicious_path_security service_install_suspicious_path_system,,win_system_susp_service_installation_folder,
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-7036 PSexec service installation,4,yes,no,service_install_suspicious_path_system,event_log_cleared_system,,
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-New service for Mimikatz +npcap,6,no,no,,,,"technique rule reads the event, did not match: service_install_suspicious_path_system"
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-Random service installation,2,no,no,,event_log_cleared_system,,"technique rule reads the event, did not match: service_install_suspicious_path_system"
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID800-4103-4104-Service abuse with Failure Command,10,no,no,,,,event read only by other-technique rules
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID800-4103-4104-Service abuse with malicious path,10,no,no,,,,event read only by other-technique rules
+T1543.003,TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID800-4103-4104-Service creation (PowerShell),8,no,no,,,,event read only by other-technique rules
+T1547,TA0003-Persistence/T1547-Boot or Logon Autostart Execution/ID12-LSA Protect mode enabled RunAsPPL,3,no,no,,,,no rule reads these events
+T1547,TA0003-Persistence/T1547-Boot or Logon Autostart Execution/ID4622-New SSP loaded in LSA (only legitim),420,no,no,,,,no rule reads these events
+T1547,TA0003-Persistence/T1547-Boot or Logon Autostart Execution/ID4664-symbolic link created,1,no,no,,,,no rule reads these events
+T1558,TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4624-Success login with Golden ticket,10,no,no,,,,event read only by other-technique rules
+T1558,TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4768-4769-Kerberos host ticket without a trailing $,2,no,no,,,,"technique rule reads the event, did not match: asrep_roasting_no_preauth, kerberoasting_rc4_service_ticket"
+T1558,TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4768-Kerberos AS-REP Roasting,1,yes,no,asrep_roasting_no_preauth,,,
+T1558,TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4769-Golden ticket issued,10,no,no,,,,"technique rule reads the event, did not match: kerberoasting_rc4_service_ticket"
+T1558,TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4769-Kerberoast ticket with low encryption,10,yes,yes,kerberoasting_rc4_service_ticket,,win_security_kerberoasting_activity win_security_susp_rc4_kerberos,
+T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID1-SYSMON driver unload (FilterManager),1,no,no,,,,no rule reads these events
+T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID13-Defender service configuration disabled,2,no,no,,,,"technique rule reads the event, did not match: logging_tampering_registry"
+T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID4688-Defender critical features disabled (command),9,no,no,,,,"technique rule reads the event, did not match: defender_tampering_commandline, logging_or_firewall_tampering_commandline"
+T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID4688-Defender service deactivation attempt,5,no,yes,,,proc_creation_win_sc_disable_service,"technique rule reads the event, did not match: defender_tampering_commandline, logging_or_firewall_tampering_commandline"
+T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID5007-Defender threat exclusion (native),4,no,no,,,,no rule reads these events
+T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID8-Module Virtualization disabled (Credential Guard),32,no,no,,,,no rule reads these events
+T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID800-4103-4104 Defender critical features disabled (PowerShell),50,yes,yes,defender_tampering_scriptblock logging_tampering_powershell,,posh_ps_tamper_windows_defender_set_mp,
+T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID800-4103-4104 Defender default action allow any (PowerShell),10,yes,no,logging_tampering_powershell,,,
+T1562.001,TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID800-4103-4104 Defender exclusion added (PowerShell),20,yes,yes,defender_tampering_scriptblock logging_tampering_powershell,,posh_ps_win_defender_exclusions_added,
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server  audit object disabled,4,no,no,,,,no rule reads these events
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server Database audit specification deleted,4,no,no,,,,no rule reads these events
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server Database audit specification disabled,2,no,no,,,,no rule reads these events
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server audit object deleted,4,no,no,,,,no rule reads these events
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server audit specification deleted,2,no,no,,,,no rule reads these events
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server audit specification disabled,2,no,no,,,,no rule reads these events
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4688-Audit policy clear attempt,2,yes,yes,logging_or_firewall_tampering_commandline,,proc_creation_win_auditpol_susp_execution,
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4688-Audit policy deactivation attempt,3,yes,yes,logging_or_firewall_tampering_commandline,,proc_creation_win_auditpol_susp_execution,
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4719-Audit policy deactivation,30,yes,yes,audit_policy_or_eventlog_tampering_security,,win_security_disable_event_auditing win_security_disable_event_auditing_critical,
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4739-Domain policy changed by non system account,1,no,no,,,,no rule reads these events
+T1562.002,"TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4885,4876,4877,5123,5124-ADCS PKI OCSP",13,no,no,,,,no rule reads these events
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4908-Special group table changed,4,no,no,,,,no rule reads these events
+T1562.002,TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID541-DNS server auditing changed,6,no,no,,,,no rule reads these events
+T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID2003-4950-Firewall disabled,6,no,yes,,,win_firewall_as_setting_change,no rule reads these events
+T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID2004-Any any firewall rule created,1,no,yes,,,win_firewall_as_add_rule,no rule reads these events
+T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID2004-New firewall rule created by PowerShell,1,no,no,,,,no rule reads these events
+T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID4103-4104-2004-OpenSSH firewall rule activation,391,no,yes,,,win_firewall_as_add_rule win_firewall_as_add_rule_wmiprvse,"technique rule reads the event, did not match: defender_tampering_commandline, defender_tampering_scriptblock, logging_or_firewall_tampering_commandline, logging_tampering_powershell"
+T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID4688-5447-4950-Firewall disabled (command),998,yes,yes,logging_or_firewall_tampering_commandline,security_log_cleared,proc_creation_win_netsh_fw_disable,
+T1562.004,TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID800-4103-Firewall disabled,10,yes,yes,logging_tampering_powershell,,posh_ps_windows_firewall_profile_disabled,

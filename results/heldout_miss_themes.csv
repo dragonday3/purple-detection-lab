@@ -1,0 +1,11 @@
+theme,missed_files
+SQL Server audit events (Application 33205/18456): no MSSQL rules,15
+brute force below the 10-failures-in-5-min correlation threshold,3
+OpenSSH server logs and SSH set-up in PowerShell,6
+account-flag changes in 4738 (UserAccountControl): no rule,7
+"activity only in PowerShell module/script logs, cmdlets not in our keyword lists",7
+"Windows Firewall, Defender-operational, Setup and driver channels: not covered",6
+Exchange and other non-privileged group changes: our rule lists privileged groups,4
+golden/host ticket variants: our Kerberos rules look for RC4 TGS / no pre-auth,3
+SAM object access via 4661: our SAM rule reads 4656/4663,2
+other single-variant misses (see per-file table),50

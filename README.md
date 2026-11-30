@@ -7,7 +7,7 @@ pentest lab).
 
 **Status: registered held-out run done; see [RESULTS.md](RESULTS.md).**
 
-| Held-out (160 files from an unseen lab) | Detected | Rate |
+| Held-out public dataset (EVTX-to-MITRE-Attack, 160 files) | Detected | Rate |
 |---|---|---|
 | Our 50 rules | 57 | 35.6% |
 | Stock SigmaHQ, 794 rules | 67 | 41.9% |
@@ -17,6 +17,7 @@ pentest lab).
 - On a 10.7-minute synthetic admin-workload baseline, 12 of our 50 rules fire (24%), against 40 of
   794 SigmaHQ rules (5%).
 - The Linux/container lab chain (PREREG section 9) is still pending.
+
 The evaluation protocol is in [PREREG.md](PREREG.md): 13 techniques, 160 scored held-out
 files, true/false-positive definitions, the dev vs held-out split, a synthetic benign baseline
 and a stock SigmaHQ comparison. It was pushed before any rule was written, and the GitHub push
@@ -51,7 +52,7 @@ dates show that order.
 **Dev results (development data only, not a generalisation claim)**
 - Latest run: see [results/README.md](results/README.md).
 - 91 of 174 dev (file, label) pairs detected, 52%; macro average 56%.
-- 120 cross-technique alerts on 71 files. The largest share, 39 pairs, comes from
+- 120 cross-technique alerts on 71 files. The largest share, 38 pairs, comes from
   `security_log_cleared`: most EVTX-ATTACK-SAMPLES captures start with a Security-log clear.
 - 12 rules never fire on dev because dev has no matching activity for them. These 12 were written
   from documentation and general knowledge, not tested on dev data:
