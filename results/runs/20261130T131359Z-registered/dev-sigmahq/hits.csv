@@ -1,0 +1,662 @@
+rule_id,file,events
+20f0ee37-5942-4e45-b7d5-c5b5db9df5cd,dev/evtx-attack-samples/AutomatedTestingTools/Malware/DE_timestomp_and_dll_sideloading_and_RunPersist.evtx.jsonl,1
+379fa130-190e-4c3f-b7bc-6c8e834485f3,dev/evtx-attack-samples/AutomatedTestingTools/Malware/DE_timestomp_and_dll_sideloading_and_RunPersist.evtx.jsonl,1
+9637e8a5-7131-4f7f-bdc7-2b05d8670c43,dev/evtx-attack-samples/AutomatedTestingTools/Malware/DE_timestomp_and_dll_sideloading_and_RunPersist.evtx.jsonl,1
+69bd9b97-2be2-41b6-9816-fb08757a4d1a,dev/evtx-attack-samples/AutomatedTestingTools/Malware/rundll32_cmd_schtask.evtx.jsonl,1
+81325ce1-be01-4250-944f-b4789644556f,dev/evtx-attack-samples/AutomatedTestingTools/Malware/rundll32_cmd_schtask.evtx.jsonl,1
+92626ddd-662c-49e3-ac59-f6535f12d189,dev/evtx-attack-samples/AutomatedTestingTools/Malware/rundll32_cmd_schtask.evtx.jsonl,1
+dd2a821e-3b07-4d3b-a9ac-929fe4c6ca0c,dev/evtx-attack-samples/AutomatedTestingTools/Malware/rundll32_cmd_schtask.evtx.jsonl,1
+20f0ee37-5942-4e45-b7d5-c5b5db9df5cd,dev/evtx-attack-samples/AutomatedTestingTools/Malware/sideloading_injection_persistence_run_key.evtx.jsonl,1
+51e33403-2a37-4d66-a574-1fda1782cc31,dev/evtx-attack-samples/Command and Control/DE_RDP_Tunnel_5156.evtx.jsonl,1
+5bed80b6-b3e8-428e-a3ae-d3c757589e41,dev/evtx-attack-samples/Command and Control/DE_RDP_Tunnel_5156.evtx.jsonl,4
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Command and Control/DE_RDP_Tunnel_5156.evtx.jsonl,1
+51e33403-2a37-4d66-a574-1fda1782cc31,dev/evtx-attack-samples/Command and Control/DE_RDP_Tunneling_4624.evtx.jsonl,1
+48a61b29-389f-4032-b317-b30de6b95314,dev/evtx-attack-samples/Command and Control/DE_sysmon-3-rdp-tun.evtx.jsonl,1
+8a3038e8-9c9d-46f8-b184-66234a160f6f,dev/evtx-attack-samples/Command and Control/DE_sysmon-3-rdp-tun.evtx.jsonl,1
+ed74fe75-7594-4b4b-ae38-e38e3fd2eb23,dev/evtx-attack-samples/Command and Control/DE_sysmon-3-rdp-tun.evtx.jsonl,2
+ed74fe75-7594-4b4b-ae38-e38e3fd2eb23,dev/evtx-attack-samples/Command and Control/tunna_iis_rdp_smb_tunneling_sysmon_3.evtx.jsonl,2
+53ad8e36-f573-46bf-97e4-15ba5bf4bb51,dev/evtx-attack-samples/Credential Access/4794_DSRM_password_change_t1098.evtx.jsonl,1
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Credential Access/ACL_ForcePwd_SPNAdd_User_Computer_Accounts.evtx.jsonl,1
+87911521-7098-470b-a459-9a57fc80bdfd,dev/evtx-attack-samples/Credential Access/babyshark_mimikatz_powershell.evtx.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/evtx-attack-samples/Credential Access/babyshark_mimikatz_powershell.evtx.jsonl,1
+fb656378-f909-47c1-8747-278bf09f4f4f,dev/evtx-attack-samples/Credential Access/babyshark_mimikatz_powershell.evtx.jsonl,2
+17d619c1-e020-4347-957e-1d1207455c93,dev/evtx-attack-samples/Credential Access/CA_DCSync_4662.evtx.jsonl,3
+611eab06-a145-4dfa-a295-3ccc5c20f59a,dev/evtx-attack-samples/Credential Access/CA_DCSync_4662.evtx.jsonl,3
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/evtx-attack-samples/Credential Access/CA_hashdump_4663_4656_lsass_access.evtx.jsonl,2
+962fe167-e48d-4fd6-9974-11e5b9a5d6d1,dev/evtx-attack-samples/Credential Access/CA_hashdump_4663_4656_lsass_access.evtx.jsonl,1
+9e099d99-44c2-42b6-a6d8-54c3545cab29,dev/evtx-attack-samples/Credential Access/CA_Mimikatz_Memssp_Default_Logs_Sysmon_11.evtx.jsonl,1
+45545954-4016-43c6-855e-eae8f1c369dc,dev/evtx-attack-samples/Credential Access/CA_protectedstorage_5145_rpc_masterkey.evtx.jsonl,1
+a18dd26b-6450-46de-8c91-9659150cf088,dev/evtx-attack-samples/Credential Access/CA_sysmon_hashdump_cmd_meterpreter.evtx.jsonl,1
+f239b326-2f41-4d6b-9dfa-c846a60ef505,dev/evtx-attack-samples/Credential Access/CA_sysmon_hashdump_cmd_meterpreter.evtx.jsonl,2
+e6e88853-5f20-4c4a-8d26-cd469fd8d31f,dev/evtx-attack-samples/Credential Access/dc_applog_ntdsutil_dfir_325_326_327.evtx.jsonl,4
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Credential Access/kerberos_pwd_spray_4771.evtx.jsonl,1
+218d2855-2bba-4f61-9c85-81d0ea63ac71,dev/evtx-attack-samples/Credential Access/MSSQL_multiple_failed_logon_EventID_18456.evtx.jsonl,10
+b29a93fb-087c-4b5b-a84d-ee3309e69d08,dev/evtx-attack-samples/Credential Access/phish_windows_credentials_powershell_scriptblockLog_4104.evtx.jsonl,1
+ca8b77a9-d499-4095-b793-5d5f330d450e,dev/evtx-attack-samples/Credential Access/phish_windows_credentials_powershell_scriptblockLog_4104.evtx.jsonl,1
+84c174ab-d3ef-481f-9c86-a50d0b8e3edb,dev/evtx-attack-samples/Credential Access/Powershell_4104_MiniDumpWriteDump_Lsass.evtx.jsonl,1
+f62176f3-8128-4faa-bf6c-83261322e5eb,dev/evtx-attack-samples/Credential Access/Powershell_4104_MiniDumpWriteDump_Lsass.evtx.jsonl,1
+b210394c-ba12-4f89-9117-44a2464b9511,dev/evtx-attack-samples/Credential Access/remote_sam_registry_access_via_backup_operator_priv.evtx.jsonl,3
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Credential Access/remote_sam_registry_access_via_backup_operator_priv.evtx.jsonl,1
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/evtx-attack-samples/Credential Access/sysmon_10_11_lsass_memdump.evtx.jsonl,2
+69ca12af-119d-44ed-b50f-a47af0ebc364,dev/evtx-attack-samples/Credential Access/sysmon_10_11_lsass_memdump.evtx.jsonl,1
+9bd012ee-0dff-44d7-84a0-aa698cfd87a3,dev/evtx-attack-samples/Credential Access/sysmon_10_11_lsass_memdump.evtx.jsonl,1
+a5a2d357-1ab8-4675-a967-ef9990a59391,dev/evtx-attack-samples/Credential Access/sysmon_10_11_lsass_memdump.evtx.jsonl,2
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/evtx-attack-samples/Credential Access/sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx.jsonl,8
+93d94efc-d7ad-4161-ad7d-1638c4f908d8,dev/evtx-attack-samples/Credential Access/sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx.jsonl,3
+9bd012ee-0dff-44d7-84a0-aa698cfd87a3,dev/evtx-attack-samples/Credential Access/sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx.jsonl,2
+a5a2d357-1ab8-4675-a967-ef9990a59391,dev/evtx-attack-samples/Credential Access/sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx.jsonl,1
+646ea171-dded-4578-8a4d-65e9822892e3,dev/evtx-attack-samples/Credential Access/sysmon_10_1_memdump_comsvcs_minidump.evtx.jsonl,1
+8a582fe2-0882-4b89-a82a-da6b2dc32937,dev/evtx-attack-samples/Credential Access/sysmon_10_1_memdump_comsvcs_minidump.evtx.jsonl,1
+d21374ff-f574-44a7-9998-4a8c8bf33d7d,dev/evtx-attack-samples/Credential Access/sysmon_10_1_memdump_comsvcs_minidump.evtx.jsonl,1
+d0d2f720-d14f-448d-8242-51ff396a334e,dev/evtx-attack-samples/Credential Access/sysmon_10_lsass_mimikatz_sekurlsa_logonpasswords.evtx.jsonl,1
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/evtx-attack-samples/Credential Access/sysmon_2x10_lsass_with_different_pid_RtlCreateProcessReflection.evtx.jsonl,3
+9bd012ee-0dff-44d7-84a0-aa698cfd87a3,dev/evtx-attack-samples/Credential Access/sysmon_2x10_lsass_with_different_pid_RtlCreateProcessReflection.evtx.jsonl,3
+c8da0dfd-4ed0-4b68-962d-13c9c884384e,dev/evtx-attack-samples/Credential Access/sysmon_rdrleakdiag_lsass_dump.evtx.jsonl,1
+edadb1e5-5919-4e4c-8462-a9e643b02c4b,dev/evtx-attack-samples/Credential Access/sysmon_rdrleakdiag_lsass_dump.evtx.jsonl,1
+100ef69e-3327-481c-8e5c-6d80d9507556,dev/evtx-attack-samples/Defense Evasion/DE_104_system_log_cleared.evtx.jsonl,1
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Defense Evasion/DE_1102_security_log_cleared.evtx.jsonl,1
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/evtx-attack-samples/Defense Evasion/DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx.jsonl,1
+9bd012ee-0dff-44d7-84a0-aa698cfd87a3,dev/evtx-attack-samples/Defense Evasion/DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx.jsonl,1
+66b6be3d-55d0-4f47-9855-d69df21740ea,dev/evtx-attack-samples/Defense Evasion/DE_Fake_ComputerAccount_4720.evtx.jsonl,2
+7b449a5e-1db5-4dd0-a2dc-4e3a67282538,dev/evtx-attack-samples/Defense Evasion/DE_Fake_ComputerAccount_4720.evtx.jsonl,2
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Defense Evasion/DE_suspicious_remote_eventlog_svc_access_5145.evtx.jsonl,1
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/evtx-attack-samples/Defense Evasion/de_unmanagedpowershell_psinject_sysmon_7_8_10.evtx.jsonl,1
+01aeb693-138d-49d2-9403-c4f52d7d3d62,dev/evtx-attack-samples/Defense Evasion/sysmon_13_rdp_settings_tampering.evtx.jsonl,1
+509e84b9-a71a-40e0-834f-05470369bd1e,dev/evtx-attack-samples/Defense Evasion/sysmon_13_rdp_settings_tampering.evtx.jsonl,1
+612e47e9-8a59-43a6-b404-f48683f45bd6,dev/evtx-attack-samples/Defense Evasion/sysmon_13_rdp_settings_tampering.evtx.jsonl,1
+cd5cfd80-aa5f-44c0-9c20-108c4ae12e3c,dev/evtx-attack-samples/Defense Evasion/sysmon_13_rdp_settings_tampering.evtx.jsonl,1
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Discovery/dicovery_4661_net_group_domain_admins_target.evtx.jsonl,1
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Discovery/discovery_bloodhound.evtx.jsonl,1
+2c28c248-7f50-417a-9186-a85b223010ee,dev/evtx-attack-samples/Execution/exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx.jsonl,2
+3a6586ad-127a-4d3b-a677-1e6eacdf8fde,dev/evtx-attack-samples/Execution/exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx.jsonl,2
+92626ddd-662c-49e3-ac59-f6535f12d189,dev/evtx-attack-samples/Execution/exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx.jsonl,1
+cc7abbd0-762b-41e3-8a26-57ad50d2eea3,dev/evtx-attack-samples/Execution/exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx.jsonl,1
+f2c64357-b1d2-41b7-849f-34d2682c0fad,dev/evtx-attack-samples/Execution/exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx.jsonl,1
+221b251a-357a-49a9-920a-271802777cc0,dev/evtx-attack-samples/Execution/exec_wmic_xsl_internet_sysmon_3_1_11.evtx.jsonl,1
+8d63dadf-b91b-4187-87b6-34a1114577ea,dev/evtx-attack-samples/Execution/exec_wmic_xsl_internet_sysmon_3_1_11.evtx.jsonl,1
+52d8b0c6-53d6-439a-9e41-52ad442ad9ad,dev/evtx-attack-samples/Lateral Movement/ImpersonateUser-via local Pass The Hash Sysmon and Security.evtx.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/evtx-attack-samples/Lateral Movement/ImpersonateUser-via local Pass The Hash Sysmon and Security.evtx.jsonl,1
+2aa0a6b4-a865-495b-ab51-c28249537b75,dev/evtx-attack-samples/Lateral Movement/lateral_movement_startup_3_11.evtx.jsonl,1
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Lateral Movement/LM_4624_mimikatz_sekurlsa_pth_source_machine.evtx.jsonl,1
+734f8d9b-42b8-41b2-bcf5-abaf49d5a3c8,dev/evtx-attack-samples/Lateral Movement/LM_PowershellRemoting_sysmon_1_wsmprovhost.evtx.jsonl,1
+b3503044-60ce-4bf4-bbcb-e3db98788823,dev/evtx-attack-samples/Lateral Movement/LM_regsvc_DirectoryServiceExtPt_Lsass_NTDS_AdamXpn.evtx.jsonl,2
+52d8b0c6-53d6-439a-9e41-52ad442ad9ad,dev/evtx-attack-samples/Lateral Movement/LM_renamed_psexecsvc_5145.evtx.jsonl,4
+c462f537-a1e3-41a6-b5fc-b2c2cef9bf82,dev/evtx-attack-samples/Lateral Movement/LM_renamed_psexecsvc_5145.evtx.jsonl,3
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Lateral Movement/LM_ScheduledTask_ATSVC_target_host.evtx.jsonl,1
+178e615d-e666-498b-9630-9ed363038101,dev/evtx-attack-samples/Lateral Movement/LM_sysmon_3_12_13_1_SharpRDP.evtx.jsonl,1
+2617e7ed-adb7-40ba-b0f3-8f9945fe6c09,dev/evtx-attack-samples/Lateral Movement/LM_sysmon_psexec_smb_meterpreter.evtx.jsonl,3
+61a7697c-cb79-42a8-a2ff-5f0cdfae0130,dev/evtx-attack-samples/Lateral Movement/LM_sysmon_psexec_smb_meterpreter.evtx.jsonl,1
+d7bcd677-645d-4691-a8d4-7a5602b780d1,dev/evtx-attack-samples/Lateral Movement/LM_sysmon_psexec_smb_meterpreter.evtx.jsonl,2
+e32d4572-9826-4738-b651-95fa63747e8a,dev/evtx-attack-samples/Lateral Movement/LM_sysmon_psexec_smb_meterpreter.evtx.jsonl,3
+f4bbd493-b796-416e-bbf2-121235348529,dev/evtx-attack-samples/Lateral Movement/LM_sysmon_psexec_smb_meterpreter.evtx.jsonl,2
+2aa0a6b4-a865-495b-ab51-c28249537b75,dev/evtx-attack-samples/Lateral Movement/LM_tsclient_startup_folder.evtx.jsonl,1
+8a582fe2-0882-4b89-a82a-da6b2dc32937,dev/evtx-attack-samples/Lateral Movement/LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.evtx.jsonl,2
+d21374ff-f574-44a7-9998-4a8c8bf33d7d,dev/evtx-attack-samples/Lateral Movement/LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.evtx.jsonl,4
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Lateral Movement/LM_WMIC_4648_rpcss.evtx.jsonl,1
+058f4380-962d-40a5-afce-50207d36d7e2,dev/evtx-attack-samples/Lateral Movement/LM_wmiexec_impacket_sysmon_whoami.evtx.jsonl,3
+10c14723-61c7-4c75-92ca-9af245723ad2,dev/evtx-attack-samples/Lateral Movement/LM_wmiexec_impacket_sysmon_whoami.evtx.jsonl,3
+d21374ff-f574-44a7-9998-4a8c8bf33d7d,dev/evtx-attack-samples/Lateral Movement/LM_wmiexec_impacket_sysmon_whoami.evtx.jsonl,3
+614cf376-6651-47c4-9dcc-6b9527f749f4,dev/evtx-attack-samples/Lateral Movement/remote task update 4624 4702 same logonid.evtx.jsonl,1
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Lateral Movement/remote task update 4624 4702 same logonid.evtx.jsonl,1
+058f4380-962d-40a5-afce-50207d36d7e2,dev/evtx-attack-samples/Lateral Movement/smbmap_upload_exec_sysmon.evtx.jsonl,3
+10c14723-61c7-4c75-92ca-9af245723ad2,dev/evtx-attack-samples/Lateral Movement/smbmap_upload_exec_sysmon.evtx.jsonl,3
+5cdb711b-5740-4fb2-ba88-f7945027afac,dev/evtx-attack-samples/Lateral Movement/smbmap_upload_exec_sysmon.evtx.jsonl,1
+8a582fe2-0882-4b89-a82a-da6b2dc32937,dev/evtx-attack-samples/Lateral Movement/smbmap_upload_exec_sysmon.evtx.jsonl,1
+d21374ff-f574-44a7-9998-4a8c8bf33d7d,dev/evtx-attack-samples/Lateral Movement/smbmap_upload_exec_sysmon.evtx.jsonl,3
+214e8f95-100a-4e04-bb31-ef6cba8ce07e,dev/evtx-attack-samples/Lateral Movement/spoolsample_5145.evtx.jsonl,1
+20f0ee37-5942-4e45-b7d5-c5b5db9df5cd,dev/evtx-attack-samples/Lateral Movement/wmi_remote_registry_sysmon.evtx.jsonl,1
+2c99737c-585d-4431-b61a-c911d86ff32f,dev/evtx-attack-samples/Persistence/DACL_DCSync_Right_Powerview_ Add-DomainObjectAcl.evtx.jsonl,18
+d99b79d2-0a6f-4f46-ad8b-260b6e17f982,dev/evtx-attack-samples/Persistence/DACL_DCSync_Right_Powerview_ Add-DomainObjectAcl.evtx.jsonl,1
+20f0ee37-5942-4e45-b7d5-c5b5db9df5cd,dev/evtx-attack-samples/Persistence/evasion_persis_hidden_run_keyvalue_sysmon_13.evtx.jsonl,1
+c265cf08-3f99-46c1-8d59-328247057d57,dev/evtx-attack-samples/Persistence/Network_Service_Guest_added_to_admins_4732.evtx.jsonl,2
+460479f3-80b7-42da-9c43-2cc1d54dbccd,dev/evtx-attack-samples/Persistence/persistence_hidden_local_account_sysmon.evtx.jsonl,1
+9c226817-8dc9-46c2-a58d-66655aafd7dc,dev/evtx-attack-samples/Persistence/persistence_startup_UserShellStartup_Folder_Changed_sysmon_13.evtx.jsonl,1
+cbf93e5d-ca6c-4722-8bea-e9119007c248,dev/evtx-attack-samples/Persistence/sysmon_13_1_persistence_via_winlogon_shell.evtx.jsonl,1
+493fb4ab-cdcc-4c4f-818c-0e363bd1e4bb,dev/evtx-attack-samples/Persistence/wmighost_sysmon_20_21_1.evtx.jsonl,1
+fe21810c-2a8c-478f-8dd3-5a287fb2a0e0,dev/evtx-attack-samples/Persistence/wmighost_sysmon_20_21_1.evtx.jsonl,1
+52d8b0c6-53d6-439a-9e41-52ad442ad9ad,dev/evtx-attack-samples/Privilege Escalation/PrivEsc_NetSvc_SessionToken_Retrival_via_localSMB_Auth_5145.evtx.jsonl,1
+81325ce1-be01-4250-944f-b4789644556f,dev/evtx-attack-samples/Privilege Escalation/sysmon_1_11_exec_as_system_via_schedtask.evtx.jsonl,1
+92626ddd-662c-49e3-ac59-f6535f12d189,dev/evtx-attack-samples/Privilege Escalation/sysmon_1_11_exec_as_system_via_schedtask.evtx.jsonl,1
+4b991083-3d0e-44ce-8fc4-b254025d8d4b,dev/evtx-attack-samples/Privilege Escalation/sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.evtx.jsonl,1
+9e9a9002-56c4-40fd-9eff-e4b09bfa5f6c,dev/evtx-attack-samples/Privilege Escalation/sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.evtx.jsonl,1
+1d61f71d-59d2-479e-9562-4ff5f4ead16b,dev/evtx-attack-samples/Privilege Escalation/System_7045_namedpipe_privesc.evtx.jsonl,1
+26481afe-db26-4228-b264-25a29fe6efc7,dev/evtx-attack-samples/Privilege Escalation/System_7045_namedpipe_privesc.evtx.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/collection/host/msf_record_mic.zip.jsonl,2
+178e615d-e666-498b-9630-9ed363038101,dev/otrf/datasets/atomic/windows/collection/host/msf_record_mic.zip.jsonl,1
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/collection/host/msf_record_mic.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/collection/host/msf_record_mic.zip.jsonl,1
+0b8baa3f-575c-46ee-8715-d6f28cc7d33c,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip.jsonl,1
+2afafd61-6aae-4df4-baed-139fa1f4c345,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip.jsonl,2
+8bc64091-6875-4881-aaf9-7bd25b5dda08,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip.jsonl,2
+a58353df-af43-4753-bad0-cd83ef35eef5,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip.jsonl,2
+e9faba72-4974-4ab2-a4c5-46e25ad59e9b,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_dumping_ntds_dit_file_ntdsutil.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_lsass_memory_dumpert_syscalls.zip.jsonl,1
+24e3e58a-646b-4b50-adef-02ef935b9fc8,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_lsass_memory_dumpert_syscalls.zip.jsonl,1
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_lsass_memory_dumpert_syscalls.zip.jsonl,2
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_lsass_memory_dumpert_syscalls.zip.jsonl,2
+93d94efc-d7ad-4161-ad7d-1638c4f908d8,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_lsass_memory_dumpert_syscalls.zip.jsonl,1
+9bd012ee-0dff-44d7-84a0-aa698cfd87a3,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_lsass_memory_dumpert_syscalls.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_psexec_lsa_secrets_dump.zip.jsonl,3
+52d8b0c6-53d6-439a-9e41-52ad442ad9ad,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_psexec_lsa_secrets_dump.zip.jsonl,1
+730fc21b-eaff-474b-ad23-90fd265d4988,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_psexec_lsa_secrets_dump.zip.jsonl,2
+fd877b94-9bb5-4191-bb25-d79cbd93c167,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_psexec_lsa_secrets_dump.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_sam_copy_esentutl.zip.jsonl,1
+4e87b8e2-2ee9-4b2a-a715-4727d297ece0,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_sam_copy_esentutl.zip.jsonl,1
+5aad0995-46ab-41bd-a9ff-724f41114971,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_sam_copy_esentutl.zip.jsonl,37
+e7be6119-fc37-43f0-ad4f-1f3f99be2f9f,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_sam_copy_esentutl.zip.jsonl,2
+e9faba72-4974-4ab2-a4c5-46e25ad59e9b,dev/otrf/datasets/atomic/windows/credential_access/host/cmd_sam_copy_esentutl.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/covenant_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip.jsonl,1
+17d619c1-e020-4347-957e-1d1207455c93,dev/otrf/datasets/atomic/windows/credential_access/host/covenant_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip.jsonl,3
+611eab06-a145-4dfa-a295-3ccc5c20f59a,dev/otrf/datasets/atomic/windows/credential_access/host/covenant_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip.jsonl,3
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/empire_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip.jsonl,2
+17d619c1-e020-4347-957e-1d1207455c93,dev/otrf/datasets/atomic/windows/credential_access/host/empire_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip.jsonl,3
+611eab06-a145-4dfa-a295-3ccc5c20f59a,dev/otrf/datasets/atomic/windows/credential_access/host/empire_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip.jsonl,3
+4ac1f50b-3bd0-4968-902d-868b4647937e,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_backupkeys_dcerpc_smb_lsarpc.zip.jsonl,4
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_extract_keys.zip.jsonl,6
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_extract_keys.zip.jsonl,2
+9e099d99-44c2-42b6-a6d8-54c3545cab29,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_extract_keys.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip.jsonl,1
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip.jsonl,2
+962fe167-e48d-4fd6-9974-11e5b9a5d6d1,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip.jsonl,1
+fb656378-f909-47c1-8747-278bf09f4f4f,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_lsadump_patch.zip.jsonl,5
+3669afd2-9891-4534-a626-e5cf03810a61,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_lsadump_patch.zip.jsonl,1
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_lsadump_patch.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_lsadump_patch.zip.jsonl,1
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_lsadump_patch.zip.jsonl,1
+962fe167-e48d-4fd6-9974-11e5b9a5d6d1,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_lsadump_patch.zip.jsonl,1
+aa1697b7-d611-4f9a-9cb2-5125b4ccfd5c,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_lsadump_patch.zip.jsonl,1
+fb656378-f909-47c1-8747-278bf09f4f4f,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_lsadump_patch.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_sam_access.zip.jsonl,2
+3669afd2-9891-4534-a626-e5cf03810a61,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_sam_access.zip.jsonl,2
+fb656378-f909-47c1-8747-278bf09f4f4f,dev/otrf/datasets/atomic/windows/credential_access/host/empire_mimikatz_sam_access.zip.jsonl,1478
+79f4ede3-402e-41c8-bc3e-ebbf5f162581,dev/otrf/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip.jsonl,2
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip.jsonl,1
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip.jsonl,2
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip.jsonl,2
+fdb62a13-9a81-4e5c-a38f-ea93a16f6d7c,dev/otrf/datasets/atomic/windows/credential_access/host/empire_ninjacopy_dumping_ntds_dit_file.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/empire_over_pth_patch_lsass.zip.jsonl,6
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/credential_access/host/empire_over_pth_patch_lsass.zip.jsonl,3
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/credential_access/host/empire_over_pth_patch_lsass.zip.jsonl,1
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/otrf/datasets/atomic/windows/credential_access/host/empire_over_pth_patch_lsass.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/credential_access/host/empire_over_pth_patch_lsass.zip.jsonl,163
+962fe167-e48d-4fd6-9974-11e5b9a5d6d1,dev/otrf/datasets/atomic/windows/credential_access/host/empire_over_pth_patch_lsass.zip.jsonl,1
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/credential_access/host/empire_over_pth_patch_lsass.zip.jsonl,1
+fb656378-f909-47c1-8747-278bf09f4f4f,dev/otrf/datasets/atomic/windows/credential_access/host/empire_over_pth_patch_lsass.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/empire_powerdump_sam_access.zip.jsonl,8
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/credential_access/host/empire_powerdump_sam_access.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/credential_access/host/empire_powerdump_sam_access.zip.jsonl,1
+962fe167-e48d-4fd6-9974-11e5b9a5d6d1,dev/otrf/datasets/atomic/windows/credential_access/host/empire_powerdump_sam_access.zip.jsonl,1
+fb656378-f909-47c1-8747-278bf09f4f4f,dev/otrf/datasets/atomic/windows/credential_access/host/empire_powerdump_sam_access.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_reg_dump_sam.zip.jsonl,1
+fd877b94-9bb5-4191-bb25-d79cbd93c167,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_reg_dump_sam.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_createnetonly.zip.jsonl,9
+12e6d621-194f-4f59-90cc-1959e21e69f7,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_createnetonly.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_createnetonly.zip.jsonl,4
+7ec2c172-dceb-4c10-92c9-87c1881b7e18,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_createnetonly.zip.jsonl,2
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_createnetonly.zip.jsonl,5
+d0d2f720-d14f-448d-8242-51ff396a334e,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_createnetonly.zip.jsonl,1
+e54979bd-c5f9-4d6c-967b-a04b19ac4c74,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_createnetonly.zip.jsonl,1
+eca91c7c-9214-47b9-b4c5-cb1d7e4f2350,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_createnetonly.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_ptt.zip.jsonl,3
+7ec2c172-dceb-4c10-92c9-87c1881b7e18,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_ptt.zip.jsonl,2
+e54979bd-c5f9-4d6c-967b-a04b19ac4c74,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_ptt.zip.jsonl,1
+eca91c7c-9214-47b9-b4c5-cb1d7e4f2350,dev/otrf/datasets/atomic/windows/credential_access/host/empire_shell_rubeus_asktgt_ptt.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/psh_input_capture_promptforcreds.zip.jsonl,6
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip.jsonl,1
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip.jsonl,3
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/otrf/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip.jsonl,1
+646ea171-dded-4578-8a4d-65e9822892e3,dev/otrf/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip.jsonl,2
+962fe167-e48d-4fd6-9974-11e5b9a5d6d1,dev/otrf/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip.jsonl,1
+99b97608-3e21-4bfe-8217-2a127c396a0e,dev/otrf/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip.jsonl,1
+a49fa4d5-11db-418c-8473-1e014a8dd462,dev/otrf/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip.jsonl,2
+a5a2d357-1ab8-4675-a967-ef9990a59391,dev/otrf/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip.jsonl,1
+ffa6861c-4461-4f59-8a41-578c39f3f23e,dev/otrf/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/psh_windows_vault_web_credentials.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip.jsonl,15
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/otrf/datasets/atomic/windows/credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip.jsonl,2
+69ca12af-119d-44ed-b50f-a47af0ebc364,dev/otrf/datasets/atomic/windows/credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip.jsonl,1
+78d5cab4-557e-454f-9fb9-a222bd0d5edc,dev/otrf/datasets/atomic/windows/credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip.jsonl,1
+962fe167-e48d-4fd6-9974-11e5b9a5d6d1,dev/otrf/datasets/atomic/windows/credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip.jsonl,1
+a5a2d357-1ab8-4675-a967-ef9990a59391,dev/otrf/datasets/atomic/windows/credential_access/host/rdp_interactive_taskmanager_lsass_dump.zip.jsonl,1
+0a13e132-651d-11eb-ae93-0242ac130002,dev/otrf/datasets/atomic/windows/defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip.jsonl,12
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip.jsonl,10
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip.jsonl,4
+69aeb277-f15f-4d2d-b32a-55e883609563,dev/otrf/datasets/atomic/windows/defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip.jsonl,45
+ab4561b1-6c7e-48a7-ad08-087cfb9ce8f1,dev/otrf/datasets/atomic/windows/defense_evasion/host/auditpol_system_user_auditpolicy_modification.zip.jsonl,18
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_bitsadmin_download_psh_script.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_mshta_javascript_getobject_sct.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip.jsonl,1
+2c28c248-7f50-417a-9186-a85b223010ee,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip.jsonl,2
+754ed792-634f-40ae-b3bc-e0448d33f695,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip.jsonl,2
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip.jsonl,1
+cc7abbd0-762b-41e3-8a26-57ad50d2eea3,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip.jsonl,2
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_mshta_vbscript_execute_psh.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_netsh_fw_mod_open_ports.zip.jsonl,2
+1a5fefe6-734f-452e-a07d-fc1c35bce4b2,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_netsh_fw_mod_open_ports.zip.jsonl,2
+cd5cfd80-aa5f-44c0-9c20-108c4ae12e3c,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_netsh_fw_mod_open_ports.zip.jsonl,2
+a642964e-bead-4bed-8910-1bb4d63e3b4d,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_process_herpaderping_snippingtool.zip.jsonl,2
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_psh_stop_netprofm_eventlog_after_reboot.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_psh_stop_netprofm_eventlog_after_reboot.zip.jsonl,2
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_psh_stop_netprofm_eventlog_before_reboot.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_psh_stop_netprofm_eventlog_before_reboot.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_stop_event_logging_controlset001_minint_key.zip.jsonl,5
+919f2ef0-be2d-4a7a-b635-eb2b41fde044,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_stop_event_logging_controlset001_minint_key.zip.jsonl,1
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_stop_event_logging_controlset001_minint_key.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_stop_event_logging_controlset_minint_key.zip.jsonl,1
+919f2ef0-be2d-4a7a-b635-eb2b41fde044,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_stop_event_logging_controlset_minint_key.zip.jsonl,1
+0cb8d736-995d-4ce7-a31e-1e8d452a1459,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip.jsonl,40
+65236ec7-ace0-4f0c-82fd-737b04fd4dcb,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip.jsonl,1
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip.jsonl,19
+cc36992a-4671-4f21-a91d-6c2b72a2edf5,dev/otrf/datasets/atomic/windows/defense_evasion/host/cmd_wevtutil_modify_security_eventlog_path.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/covenant_installutil.zip.jsonl,3
+c260b6db-48ba-4b4a-a76f-2f67644e99d2,dev/otrf/datasets/atomic/windows/defense_evasion/host/covenant_installutil.zip.jsonl,4
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/covenant_lolbin_wuauclt_createremotethread.zip.jsonl,4
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip.jsonl,3
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip.jsonl,2
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip.jsonl,415
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip.jsonl,2
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_dllinjection_LoadLibrary_CreateRemoteThread.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip.jsonl,5
+754ed792-634f-40ae-b3bc-e0448d33f695,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip.jsonl,2
+79f4ede3-402e-41c8-bc3e-ebbf5f162581,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip.jsonl,2
+99b97608-3e21-4bfe-8217-2a127c396a0e,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip.jsonl,1
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip.jsonl,2
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip.jsonl,2
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_launcher_sct_regsvr32.zip.jsonl,2
+166e9c50-8cd9-44af-815d-d1f0c0e90dde,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_monologue_netntlm_downgrade.zip.jsonl,74
+d3abac66-f11c-4ed0-8acb-50cc29c97eed,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_monologue_netntlm_downgrade.zip.jsonl,6
+d67572a0-e2ec-45d6-b8db-c100d14b8ef2,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_monologue_netntlm_downgrade.zip.jsonl,3
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_powerview_ldap_ntsecuritydescriptor.zip.jsonl,7
+2c99737c-585d-4431-b61a-c911d86ff32f,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_powerview_ldap_ntsecuritydescriptor.zip.jsonl,6
+7d0d0329-0ef1-4e84-a9f5-49500f9d7c6c,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_powerview_ldap_ntsecuritydescriptor.zip.jsonl,12
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_psinject_PEinjection.zip.jsonl,1
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_psinject_PEinjection.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_psinject_PEinjection.zip.jsonl,81
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_psinject_PEinjection.zip.jsonl,1
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_psinject_PEinjection.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_psinject_PEinjection.zip.jsonl,1
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/defense_evasion/host/empire_psinject_PEinjection.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_cmstp_execution_bypassuac.zip.jsonl,4
+4b991083-3d0e-44ce-8fc4-b254025d8d4b,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_cmstp_execution_bypassuac.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_control_panel_execution.zip.jsonl,6
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_disable_eventlog_service_startuptype_modification.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_disable_eventlog_service_startuptype_modification.zip.jsonl,1
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_disable_eventlog_service_startuptype_modification.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_disable_eventlog_service_startuptype_modification.zip.jsonl,15
+7d0d0329-0ef1-4e84-a9f5-49500f9d7c6c,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_disable_eventlog_service_startuptype_modification.zip.jsonl,3
+89819aa4-bbd6-46bc-88ec-c7f7fe30efa6,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_disable_eventlog_service_startuptype_modification.zip.jsonl,3
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_disable_eventlog_service_startuptype_modification.zip.jsonl,1
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_disable_eventlog_service_startuptype_modification.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_hh_local_html_payload.zip.jsonl,2
+52cad028-0ff0-4854-8f67-d25dfcbc78b4,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_hh_local_html_payload.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_mavinject_dll_notepad.zip.jsonl,1
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_after_reboot.zip.jsonl,1
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_after_reboot.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_after_reboot.zip.jsonl,18
+7d0d0329-0ef1-4e84-a9f5-49500f9d7c6c,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_after_reboot.zip.jsonl,3
+89819aa4-bbd6-46bc-88ec-c7f7fe30efa6,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_after_reboot.zip.jsonl,3
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_after_reboot.zip.jsonl,1
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_after_reboot.zip.jsonl,1
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip.jsonl,4
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip.jsonl,15
+7d0d0329-0ef1-4e84-a9f5-49500f9d7c6c,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip.jsonl,3
+89819aa4-bbd6-46bc-88ec-c7f7fe30efa6,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip.jsonl,3
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip.jsonl,1
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip.jsonl,2
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_metasploit_stop_netprofm_eventlog_before_reboot.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_mshta_html_application_execution.zip.jsonl,2
+1228c958-e64e-4e71-92ad-7d429f4138ba,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_mshta_html_application_execution.zip.jsonl,2
+28208707-fe31-437f-9a7f-4b1108b94d2e,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_mshta_html_application_execution.zip.jsonl,1
+2aa0a6b4-a865-495b-ab51-c28249537b75,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_mshta_html_application_execution.zip.jsonl,1
+3a6586ad-127a-4d3b-a677-1e6eacdf8fde,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_mshta_html_application_execution.zip.jsonl,2
+cea72823-df4d-4567-950c-0b579eaf0846,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_mshta_html_application_execution.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_register_cimprovider_execute_dll.zip.jsonl,3
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip.jsonl,3
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip.jsonl,16
+7d0d0329-0ef1-4e84-a9f5-49500f9d7c6c,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip.jsonl,3
+89819aa4-bbd6-46bc-88ec-c7f7fe30efa6,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip.jsonl,3
+919f2ef0-be2d-4a7a-b635-eb2b41fde044,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip.jsonl,1
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip.jsonl,1
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset001_minint_key.zip.jsonl,1
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip.jsonl,1
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip.jsonl,16
+7d0d0329-0ef1-4e84-a9f5-49500f9d7c6c,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip.jsonl,3
+89819aa4-bbd6-46bc-88ec-c7f7fe30efa6,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip.jsonl,3
+919f2ef0-be2d-4a7a-b635-eb2b41fde044,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip.jsonl,1
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/defense_evasion/host/psh_stop_event_logging_controlset_minint_key.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/purplesharp_pe_injection_createremotethread.zip.jsonl,1
+d0d2f720-d14f-448d-8242-51ff396a334e,dev/otrf/datasets/atomic/windows/defense_evasion/host/purplesharp_pe_injection_createremotethread.zip.jsonl,3
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/reg_cmd_process_commandline_logging_disabled.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/defense_evasion/host/reg_disable_eventlog_service_startuptype_modification_via_registry.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/reg_meterpreter_process_commandline_logging_disabled.zip.jsonl,5
+919f2ef0-be2d-4a7a-b635-eb2b41fde044,dev/otrf/datasets/atomic/windows/defense_evasion/host/reg_stop_event_logging_controlset001_minint_key.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/defense_evasion/host/reg_stop_event_logging_controlset_minint_key.zip.jsonl,1
+919f2ef0-be2d-4a7a-b635-eb2b41fde044,dev/otrf/datasets/atomic/windows/defense_evasion/host/reg_stop_event_logging_controlset_minint_key.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/defense_evasion/host/wmic_remote_xsl_jscript.zip.jsonl,6
+221b251a-357a-49a9-920a-271802777cc0,dev/otrf/datasets/atomic/windows/defense_evasion/host/wmic_remote_xsl_jscript.zip.jsonl,2
+8d63dadf-b91b-4187-87b6-34a1114577ea,dev/otrf/datasets/atomic/windows/defense_evasion/host/wmic_remote_xsl_jscript.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/discovery/host/cmd_seatbelt_group_user.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/discovery/host/empire_find_localadmin_smb_svcctl_OpenSCManager.zip.jsonl,3
+7d0d0329-0ef1-4e84-a9f5-49500f9d7c6c,dev/otrf/datasets/atomic/windows/discovery/host/empire_find_localadmin_smb_svcctl_OpenSCManager.zip.jsonl,67
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/discovery/host/empire_getsession_dcerpc_smb_srvsvc_NetSessEnum.zip.jsonl,1
+3669afd2-9891-4534-a626-e5cf03810a61,dev/otrf/datasets/atomic/windows/discovery/host/empire_getsession_dcerpc_smb_srvsvc_NetSessEnum.zip.jsonl,2
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/discovery/host/empire_getsession_dcerpc_smb_srvsvc_NetSessEnum.zip.jsonl,273
+7d0d0329-0ef1-4e84-a9f5-49500f9d7c6c,dev/otrf/datasets/atomic/windows/discovery/host/empire_getsession_dcerpc_smb_srvsvc_NetSessEnum.zip.jsonl,4
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/discovery/host/empire_getsession_dcerpc_smb_srvsvc_NetSessEnum.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/discovery/host/empire_shell_net_local_users.zip.jsonl,4
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/discovery/host/empire_shell_net_localgroup_administrators.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/discovery/host/empire_shell_rpc_samr_smb_group_domain_admins_standard_user.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/discovery/host/empire_shell_samr_EnumDomainUsers.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/execution/host/cmd_sharpview_pcre_net.zip.jsonl,1
+2c4523d5-d481-4ed0-8ec3-7fbf0cb41a75,dev/otrf/datasets/atomic/windows/execution/host/cmd_sharpview_pcre_net.zip.jsonl,3
+6e90ae7a-7cd3-473f-a035-4ebb72d961da,dev/otrf/datasets/atomic/windows/execution/host/cmd_sharpview_pcre_net.zip.jsonl,1
+84b0a8f3-680b-4096-a45b-e9a89221727c,dev/otrf/datasets/atomic/windows/execution/host/cmd_sharpview_pcre_net.zip.jsonl,3
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip.jsonl,5
+79f4ede3-402e-41c8-bc3e-ebbf5f162581,dev/otrf/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip.jsonl,2
+95eadcb2-92e4-4ed1-9031-92547773a6db,dev/otrf/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip.jsonl,2
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip.jsonl,1
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip.jsonl,2
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip.jsonl,2
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/execution/host/psh_python_webserver.zip.jsonl,3
+cd5cfd80-aa5f-44c0-9c20-108c4ae12e3c,dev/otrf/datasets/atomic/windows/execution/host/psh_python_webserver.zip.jsonl,4
+b210394c-ba12-4f89-9117-44a2464b9511,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_copy_smb_CreateRequest.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_executeexcel4macro_allowed.zip.jsonl,18
+3669afd2-9891-4534-a626-e5cf03810a61,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_executeexcel4macro_allowed.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_executeexcel4macro_allowed.zip.jsonl,1
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_executeexcel4macro_allowed.zip.jsonl,1
+baecf8fb-edbf-429f-9ade-31fc3f22b970,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_executeexcel4macro_allowed.zip.jsonl,7
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip.jsonl,4
+2f7979ae-f82b-45af-ac1d-2b10e93b0baa,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip.jsonl,1
+3109530e-ab47-4cc6-a953-cac5ebcc93ae,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip.jsonl,26
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip.jsonl,2
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip.jsonl,1
+b210394c-ba12-4f89-9117-44a2464b9511,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip.jsonl,1
+c39f0c81-7348-4965-ab27-2fde35a1b641,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip.jsonl,2
+f354eba5-623b-450f-b073-0b5b2773b6aa,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_iertutil_dll_hijack.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_registerxll.zip.jsonl,9
+3669afd2-9891-4534-a626-e5cf03810a61,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_registerxll.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_registerxll.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_registerxll.zip.jsonl,169
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_dcom_registerxll.zip.jsonl,1
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,7
+13acf386-b8c6-4fe0-9a6e-c4756b974698,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,3
+166e9c50-8cd9-44af-815d-d1f0c0e90dde,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,79
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,17
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,1
+734f8d9b-42b8-41b2-bcf5-abaf49d5a3c8,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,2
+962fe167-e48d-4fd6-9974-11e5b9a5d6d1,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,9
+aa35a627-33fb-4d04-a165-d33b4afca3e8,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,12
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,2
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,3
+c539afac-c12a-46ed-b1bd-5a5567c9f045,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_psremoting_command.zip.jsonl,3
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sc_query_dcerpc_smb_svcctl.zip.jsonl,3
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_create_dcerpc_smb_svcctl.zip.jsonl,4
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_start_dcerpc_smb_svcctl.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_start_dcerpc_smb_svcctl.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_start_dcerpc_smb_svcctl.zip.jsonl,169
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_start_dcerpc_smb_svcctl.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_start_dcerpc_smb_svcctl.zip.jsonl,1
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_start_dcerpc_smb_svcctl.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_stop_dcerpc_smb_svcctl.zip.jsonl,3
+178e615d-e666-498b-9630-9ed363038101,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_stop_dcerpc_smb_svcctl.zip.jsonl,1
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_stop_dcerpc_smb_svcctl.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpsc_stop_dcerpc_smb_svcctl.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpwmi_create_dcerpc_wmi.zip.jsonl,4
+c260b6db-48ba-4b4a-a76f-2f67644e99d2,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpwmi_create_dcerpc_wmi.zip.jsonl,2
+d21374ff-f574-44a7-9998-4a8c8bf33d7d,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_sharpwmi_create_dcerpc_wmi.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_remote_event_subscription_ActiveScriptEventConsumers.zip.jsonl,4
+493fb4ab-cdcc-4c4f-818c-0e363bd1e4bb,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_remote_event_subscription_ActiveScriptEventConsumers.zip.jsonl,129
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,2
+178e615d-e666-498b-9630-9ed363038101,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,1
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,1
+614a7e17-5643-4d89-b6fe-f9df1a79641c,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,169
+7707a579-e0d8-4886-a853-ce47e4575aaa,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,1
+7773b877-5abb-4a3e-b9c9-fd0369b59b00,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,2
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,1
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,1
+b210394c-ba12-4f89-9117-44a2464b9511,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,1
+d21374ff-f574-44a7-9998-4a8c8bf33d7d,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,1
+f6c68d5f-e101-4b86-8c84-7d96851fd65c,dev/otrf/datasets/atomic/windows/lateral_movement/host/covenant_wmi_wbemcomn_dll_hijack.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,48
+178e615d-e666-498b-9630-9ed363038101,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,1
+2aa0a6b4-a865-495b-ab51-c28249537b75,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,1
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,3
+79f4ede3-402e-41c8-bc3e-ebbf5f162581,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,6
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,1
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,2
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,2
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_dcom_shellwindows_stager.zip.jsonl,2
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,10
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,1
+79f4ede3-402e-41c8-bc3e-ebbf5f162581,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,2
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,2
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,1
+b210394c-ba12-4f89-9117-44a2464b9511,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,1
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,2
+d21374ff-f574-44a7-9998-4a8c8bf33d7d,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,2
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,2
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_msbuild_dcerpc_wmi_smb.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,5
+2617e7ed-adb7-40ba-b0f3-8f9945fe6c09,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,2
+61a7697c-cb79-42a8-a2ff-5f0cdfae0130,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,1
+79f4ede3-402e-41c8-bc3e-ebbf5f162581,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,4
+7d0d0329-0ef1-4e84-a9f5-49500f9d7c6c,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,1
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,2
+d7a95147-145f-4678-b85d-d1ff4a3bb3f6,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,1
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,2
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psexec_dcerpc_tcp_svcctl.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,5
+13acf386-b8c6-4fe0-9a6e-c4756b974698,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,3
+734f8d9b-42b8-41b2-bcf5-abaf49d5a3c8,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,4
+79f4ede3-402e-41c8-bc3e-ebbf5f162581,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,2
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,2
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,1
+c539afac-c12a-46ed-b1bd-5a5567c9f045,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,3
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,2
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,2
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_psremoting_stager.zip.jsonl,2
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip.jsonl,4
+3669afd2-9891-4534-a626-e5cf03810a61,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip.jsonl,1
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip.jsonl,169
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip.jsonl,1
+b210394c-ba12-4f89-9117-44a2464b9511,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_shell_dcerpc_smb_service_dll_hijack.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,8
+178e615d-e666-498b-9630-9ed363038101,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,1
+2617e7ed-adb7-40ba-b0f3-8f9945fe6c09,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,3
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,2
+61a7697c-cb79-42a8-a2ff-5f0cdfae0130,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,1
+79f4ede3-402e-41c8-bc3e-ebbf5f162581,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,6
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,1
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,2
+d7a95147-145f-4678-b85d-d1ff4a3bb3f6,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,1
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,2
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_smbexec_dcerpc_smb_svcctl.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,4
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,1
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,273
+692f0bec-83ba-4d04-af7e-e884a96059b6,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,2
+79f4ede3-402e-41c8-bc3e-ebbf5f162581,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,2
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,1
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,2
+d21374ff-f574-44a7-9998-4a8c8bf33d7d,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,2
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,2
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmi_dcerpc_wmi_IWbemServices_ExecMethod.zip.jsonl,2
+00bb5bd5-1379-4fcf-a965-a5b6f7478064,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,1
+02c39d30-02b5-45d2-b435-8aebfe5a8629,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,18
+526be59f-a573-4eea-b5f7-f0973207634d,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,4
+66b6be3d-55d0-4f47-9855-d69df21740ea,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,1
+7773b877-5abb-4a3e-b9c9-fd0369b59b00,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,2
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,1
+c43c26be-2e87-46c7-8661-284588c5a53e,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,1
+cd219ff3-fa99-45d4-8380-a7d15116c6dc,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,4
+d21374ff-f574-44a7-9998-4a8c8bf33d7d,dev/otrf/datasets/atomic/windows/lateral_movement/host/empire_wmic_add_user_backdoor.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/mimikatz_CVE-2020-1472_Unauthenticated_NetrServerAuthenticate2.zip.jsonl,3
+4f154fb6-27d1-4813-a759-78b93e0b9c48,dev/otrf/datasets/atomic/windows/lateral_movement/host/mimikatz_CVE-2020-1472_Unauthenticated_NetrServerAuthenticate2.zip.jsonl,2
+a642964e-bead-4bed-8910-1bb4d63e3b4d,dev/otrf/datasets/atomic/windows/lateral_movement/host/mimikatz_CVE-2020-1472_Unauthenticated_NetrServerAuthenticate2.zip.jsonl,4
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,14
+13acf386-b8c6-4fe0-9a6e-c4756b974698,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,9
+496a0e47-0a33-4dca-b009-9e6ca3591f39,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,5
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,273
+734f8d9b-42b8-41b2-bcf5-abaf49d5a3c8,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,12
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,7
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,5
+c539afac-c12a-46ed-b1bd-5a5567c9f045,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,9
+d04ae2b8-ad54-4de0-bd87-4bc1da66aa59,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,5
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/lateral_movement/host/purplesharp_ad_playbook_I.zip.jsonl,6
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_create.zip.jsonl,6
+2617e7ed-adb7-40ba-b0f3-8f9945fe6c09,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_create.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_create.zip.jsonl,1
+7a02e22e-b885-4404-b38b-1ddc7e65258a,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_create.zip.jsonl,2
+89ca78fd-b37c-4310-b3d3-81a023f83936,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_create.zip.jsonl,2
+92626ddd-662c-49e3-ac59-f6535f12d189,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_create.zip.jsonl,2
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_create.zip.jsonl,1
+f2c64357-b1d2-41b7-849f-34d2682c0fad,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_create.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_modification.zip.jsonl,5
+2617e7ed-adb7-40ba-b0f3-8f9945fe6c09,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_modification.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_modification.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/lateral_movement/host/schtask_modification.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/persistence/host/cmd_userinitmprlogonscript_batch.zip.jsonl,1
+f59c3faf-50f3-464b-9f4c-1b67ab512d99,dev/otrf/datasets/atomic/windows/persistence/host/cmd_userinitmprlogonscript_batch.zip.jsonl,1
+20f0ee37-5942-4e45-b7d5-c5b5db9df5cd,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_elevated_user.zip.jsonl,1
+8d85cf08-bf97-4260-ba49-986a2a65129c,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_elevated_user.zip.jsonl,1
+00bb5bd5-1379-4fcf-a965-a5b6f7478064,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+092bc4b9-3d1d-43b4-a6b4-8c8acd83522f,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+20f0ee37-5942-4e45-b7d5-c5b5db9df5cd,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+259a9cdf-c4dd-4fa2-b243-2269e5ab18a2,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,2
+36210e0d-5b19-485d-a087-c096088885f0,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,2
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+575dce0c-8139-4e30-9295-1ee75969f7fe,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,2
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,170
+78d5cab4-557e-454f-9fb9-a222bd0d5edc,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,2
+8d85cf08-bf97-4260-ba49-986a2a65129c,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,1
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,2
+fd877b94-9bb5-4191-bb25-d79cbd93c167,dev/otrf/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_standard_user.zip.jsonl,2
+00bb5bd5-1379-4fcf-a965-a5b6f7478064,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,26
+20f0ee37-5942-4e45-b7d5-c5b5db9df5cd,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,1
+259a9cdf-c4dd-4fa2-b243-2269e5ab18a2,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+3669afd2-9891-4534-a626-e5cf03810a61,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+3a6586ad-127a-4d3b-a677-1e6eacdf8fde,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,9
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,170
+78d5cab4-557e-454f-9fb9-a222bd0d5edc,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,1
+7a02e22e-b885-4404-b38b-1ddc7e65258a,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+89ca78fd-b37c-4310-b3d3-81a023f83936,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+92626ddd-662c-49e3-ac59-f6535f12d189,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+96cd126d-f970-49c4-848a-da3a09f55c55,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,1
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,6
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+e32d4572-9826-4738-b651-95fa63747e8a,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,4
+f2c64357-b1d2-41b7-849f-34d2682c0fad,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_execution_elevated_user.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip.jsonl,1
+3a6586ad-127a-4d3b-a677-1e6eacdf8fde,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip.jsonl,2
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip.jsonl,1
+92626ddd-662c-49e3-ac59-f6535f12d189,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip.jsonl,2
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip.jsonl,1
+e32d4572-9826-4738-b651-95fa63747e8a,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip.jsonl,2
+f2c64357-b1d2-41b7-849f-34d2682c0fad,dev/otrf/datasets/atomic/windows/persistence/host/empire_schtasks_creation_standard_user.zip.jsonl,2
+00bb5bd5-1379-4fcf-a965-a5b6f7478064,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,1
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,54
+178e615d-e666-498b-9630-9ed363038101,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,6
+259a9cdf-c4dd-4fa2-b243-2269e5ab18a2,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,2
+2617e7ed-adb7-40ba-b0f3-8f9945fe6c09,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,1
+4a1b6da0-d94f-4fc3-98fc-2d9cb9e5ee76,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,6
+526cc8bc-1cdc-48ad-8b26-f19bff969cec,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,9
+58cb02d5-78ce-4692-b3e1-dce850aae41a,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,1
+5af54681-df95-4c26-854f-2565e13cfab0,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,1
+5ef9853e-4d0e-4a70-846f-a9ca37d876da,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,2
+64e8e417-c19a-475a-8d19-98ea705394cc,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,1
+692f0bec-83ba-4d04-af7e-e884a96059b6,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,2
+78d5cab4-557e-454f-9fb9-a222bd0d5edc,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,1
+a982fc9c-6333-4ffb-a51d-addb04e8b529,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,13
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,2
+acd74772-5f88-45c7-956b-6a7b36c294d2,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,2
+ad1f4bb9-8dfb-4765-adb6-2a7cfb6c0f94,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,1
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,1
+bbb80e91-5746-4fbe-8898-122e2cafdbf4,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,171
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,2
+d29ada0f-af45-4f27-8f32-f7b77c3dbc4e,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,46
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,2
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,2
+fe21810c-2a8c-478f-8dd3-5a287fb2a0e0,dev/otrf/datasets/atomic/windows/persistence/host/empire_wmi_local_event_subscriptions_elevated_user.zip.jsonl,1
+2617e7ed-adb7-40ba-b0f3-8f9945fe6c09,dev/otrf/datasets/atomic/windows/persistence/host/proxylogon_ssrf_rce_poc.zip.jsonl,1
+f35c5d71-b489-4e22-a115-f003df287317,dev/otrf/datasets/atomic/windows/persistence/host/proxylogon_ssrf_rce_poc.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/privilege_escalation/host/cmd_service_mod_fax.zip.jsonl,1
+138d3531-8793-4f50-a2cd-f291b2863d78,dev/otrf/datasets/atomic/windows/privilege_escalation/host/cmd_service_mod_fax.zip.jsonl,2
+38879043-7e1e-47a9-8d46-6bec88e201df,dev/otrf/datasets/atomic/windows/privilege_escalation/host/cmd_service_mod_fax.zip.jsonl,4
+754ed792-634f-40ae-b3bc-e0448d33f695,dev/otrf/datasets/atomic/windows/privilege_escalation/host/cmd_service_mod_fax.zip.jsonl,2
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/privilege_escalation/host/cmd_service_mod_fax.zip.jsonl,2
+0a1f9d29-6465-4776-b091-7f43b26e4c89,dev/otrf/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip.jsonl,16
+79f4ede3-402e-41c8-bc3e-ebbf5f162581,dev/otrf/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip.jsonl,4
+ac7102b4-9e1e-4802-9b4f-17c5524c015c,dev/otrf/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip.jsonl,2
+ae7fbf8e-f3cb-49fd-8db4-5f3bed522c71,dev/otrf/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip.jsonl,1
+bbb80e91-5746-4fbe-8898-122e2cafdbf4,dev/otrf/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip.jsonl,96
+c86133ad-4725-4bd0-8170-210788e0a7ba,dev/otrf/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip.jsonl,2
+e0d6c087-2d1c-47fd-8799-3904103c5a98,dev/otrf/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip.jsonl,1
+ed965133-513f-41d9-a441-e38076a0798f,dev/otrf/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip.jsonl,1
+f4bbd493-b796-416e-bbf2-121235348529,dev/otrf/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip.jsonl,4
+fb843269-508c-4b76-8b8d-88679db22ce7,dev/otrf/datasets/atomic/windows/privilege_escalation/host/empire_uac_shellapi_fodhelper.zip.jsonl,4

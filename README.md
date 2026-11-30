@@ -5,7 +5,18 @@ Splunk SPL, Microsoft Sentinel KQL, Elastic and QRadar AQL, and evaluated offlin
 against labelled attack logs (public EVTX datasets plus logs from a self-built
 pentest lab).
 
-**Status: Windows rules written on dev data; held-out evaluation not run yet.**
+**Status: registered held-out run done; see [RESULTS.md](RESULTS.md).**
+
+| Held-out (160 files from an unseen lab) | Detected | Rate |
+|---|---|---|
+| Our 50 rules | 57 | 35.6% |
+| Stock SigmaHQ, 794 rules | 67 | 41.9% |
+| Both combined | 83 | 51.9% |
+
+- Our rules detect fewer files than the full SigmaHQ selection.
+- On a 10.7-minute synthetic admin-workload baseline, 12 of our 50 rules fire (24%), against 40 of
+  794 SigmaHQ rules (5%).
+- The Linux/container lab chain (PREREG section 9) is still pending.
 The evaluation protocol is in [PREREG.md](PREREG.md): 13 techniques, 160 scored held-out
 files, true/false-positive definitions, the dev vs held-out split, a synthetic benign baseline
 and a stock SigmaHQ comparison. It was pushed before any rule was written, and the GitHub push
@@ -56,8 +67,8 @@ dates show that order.
   | T1547 | `autorun_registry_commandline`, `autorun_registry_modified_security` |
   | T1558 | `asrep_roasting_no_preauth` |
   | T1562 | `defender_tampering_commandline` |
-- The held-out and benign numbers come from the single registered run (PREREG section 8). They
-  are not available yet.
+- Held-out and benign numbers come from the single registered run (PREREG section 8); see
+  [RESULTS.md](RESULTS.md).
 - Deviations from PREREG and disclosures made after it are listed in
   [results/README.md](results/README.md#disclosures-and-deviations-since-prereg).
 

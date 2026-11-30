@@ -17,8 +17,10 @@ commit before the rule changes. The per-rule sha256 values in `run.json` identif
 | `20261129T191930Z-dev-own-iteration_3_review_fixes` | dev | 50 own | 91/174, 120 cross-technique alerts | After the Phase 3 code review: tag-rule clean-up, value conditions on registry tampering rules, DCOM rule scoped to Sysmon. |
 | `20261129T192513Z-dev-own-phase3_final` | dev | 50 own, as committed in Phase 3 | 91/174 (52.3%), macro 56.4%, 120 cross-technique alerts | Lint fix only (three registry values written as numbers). |
 
+| `20261130T131359Z-registered` | **registered**: held-out + benign + dev | 50 own + 794 SigmaHQ, commit `ccd5c1a` (clean) | Held-out: ours 57/160 (35.6%), SigmaHQ 67/160 (41.9%), SigmaHQ high/critical 34/160. Benign: ours 12/50 rules (121 events), SigmaHQ 40/794 (841 events). | The registered run. 0 query errors, 30 min. See [RESULTS.md](../RESULTS.md). |
+
 Dev numbers measure development progress, not generalisation. Held-out and benign numbers come
-only from the registered run (Phase 4).
+only from the registered run.
 
 Two attempts between the first two runs crashed before writing a folder, so there is nothing to
 keep. One stopped on an out-of-range integer, the other on a memory-pressure stop.

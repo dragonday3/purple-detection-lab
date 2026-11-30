@@ -1,0 +1,161 @@
+file,label,detected,matching_rules,all_fired
+heldout/evtx-to-mitre/TA0002-Execution/T1047-Windows Management Instrumentation/ID1-WMI spwaning PowerShell process - WMImplant.evtx.jsonl,T1047,yes,57176aa7-4b8b-447b-916d-8b11e63c3e35,57176aa7-4b8b-447b-916d-8b11e63c3e35
+heldout/evtx-to-mitre/TA0002-Execution/T1047-Windows Management Instrumentation/ID1-WMIexec process execution.evtx.jsonl,T1047,no,,
+heldout/evtx-to-mitre/TA0002-Execution/T1047-Windows Management Instrumentation/ID3-7-10-Suspicious DLL loaded (CME+Mimikatz).evtx.jsonl,T1047,no,,c74371e4-ad5c-4f5b-a006-ae34e9bac3e7
+heldout/evtx-to-mitre/TA0002-Execution/T1047-Windows Management Instrumentation/ID4688-5145-WMIexec execution via SMB.evtx.jsonl,T1047,no,,442e4768-426d-4ab2-bfb2-b0930c9febaf f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0002-Execution/T1053.005-Scheduled Task/ID4688-4698 Persistent scheduled task with SYSTEM privileges creation.evtx.jsonl,T1053.005,yes,152213c9-120a-4e85-b5c9-5cfb0181ac7c,152213c9-120a-4e85-b5c9-5cfb0181ac7c
+heldout/evtx-to-mitre/TA0002-Execution/T1053.005-Scheduled Task/ID4688-Interactive shell using AT schedule task.evtx.jsonl,T1053.005,no,,
+heldout/evtx-to-mitre/TA0002-Execution/T1053.005-Scheduled Task/ID4688-Scheduled task creation.evtx.jsonl,T1053.005,yes,152213c9-120a-4e85-b5c9-5cfb0181ac7c,152213c9-120a-4e85-b5c9-5cfb0181ac7c
+heldout/evtx-to-mitre/TA0002-Execution/T1053.005-Scheduled Task/ID4698-4699-Fast created & deleted task by ATexec (susp. arg.).evtx.jsonl,T1053.005,yes,ef35b0f2-7b2b-47a3-9356-2aecd12ba749,ef35b0f2-7b2b-47a3-9356-2aecd12ba749
+heldout/evtx-to-mitre/TA0002-Execution/T1053.005-Scheduled Task/ID4698-4699-Fast created & deleted task by SMBexec (sups. arg.).evtx.jsonl,T1053.005,yes,ef35b0f2-7b2b-47a3-9356-2aecd12ba749,ef35b0f2-7b2b-47a3-9356-2aecd12ba749
+heldout/evtx-to-mitre/TA0002-Execution/T1053.005-Scheduled Task/ID5145-Remote schedule task creation (ATexec).evtx.jsonl,T1053.005,no,,442e4768-426d-4ab2-bfb2-b0930c9febaf bc8be6d4-6889-4395-96d8-2ed8ba67c06e
+heldout/evtx-to-mitre/TA0002-Execution/T1059.001-PowerShell/ID4103-4104-Payload download via PowerShell.evtx.jsonl,T1059.001,yes,ddc8fbdc-8281-4139-a7b5-25ff25fb1cef,ddc8fbdc-8281-4139-a7b5-25ff25fb1cef
+heldout/evtx-to-mitre/TA0002-Execution/T1059.001-PowerShell/ID4688-Encoded PowerShell MSF payload via process execution.evtx.jsonl,T1059.001,no,,3e1de09a-bbda-491b-b396-90823c85cca3
+heldout/evtx-to-mitre/TA0002-Execution/T1059.001-PowerShell/ID800-4103-Interactive PipeShell over named pipe (server and client).evtx.jsonl,T1059.001,no,,
+heldout/evtx-to-mitre/TA0002-Execution/T1059.003-Windows Command Shell/ID4688-SQL Server payload injectection for reverse shell (MSF).evtx.jsonl,T1059.003,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID33205-SQL Server member added to database role.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID33205-SQL Server member added to server role.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID33205-SQL Server user linked to a database.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4688-SPN added to an account.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4723-5145-password reset with changeNTLM (Mimikatz).evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4724-5145-password reset with setNTLM (Mimikatz).evtx.jsonl,T1098,yes,bc5aa12a-76ed-4024-9f11-3a2037ae6bfb,bc5aa12a-76ed-4024-9f11-3a2037ae6bfb
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4728-4756-Member added to sensitive domain groups.evtx.jsonl,T1098,yes,3e1c6495-797f-46d1-a785-4f7f2ee7ac8d,3e1c6495-797f-46d1-a785-4f7f2ee7ac8d
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4728-Massive account group membership change.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4728-Member adding to a group by the same account.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-4733-Quick added-removed user from local group.evtx.jsonl,T1098,yes,3e1c6495-797f-46d1-a785-4f7f2ee7ac8d,3e1c6495-797f-46d1-a785-4f7f2ee7ac8d
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-DNSadmin new member added.evtx.jsonl,T1098,yes,3e1c6495-797f-46d1-a785-4f7f2ee7ac8d,3e1c6495-797f-46d1-a785-4f7f2ee7ac8d
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-User added to local admin groups.evtx.jsonl,T1098,yes,3e1c6495-797f-46d1-a785-4f7f2ee7ac8d,3e1c6495-797f-46d1-a785-4f7f2ee7ac8d
+"heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4738,5136-SPN set on user account.evtx.jsonl",T1098,yes,b306bcfd-f184-4d56-ba73-9831f46d6779,b306bcfd-f184-4d56-ba73-9831f46d6779
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Account is sensitive and cannot be delegated.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Account with password not required.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Do not require Kerberos preauthentication.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Password cannot be changed.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Password never expires.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-Use only Kerberos DES encryption types.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4738-User set with reversible psw encryption.evtx.jsonl,T1098,no,,
+"heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-Enable Trust this computer for delegation (to any service, Kerberos only).evtx.jsonl",T1098,no,,
+"heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-Enable Trust this computer for delegation (to specified service, Kerberos only).evtx.jsonl",T1098,yes,b306bcfd-f184-4d56-ba73-9831f46d6779,b306bcfd-f184-4d56-ba73-9831f46d6779
+"heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-Enable Trust this computer for delegation (to specified service, any protocol).evtx.jsonl",T1098,yes,b306bcfd-f184-4d56-ba73-9831f46d6779,b306bcfd-f184-4d56-ba73-9831f46d6779
+"heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4742,5136-SPN set on computer account.evtx.jsonl",T1098,yes,b306bcfd-f184-4d56-ba73-9831f46d6779,b306bcfd-f184-4d56-ba73-9831f46d6779
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4742-SPN set on computer account (DCshadow).evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4756-Exchange admin group change.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4781-4738-User renamed to admin or likely.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID4781-Computer account renamed without a trailing $ (CVE-2021-42278).evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID5136-4662 AD object owner changed.evtx.jsonl,T1098,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1098.xxx-Account manipulation/ID5136-Computer account set for RBCD delegation.evtx.jsonl,T1098,yes,b306bcfd-f184-4d56-ba73-9831f46d6779,b306bcfd-f184-4d56-ba73-9831f46d6779
+heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID33205-SQL Server Disabled SA user activated.evtx.jsonl,T1136,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID33205-SQL Server local user created.evtx.jsonl,T1136,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID4688-User creation via commandline.evtx.jsonl,T1136,yes,7d8d5417-a9d7-4494-aadb-08481a4b333d b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4,7d8d5417-a9d7-4494-aadb-08481a4b333d b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4
+"heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID472, 4728 Hidden user creation.evtx.jsonl",T1136,yes,0d8ed7ae-f64c-465e-9488-390be8da3398 b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4,0d8ed7ae-f64c-465e-9488-390be8da3398 3e1c6495-797f-46d1-a785-4f7f2ee7ac8d b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4 bc5aa12a-76ed-4024-9f11-3a2037ae6bfb f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID4720-4726 Fast created-deleted user.evtx.jsonl,T1136,yes,b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4,b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4
+heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID4720-Admin like user created.evtx.jsonl,T1136,yes,b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4,b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4
+heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID4720-Fake computer account created.evtx.jsonl,T1136,yes,0d8ed7ae-f64c-465e-9488-390be8da3398 b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4,0d8ed7ae-f64c-465e-9488-390be8da3398 b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4
+heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID4720-Local user created.evtx.jsonl,T1136,yes,b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4,b28465c7-bb92-4e8a-ae89-d1dcc2dbaac4
+heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID4722-Guest account activated.evtx.jsonl,T1136,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID4741-Computer account created with privileges.evtx.jsonl,T1136,yes,0d8ed7ae-f64c-465e-9488-390be8da3398,0d8ed7ae-f64c-465e-9488-390be8da3398
+heldout/evtx-to-mitre/TA0003-Persistence/T1136-Create account/ID4742-4743-Fast created & deleted computer account.evtx.jsonl,T1136,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID13-New service for Mimikatz.evtx.jsonl,T1543.003,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-4697 RDP hijack via service creation.evtx.jsonl,T1543.003,yes,2a7b14d7-48bc-48c3-9dca-2d356ac64373 3e1de09a-bbda-491b-b396-90823c85cca3,2a7b14d7-48bc-48c3-9dca-2d356ac64373 3e1de09a-bbda-491b-b396-90823c85cca3 f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Command SC to create service on remote host.evtx.jsonl,T1543.003,yes,2a7b14d7-48bc-48c3-9dca-2d356ac64373,2a7b14d7-48bc-48c3-9dca-2d356ac64373
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service abuse with Failure Command.evtx.jsonl,T1543.003,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service abuse with malicious path.evtx.jsonl,T1543.003,yes,2a7b14d7-48bc-48c3-9dca-2d356ac64373,2a7b14d7-48bc-48c3-9dca-2d356ac64373
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service created (command).evtx.jsonl,T1543.003,yes,2a7b14d7-48bc-48c3-9dca-2d356ac64373,2a7b14d7-48bc-48c3-9dca-2d356ac64373
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service permissions modified (registry).evtx.jsonl,T1543.003,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4688-Service permissions modified (sc).evtx.jsonl,T1543.003,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4697-MSF payload deployed via service.evtx.jsonl,T1543.003,yes,3e1de09a-bbda-491b-b396-90823c85cca3,3e1de09a-bbda-491b-b396-90823c85cca3
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4697-New service for Mimikatz.evtx.jsonl,T1543.003,no,,f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-4697-SMBexec service registration.evtx.jsonl,T1543.003,yes,37156c58-86c3-49b9-a281-acb65d20542e 3e1de09a-bbda-491b-b396-90823c85cca3,37156c58-86c3-49b9-a281-acb65d20542e 3e1de09a-bbda-491b-b396-90823c85cca3
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-7036 PSexec service installation.evtx.jsonl,T1543.003,yes,37156c58-86c3-49b9-a281-acb65d20542e,37156c58-86c3-49b9-a281-acb65d20542e 8de7bd96-7076-458a-8493-f8ae67f9bd04
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-New service for Mimikatz +npcap.evtx.jsonl,T1543.003,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-Random service installation.evtx.jsonl,T1543.003,no,,8de7bd96-7076-458a-8493-f8ae67f9bd04
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID800-4103-4104-Service abuse with Failure Command.evtx.jsonl,T1543.003,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID800-4103-4104-Service abuse with malicious path.evtx.jsonl,T1543.003,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID800-4103-4104-Service creation (PowerShell).evtx.jsonl,T1543.003,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1547-Boot or Logon Autostart Execution/ID12-LSA Protect mode enabled RunAsPPL.evtx.jsonl,T1547,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1547-Boot or Logon Autostart Execution/ID4622-New SSP loaded in LSA (only legitim).evtx.jsonl,T1547,no,,
+heldout/evtx-to-mitre/TA0003-Persistence/T1547-Boot or Logon Autostart Execution/ID4664-symbolic link created.evtx.jsonl,T1547,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID104-1102-Event log cleared.evtx.jsonl,T1070.001,yes,8de7bd96-7076-458a-8493-f8ae67f9bd04 f2561bd4-4940-4a49-91c3-0aeae711eb7a,8de7bd96-7076-458a-8493-f8ae67f9bd04 f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID4688-Clear event log attempt (native).evtx.jsonl,T1070.001,yes,28859ddf-f2b6-4119-bf99-54283aee7aee,28859ddf-f2b6-4119-bf99-54283aee7aee
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID4688-Clear event log attempt (wmi).evtx.jsonl,T1070.001,yes,f2561bd4-4940-4a49-91c3-0aeae711eb7a,f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID800-4103-4104-Clear event log attempt.evtx.jsonl,T1070.001,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1070.006-Timestomp/ID4616-system time changed.evtx.jsonl,T1070.006,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID1-SYSMON driver unload (FilterManager).evtx.jsonl,T1562.001,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID13-Defender service configuration disabled.evtx.jsonl,T1562.001,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID4688-Defender critical features disabled (command).evtx.jsonl,T1562.001,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID4688-Defender service deactivation attempt.evtx.jsonl,T1562.001,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID5007-Defender threat exclusion (native).evtx.jsonl,T1562.001,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID8-Module Virtualization disabled (Credential Guard).evtx.jsonl,T1562.001,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID800-4103-4104 Defender critical features disabled (PowerShell).evtx.jsonl,T1562.001,yes,52f0eeae-0135-49aa-a582-c1ea2bb2c9ba 99044d74-3e77-4d05-82e4-598b6bcd681a,52f0eeae-0135-49aa-a582-c1ea2bb2c9ba 99044d74-3e77-4d05-82e4-598b6bcd681a
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID800-4103-4104 Defender default action allow any (PowerShell).evtx.jsonl,T1562.001,yes,99044d74-3e77-4d05-82e4-598b6bcd681a,99044d74-3e77-4d05-82e4-598b6bcd681a
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.001-Impair Defenses-Disable or Modify tool/ID800-4103-4104 Defender exclusion added (PowerShell).evtx.jsonl,T1562.001,yes,52f0eeae-0135-49aa-a582-c1ea2bb2c9ba 99044d74-3e77-4d05-82e4-598b6bcd681a,52f0eeae-0135-49aa-a582-c1ea2bb2c9ba 99044d74-3e77-4d05-82e4-598b6bcd681a
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server  audit object disabled.evtx.jsonl,T1562.002,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server Database audit specification deleted.evtx.jsonl,T1562.002,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server Database audit specification disabled.evtx.jsonl,T1562.002,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server audit object deleted.evtx.jsonl,T1562.002,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server audit specification deleted.evtx.jsonl,T1562.002,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID33205-SQL Server audit specification disabled.evtx.jsonl,T1562.002,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4688-Audit policy clear attempt.evtx.jsonl,T1562.002,yes,56e53b8e-388c-4cf6-94b0-6ad4d429bd05,56e53b8e-388c-4cf6-94b0-6ad4d429bd05
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4688-Audit policy deactivation attempt.evtx.jsonl,T1562.002,yes,56e53b8e-388c-4cf6-94b0-6ad4d429bd05,56e53b8e-388c-4cf6-94b0-6ad4d429bd05
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4719-Audit policy deactivation.evtx.jsonl,T1562.002,yes,fcf01015-4ac4-4427-84a3-f8df1d4310af,fcf01015-4ac4-4427-84a3-f8df1d4310af
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4739-Domain policy changed by non system account.evtx.jsonl,T1562.002,no,,
+"heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4885,4876,4877,5123,5124-ADCS PKI OCSP.evtx.jsonl",T1562.002,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID4908-Special group table changed.evtx.jsonl,T1562.002,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.002-Disable Windows Event Logging/ID541-DNS server auditing changed.evtx.jsonl,T1562.002,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID2003-4950-Firewall disabled.evtx.jsonl,T1562.004,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID2004-Any any firewall rule created.evtx.jsonl,T1562.004,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID2004-New firewall rule created by PowerShell.evtx.jsonl,T1562.004,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID4103-4104-2004-OpenSSH firewall rule activation.evtx.jsonl,T1562.004,no,,
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID4688-5447-4950-Firewall disabled (command).evtx.jsonl,T1562.004,yes,56e53b8e-388c-4cf6-94b0-6ad4d429bd05,56e53b8e-388c-4cf6-94b0-6ad4d429bd05 f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0005-Defense Evasion/T1562.004-Impair Defenses-Disable or Modify System Firewall/ID800-4103-Firewall disabled.evtx.jsonl,T1562.004,yes,99044d74-3e77-4d05-82e4-598b6bcd681a,99044d74-3e77-4d05-82e4-598b6bcd681a
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID1-12-13-Wdigest authentication activation.evtx.jsonl,T1003,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID1-LSASS dump with LSASSY (SYSMON).evtx.jsonl,T1003,yes,c74371e4-ad5c-4f5b-a006-ae34e9bac3e7 cb7b4aa1-7389-4630-804f-2c663a8b9a66,57176aa7-4b8b-447b-916d-8b11e63c3e35 c74371e4-ad5c-4f5b-a006-ae34e9bac3e7 cb7b4aa1-7389-4630-804f-2c663a8b9a66
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID10-Mimikatz LSASS process dump.evtx.jsonl,T1003,yes,c74371e4-ad5c-4f5b-a006-ae34e9bac3e7,c74371e4-ad5c-4f5b-a006-ae34e9bac3e7
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID11-LSASS credentials dump via Task Manager.evtx.jsonl,T1003,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID11-Mimikatz LSA SSP clear text password exfiltration.evtx.jsonl,T1003,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID325-327-IFM created - ESENT.evtx.jsonl,T1003,no,,
+"heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4656, 5145, 4674-Impacket secret dump via SMB.evtx.jsonl",T1003,no,,442e4768-426d-4ab2-bfb2-b0930c9febaf bc8be6d4-6889-4395-96d8-2ed8ba67c06e f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4656-4663-4658 Mimikatz sekurlsa password dump.evtx.jsonl,T1003,yes,dc5a6527-75ce-4469-a51e-33a904fdcc83,dc5a6527-75ce-4469-a51e-33a904fdcc83 f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4661-4658 Mimikatz sekurlsa password dump SAM.evtx.jsonl,T1003,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4661-Suspicious SAM access to password attributes by LSASS (Dcshadow).evtx.jsonl,T1003,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4662-DCsync attack using Mimikatz.evtx.jsonl,T1003,yes,d841daf2-1dfa-41ab-99e0-f3848ecd3bc7,d841daf2-1dfa-41ab-99e0-f3848ecd3bc7
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4663-Task Manager used to dump LSASS process.evtx.jsonl,T1003,yes,dc5a6527-75ce-4469-a51e-33a904fdcc83,dc5a6527-75ce-4469-a51e-33a904fdcc83
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4688-4663-4656-LSASS dump with LSASSY (process).evtx.jsonl,T1003,yes,cb7b4aa1-7389-4630-804f-2c663a8b9a66 dc5a6527-75ce-4469-a51e-33a904fdcc83,442e4768-426d-4ab2-bfb2-b0930c9febaf cb7b4aa1-7389-4630-804f-2c663a8b9a66 dc5a6527-75ce-4469-a51e-33a904fdcc83
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4688-Diskshadow abuse.evtx.jsonl,T1003,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4688-IFM created.evtx.jsonl,T1003,yes,cb7b4aa1-7389-4630-804f-2c663a8b9a66,cb7b4aa1-7389-4630-804f-2c663a8b9a66
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4688-Task Manager access indicator for potential LSASS dump.evtx.jsonl,T1003,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4756-Exchange critical group change (DCsync).evtx.jsonl,T1003,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID4794-4688-DSRM password set with NTDSutil.evtx.jsonl,T1003,no,,bc5aa12a-76ed-4024-9f11-3a2037ae6bfb
+heldout/evtx-to-mitre/TA0006-Credential Access/T1003-Credential dumping/ID800-4103-4104-LSASS dump with LSASSY (PowerShell).evtx.jsonl,T1003,no,,
+"heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID 4776,4625-AccountRestore local bruteforce.evtx.jsonl",T1110,yes,088b1114-0d87-4ee7-aff8-1e0302add8c8,088b1114-0d87-4ee7-aff8-1e0302add8c8
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID18456-SQL Server failed login because only Windows auth.evtx.jsonl,T1110,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID33205-SQL Server failed login because only Windows auth.evtx.jsonl,T1110,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID33205-SQL Server failed login with SA wrong password.evtx.jsonl,T1110,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID33205-SQL Server failed login with non existing accounts.evtx.jsonl,T1110,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID4-OpenSSH brutforce with non existing users (sshd logs).evtx.jsonl,T1110,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID4-OpenSSH brutforce with valid users.evtx.jsonl,T1110,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID4625-OpenSSH brutforce with non existing users.evtx.jsonl,T1110,no,,f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID4625-OpenSSH brutforce with valid users.evtx.jsonl,T1110,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID4768-4771-Kerberos brutforce with non existing users.evtx.jsonl,T1110,no,,70911191-fc9f-4b1e-86f5-31fc8fc4d3b4
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID4768-4771-Kerberos user enumeration (Kerbrute).evtx.jsonl,T1110,yes,7ef21578-8df3-4adc-9a09-b5803a5ac8cd,70911191-fc9f-4b1e-86f5-31fc8fc4d3b4 7ef21578-8df3-4adc-9a09-b5803a5ac8cd
+heldout/evtx-to-mitre/TA0006-Credential Access/T1110.xxx-Brut force/ID4771-Kerberos brutforce with valid user.evtx.jsonl,T1110,yes,7ef21578-8df3-4adc-9a09-b5803a5ac8cd,7ef21578-8df3-4adc-9a09-b5803a5ac8cd
+heldout/evtx-to-mitre/TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4624-Success login with Golden ticket.evtx.jsonl,T1558,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4768-4769-Kerberos host ticket without a trailing $.evtx.jsonl,T1558,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4768-Kerberos AS-REP Roasting.evtx.jsonl,T1558,yes,70911191-fc9f-4b1e-86f5-31fc8fc4d3b4,70911191-fc9f-4b1e-86f5-31fc8fc4d3b4
+heldout/evtx-to-mitre/TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4769-Golden ticket issued.evtx.jsonl,T1558,no,,
+heldout/evtx-to-mitre/TA0006-Credential Access/T1558-Steal or Forge Kerberos Tickets/ID4769-Kerberoast ticket with low encryption.evtx.jsonl,T1558,yes,84e33bbb-98a6-44bb-95e3-d7a0c0c73a5a,84e33bbb-98a6-44bb-95e3-d7a0c0c73a5a
+"heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.001-Remote Desktop Protocol/ID4688,4778,4779 RDP hijack direct.evtx.jsonl",T1021.001,no,,
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.001-Remote Desktop Protocol/ID4688-4778 RDP hijack command execution.evtx.jsonl,T1021.001,no,,
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.001-Remote Desktop Protocol/ID4825-Denied RDP connection with valid credentials.evtx.jsonl,T1021.001,no,,
+"heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx.jsonl",T1021.002,yes,442e4768-426d-4ab2-bfb2-b0930c9febaf bc8be6d4-6889-4395-96d8-2ed8ba67c06e,3e1de09a-bbda-491b-b396-90823c85cca3 442e4768-426d-4ab2-bfb2-b0930c9febaf bc8be6d4-6889-4395-96d8-2ed8ba67c06e
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID4688-4648 Lateral movement with net use.evtx.jsonl,T1021.002,no,,
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID4688-Network share manipulation via commandline.evtx.jsonl,T1021.002,no,,f2561bd4-4940-4a49-91c3-0aeae711eb7a
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5140-ADMIN$ share connection with Golden ticket.evtx.jsonl,T1021.002,yes,442e4768-426d-4ab2-bfb2-b0930c9febaf,442e4768-426d-4ab2-bfb2-b0930c9febaf
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5142- New file share created.evtx.jsonl,T1021.002,yes,442e4768-426d-4ab2-bfb2-b0930c9febaf,442e4768-426d-4ab2-bfb2-b0930c9febaf
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5142-5143-Mimispool print share created and modified.evtx.jsonl,T1021.002,no,,
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.002-SMB Windows Admin Shares/ID5145-remote shell execution via SMB admin share.evtx.jsonl,T1021.002,yes,442e4768-426d-4ab2-bfb2-b0930c9febaf bc8be6d4-6889-4395-96d8-2ed8ba67c06e,442e4768-426d-4ab2-bfb2-b0930c9febaf bc8be6d4-6889-4395-96d8-2ed8ba67c06e
+"heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.003-Distributed Component Object Model (DCOM)/ID4103,4104-DCOMexec native via PowerShell.evtx.jsonl",T1021.003,no,,
+"heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.003-Distributed Component Object Model (DCOM)/ID4688,4674-DCOMexec process spawned.evtx.jsonl",T1021.003,no,,
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.004-Remote Service SSH/ID4-OpenSSH server listening.evtx.jsonl,T1021.004,no,,
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.004-Remote Service SSH/ID4103-4104-OpenSSH server activation and config.evtx.jsonl,T1021.004,no,,
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.004-Remote Service SSH/ID4103-4104-OpenSSH server install.evtx.jsonl,T1021.004,no,,
+heldout/evtx-to-mitre/TA0008-Lateral Movement/T1021.006-Windows Remote Management/ID4656-WS Management listener enumeration.evtx.jsonl,T1021.006,no,,
