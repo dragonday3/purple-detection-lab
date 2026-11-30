@@ -1,24 +1,30 @@
-"""Evaluate Sigma rules over normalised JSONL logs (protocol: PREREG.md sections 4, 5 and 8).
+"""Evaluate Sigma rules over normalised JSONL logs (protocol: PREREG.md sections 4, 5, 7 and 8).
 
-    py -3.10 scripts/evaluate.py --set dev [--rules own|sigmahq] [--label note]
+    py -3.10 scripts/evaluate.py --set dev [--label note]          # our rules on dev, any time
+    py -3.10 scripts/evaluate.py --registered --dry-run            # checks only: guards, conversion, inputs
+    py -3.10 scripts/evaluate.py --registered                      # THE registered run (once)
+    py -3.10 scripts/evaluate.py --registered --rerun after-harness-fix|after-tuning --label why
+    py -3.10 scripts/evaluate.py --selftest
 
 Each rule is converted in two passes with the pySigma sqlite backend (A: sysmon + windows-logsources,
-B: windows-audit + windows-logsources). A rule fires on a file when either pass returns >= 1 event.
-Each file is streamed into a temporary on-disk SQLite DB (5,000-row batches); field names are merged
-case-insensitively and columns use NOCASE collation, so matching is case-insensitive as Sigma
-requires (regex keeps Sigma semantics: case-sensitive unless the rule asks for |i).
+B: windows-audit + windows-logsources). A rule fires on a file when either pass returns >= 1 event;
+matched events are the union of both passes. Each file is streamed into a temporary on-disk SQLite
+DB (5,000-row batches); field names are merged case-insensitively and columns use NUMERIC affinity
+with NOCASE collation, so matching is case-insensitive and type-tolerant as Sigma requires (regex
+keeps Sigma semantics: case-sensitive unless the rule asks for |i).
 
-Every run writes results/runs/<UTC timestamp>-<set>-<rules>[-label]/ (append-only, never edited):
-  run.json    git commit, rule hashes, package versions, conversion failures, summary metrics
-  hits.csv    rule_id, file, matched events (distinct across both passes)
-  files.csv   per scored (file, label): detected yes/no and the rules that fired
+The registered run (PREREG section 8) runs, in one invocation and from a clean git tree:
+  our rules + the frozen SigmaHQ selection on held-out and on the benign baseline, and our rules on
+  dev (so the dev number is tied to the same commit). It refuses to start if rules/, scripts/,
+  baseline/, data/labels.csv or data/manifest.yml have uncommitted changes, or if a registered run
+  already exists (unless --rerun names the PREREG label for the re-run).
 
-The held-out and benign sets run only through the registered run (Phase 4), which is not
-implemented yet; this script refuses them.
+Every run writes results/runs/<UTC timestamp>-<name>/ (append-only, never edited).
 """
 import argparse
 import collections
 import csv
+import gzip
 import hashlib
 import importlib.metadata as md
 import itertools
@@ -29,34 +35,66 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import NamedTuple
 
+import yaml
 from sigma.backends.sqlite import sqliteBackend
 from sigma.collection import SigmaCollection
 from sigma.correlations import SigmaCorrelationRule
 from sigma.plugins import InstalledSigmaPlugins
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sigmahq_baseline import COMMIT as SIGMAHQ_COMMIT  # noqa: E402  (PREREG section 7 pin)
 
 ROOT = Path(__file__).resolve().parent.parent
 TECHNIQUES = {"T1003", "T1021", "T1047", "T1053", "T1059", "T1070", "T1098",
               "T1110", "T1136", "T1543", "T1547", "T1558", "T1562"}
 PASSES = {"A": ["sysmon", "windows-logsources"], "B": ["windows-audit", "windows-logsources"]}
 BATCH = 5000
+GUARDED = ["rules", "scripts", "baseline", "data/labels.csv", "data/manifest.yml"]
+
+
+class Rule(NamedTuple):
+    id: str
+    title: str
+    techs: set       # parent techniques
+    sha256: str
+    sql: dict        # pass -> SQL or None
+    err: dict        # pass -> conversion error
+    path: str
+    level: str
 
 
 def parents(rule) -> set:
     return {t.name.upper().split(".")[0] for t in rule.tags if t.namespace == "attack" and re.fullmatch(r"t\d{4}(\.\d{3})?", t.name)}
 
 
-def load_rules(kind: str, paths=None):
-    """-> list of (rule_id, title, parent techniques, sha256 of file, {pass: sql or None}, {pass: error}, path)."""
-    if kind != "own":
-        sys.exit("--rules sigmahq runs only with the registered run (PREREG section 7); Phase 4")
+def own_items(paths=None):
+    for path in paths or sorted((ROOT / "rules").rglob("*.yml")):
+        rel = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+        yield rel, path.read_text(encoding="utf-8")
+
+
+def sigmahq_items():
+    """The frozen selection, read from the pinned archive; every file must match its committed git blob."""
+    z = zipfile.ZipFile(ROOT / "data" / "raw" / "sigmahq" / f"{SIGMAHQ_COMMIT}.zip")
+    prefix = z.namelist()[0].split("/")[0]
+    with open(ROOT / "baseline" / "sigmahq_selection.csv", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            raw = z.read(f"{prefix}/{r['path']}")
+            if hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest() != r["git_blob"]:
+                sys.exit(f"SigmaHQ rule {r['path']} does not match its frozen git blob; aborting (PREREG section 7)")
+            yield f"sigmahq:{r['path']}", raw.decode("utf-8")
+
+
+def load_rules(items) -> list:
     resolver = InstalledSigmaPlugins.autodiscover().get_pipeline_resolver()
     backends = {p: sqliteBackend(resolver.resolve(names)) for p, names in PASSES.items()}
     out = []
-    for path in paths or sorted((ROOT / "rules").rglob("*.yml")):
-        text = path.read_text(encoding="utf-8")
+    for rel, text in items:
         coll = SigmaCollection.from_yaml(text)
         # A correlation rule (e.g. brute force) carries the id, title and tags of the file.
         rule = next((r for r in coll.rules if isinstance(r, SigmaCorrelationRule)), coll.rules[0])
@@ -68,9 +106,9 @@ def load_rules(kind: str, paths=None):
                 if len(q) != 1:
                     err[p] = f"{len(q)} queries"
             except Exception as e:  # recorded, never silent (PREREG section 4)
-                sql[p], err[p] = None, f"{type(e).__name__}: {e}"
-        rel = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
-        out.append((str(rule.id), rule.title, parents(rule), hashlib.sha256(text.encode()).hexdigest(), sql, err, rel))
+                sql[p], err[p] = None, f"{type(e).__name__}: {str(e).splitlines()[0][:300]}"
+        level = str(getattr(rule.level, "name", rule.level) or "").lower()
+        out.append(Rule(str(rule.id), rule.title, parents(rule), hashlib.sha256(text.encode()).hexdigest(), sql, err, rel, level))
     return out
 
 
@@ -96,10 +134,15 @@ def _regexp(pattern, value):
     return value is not None and re.search(pattern, str(value)) is not None
 
 
-def run_file(path: Path, rules, tmpdir: str) -> dict:
-    """-> {rule_id: number of distinct matched events} for one JSONL file."""
+def _open(path: Path):
+    return gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz" else open(path, encoding="utf-8")
+
+
+def run_file(path: Path, rules, tmpdir: str, errors=None) -> dict:
+    """-> {rule_id: number of distinct matched events} for one JSONL(.gz) file.
+    SQL errors other than a missing column are recorded in `errors` (rule_id -> message), never fatal."""
     cols = {}
-    with open(path, encoding="utf-8") as fh:
+    with _open(path) as fh:
         for line in fh:
             cols.update(dict.fromkeys(_row(line)))
     if not cols:
@@ -108,20 +151,20 @@ def run_file(path: Path, rules, tmpdir: str) -> dict:
     dbp = os.path.join(tmpdir, "eval.db")
     db = sqlite3.connect(dbp)
     try:
-        return _query(db, path, cols, rules)
+        return _query(db, path, cols, rules, errors if errors is not None else {})
     finally:
         db.close()
         os.remove(dbp)
 
 
-def _query(db, path: Path, cols: list, rules) -> dict:
+def _query(db, path: Path, cols: list, rules, errors: dict) -> dict:
     db.create_function("regexp", 2, _regexp, deterministic=True)
     # NUMERIC affinity: numeric-looking text is stored as a number, so EventID 4688 matches whether the
     # source wrote it as text or int, and so does a rule that writes 0 or '0'. ponytail: a value like
     # '007' becomes 7; no evaluated field depends on leading zeros.
     db.execute("CREATE TABLE logs (" + ",".join(f'"{c}" NUMERIC COLLATE NOCASE' for c in cols) + ")")
     ins = f"INSERT INTO logs VALUES ({','.join('?' * len(cols))})"
-    with open(path, encoding="utf-8") as fh:
+    with _open(path) as fh:
         rows = ([d.get(c) for c in cols] for d in map(_row, fh))
         while batch := list(itertools.islice(rows, BATCH)):
             db.executemany(ins, batch)
@@ -129,48 +172,69 @@ def _query(db, path: Path, cols: list, rules) -> dict:
         db.execute('CREATE INDEX i_eid ON logs("eventid")')
     db.commit()
     hits = {}
-    for rid, _, _, _, sql, _, _ in rules:
+    for r in rules:
         ids = set()
-        for q in filter(None, sql.values()):
-            while True:
+        for q in filter(None, r.sql.values()):
+            for _ in range(100):  # one ALTER per missing column; the cap stops a pathological loop
                 try:
                     if q.startswith("SELECT rowid"):
-                        ids |= {r[0] for r in db.execute(q)}
+                        ids |= {x[0] for x in db.execute(q)}
                     else:  # correlation: one row per alert, matched events listed in event_ids
                         cur = db.execute(q)
                         col = [c[0] for c in cur.description].index("event_ids")
-                        ids |= {int(e.rsplit(":", 1)[1]) for r in cur for e in json.loads(r[col])}
+                        ids |= {int(e.rsplit(":", 1)[1]) for x in cur for e in json.loads(x[col])}
                     break
                 except sqlite3.OperationalError as e:
-                    m = re.search(r"no such column: (\S+)", str(e))
+                    m = re.search(r'no such column: "?([^"\s]+)"?', str(e))
                     if not m:
-                        raise
+                        errors.setdefault(r.id, f"OperationalError: {e}")
+                        break
                     db.execute(f'ALTER TABLE logs ADD COLUMN "{m.group(1)}" NUMERIC COLLATE NOCASE')  # field absent in this file
+            else:
+                errors.setdefault(r.id, "too many missing-column retries")
         if ids:
-            hits[rid] = len(ids)
+            hits[r.id] = len(ids)
     return hits
 
 
-def dev_files():
-    """-> {jsonl path: set of labels}; files with no label are not scored (mirrors held-out)."""
+def _labels(role: str, base: Path) -> dict:
+    """-> {jsonl path: set of labels} for one role in data/labels.csv; unlabelled files are not run."""
     labels = collections.defaultdict(set)
     with open(ROOT / "data" / "labels.csv", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
-            if r["role"] == "dev":
-                labels[ROOT / "data" / "work" / "dev" / r["source"] / (r["path"] + ".jsonl")].add(r["technique"])
+            if r["role"] == role:
+                labels[base / r["source"] / (r["path"] + ".jsonl")].add(r["technique"])
     missing = [p for p in labels if not p.exists()]
     if missing:
-        sys.exit(f"{len(missing)} dev JSONL files missing; run scripts/normalize.py first")
+        sys.exit(f"{len(missing)} {role} JSONL files missing (first: {missing[0]}); run scripts/normalize.py"
+                 + (" --heldout" if role == "heldout" else ""))
     return labels
 
 
+def dev_files():
+    return _labels("dev", ROOT / "data" / "work" / "dev")
+
+
+def heldout_files():
+    """All labelled, non-dropped held-out files (278): 160 scored, the rest only for cross-technique alerts."""
+    return _labels("heldout", ROOT / "data" / "work" / "heldout")
+
+
+def benign_file() -> dict:
+    b = yaml.safe_load((ROOT / "data" / "manifest.yml").read_text(encoding="utf-8"))["benign"]["runner-baseline-1"]
+    path = ROOT / b["jsonl"]["path"]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != b["jsonl"]["sha256"]:
+        sys.exit("benign baseline JSONL does not match its sha256 in data/manifest.yml")
+    return {path: set()}
+
+
 def score(rules, labels, hits):
-    """Parent-level scoring (PREREG section 5). Dev: one row per (file, label) under the 13 techniques."""
-    tags = {r[0]: r[2] for r in rules}
+    """Parent-level scoring (PREREG section 5): one row per (file, label) under the 13 techniques."""
+    tags = {r.id: r.techs for r in rules}
     rows, per = [], collections.defaultdict(lambda: [0, 0])
     cross_pairs, cross_files = 0, set()
     for f, labs in labels.items():
-        fired = hits.get(f, {})
+        fired = {rid: n for rid, n in hits.get(f, {}).items() if rid in tags}
         lab_parents = {l.split(".")[0] for l in labs}
         for rid in fired:
             if not tags[rid] & lab_parents:
@@ -191,56 +255,146 @@ def score(rules, labels, hits):
         "macro_rate": round(sum(v[0] / v[1] for v in per.values()) / len(per), 4) if per else None,
         "per_technique": {t: {"detected": v[0], "scored": v[1]} for t, v in sorted(per.items())},
         "cross_technique_alerts": {"pairs": cross_pairs, "files": len(cross_files)},
+        "files_run": len(labels),
     }
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--set", choices=["dev", "heldout", "benign"], required=True)
-    ap.add_argument("--rules", choices=["own", "sigmahq"], default="own")
-    ap.add_argument("--label", default="")
-    a = ap.parse_args()
-    if a.set != "dev":
-        sys.exit("held-out and benign run only as the registered run (PREREG section 8); Phase 4")
-    rules = load_rules(a.rules)
-    labels = dev_files()
+def benign_summary(rules, hits, minutes):
+    """PREREG section 5: distinct matched events per rule (union of both passes), rules with >= 1 match."""
+    h = next(iter(hits.values()), {})
+    per = {r.id: h[r.id] for r in rules if r.id in h}
+    return {"window_minutes": minutes, "rules_with_matches": len(per), "rules_total": len(rules),
+            "matched_events_total": sum(per.values()), "matched_events_per_rule": dict(sorted(per.items(), key=lambda x: -x[1]))}
+
+
+def tag_stats(rules):
+    return dict(sorted(collections.Counter(len(r.techs) for r in rules).items()))
+
+
+def run_files(files, rules, errors, what):
     hits = {}
     with tempfile.TemporaryDirectory() as tmp:
-        for i, f in enumerate(sorted(labels), 1):
-            h = run_file(f, rules, tmp)
+        for i, f in enumerate(sorted(files), 1):
+            h = run_file(f, rules, tmp, errors)
             if h:
                 hits[f] = h
-            print(f"\r{i}/{len(labels)} files", end="", file=sys.stderr)
+            print(f"\r{what}: {i}/{len(files)} files", end="", file=sys.stderr)
     print(file=sys.stderr)
-    rows, summary = score(rules, labels, hits)
+    return hits
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out = ROOT / "results" / "runs" / "-".join(filter(None, [stamp, a.set, a.rules, re.sub(r"\W+", "_", a.label)]))
+
+def _rel(f: Path) -> str:
+    for base in (ROOT / "data" / "work", ROOT):
+        if f.is_relative_to(base):
+            return f.relative_to(base).as_posix()
+    return f.as_posix()
+
+
+def write_part(out: Path, rules, labels, hits, rows):
     out.mkdir(parents=True)
-    rel = lambda f: f.relative_to(ROOT / "data" / "work").as_posix()
+    ids = {r.id for r in rules}
     with open(out / "hits.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["rule_id", "file", "events"])
-        w.writerows((rid, rel(f), n) for f, h in sorted(hits.items()) for rid, n in sorted(h.items()))
-    with open(out / "files.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["file", "label", "detected", "matching_rules", "all_fired"])
-        w.writerows((rel(f), lab, d, r, allr) for f, lab, d, r, allr in rows)
+        w.writerows((rid, _rel(f), n) for f, h in sorted(hits.items()) for rid, n in sorted(h.items()) if rid in ids)
+    if rows is not None:
+        with open(out / "files.csv", "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["file", "label", "detected", "matching_rules", "all_fired"])
+            w.writerows((_rel(f), lab, d, r, allr) for f, lab, d, r, allr in rows)
+
+
+def rule_info(rules):
+    return {r.path: {"id": r.id, "title": r.title, "techniques": sorted(r.techs), "level": r.level, "sha256": r.sha256,
+                     "conversion_errors": r.err} for r in rules}
+
+
+def provenance(guard: bool):
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "status", "--porcelain", "rules", "scripts"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    run = {
-        "set": a.set, "rules": a.rules, "label": a.label, "utc": stamp,
-        "git_commit": commit, "uncommitted_changes_in_rules_or_scripts": dirty.splitlines(),
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", *GUARDED], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    if guard and dirty:
+        sys.exit("registered run refused: uncommitted changes in " + ", ".join(GUARDED) + ":\n" + dirty)
+    return {
+        "git_commit": commit, "uncommitted_changes": dirty.splitlines(),
         "script_sha256": {s: hashlib.sha256((ROOT / "scripts" / s).read_bytes()).hexdigest() for s in ("evaluate.py", "normalize.py")},
         "packages": {p: md.version(p) for p in ("pySigma", "pySigma-backend-sqlite", "pysigma-pipeline-sysmon", "pysigma-pipeline-windows", "evtx")},
         "passes": PASSES,
-        "rule_files": {r[6]: {"id": r[0], "title": r[1], "techniques": sorted(r[2]), "sha256": r[3], "conversion_errors": r[5]} for r in rules},
-        "not_converted": [r[0] for r in rules if not any(r[4].values())],
-        "per_rule_files_fired": {r[0]: sum(r[0] in h for h in hits.values()) for r in rules},
-        "summary": summary,
     }
+
+
+def run_dir(name: str) -> Path:
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    return ROOT / "results" / "runs" / f"{stamp}-{name}"
+
+
+def dev_main(label: str):
+    prov = provenance(guard=False)
+    rules = load_rules(own_items())
+    labels = dev_files()
+    errors = {}
+    hits = run_files(labels, rules, errors, "dev")
+    rows, summary = score(rules, labels, hits)
+    out = run_dir("-".join(filter(None, ["dev", "own", re.sub(r"\W+", "_", label)])))
+    write_part(out, rules, labels, hits, rows)
+    run = {"set": "dev", "rules": "own", "label": label, **prov, "rule_files": rule_info(rules),
+           "not_converted": [r.id for r in rules if not any(r.sql.values())], "query_errors": errors,
+           "per_rule_files_fired": {r.id: sum(r.id in h for h in hits.values()) for r in rules},
+           "tags_per_rule": tag_stats(rules), "summary": summary}
     (out / "run.json").write_text(json.dumps(run, indent=1), encoding="utf-8")
     print(json.dumps({"run": out.relative_to(ROOT).as_posix(), **summary}, indent=1))
+
+
+def registered_main(dry_run: bool, rerun: str, label: str):
+    prov = provenance(guard=True)
+    previous = sorted(p.name for p in (ROOT / "results" / "runs").glob("*-registered*"))
+    if previous and not rerun:
+        sys.exit(f"a registered run already exists ({previous[0]}); a re-run needs --rerun after-harness-fix|after-tuning (PREREG section 8)")
+    if rerun and not previous:
+        sys.exit("--rerun given but there is no registered run yet")
+    own = load_rules(own_items())
+    sigmahq = load_rules(sigmahq_items())
+    if len(sigmahq) != 794:
+        sys.exit(f"expected the 794 pre-registered SigmaHQ rules, got {len(sigmahq)}")
+    heldout, dev, benign = heldout_files(), dev_files(), benign_file()
+    scored = sum(1 for labs in heldout.values() for l in labs if l.split(".")[0] in TECHNIQUES)
+    check = {"own_rules": len(own), "own_not_converted": sum(not any(r.sql.values()) for r in own),
+             "sigmahq_rules": len(sigmahq), "sigmahq_not_converted": sum(not any(r.sql.values()) for r in sigmahq),
+             "heldout_files": len(heldout), "heldout_scored": scored, "dev_files": len(dev), "git_commit": prov["git_commit"]}
+    if scored != 160:
+        sys.exit(f"expected 160 scored held-out files (PREREG section 3), got {scored}: {check}")
+    if dry_run:
+        print(json.dumps({"dry_run": "ok, nothing evaluated or written", **check}, indent=1))
+        return
+
+    errors = {}
+    both = own + sigmahq
+    h_hits = run_files(heldout, both, errors, "held-out (ours + SigmaHQ)")
+    b_hits = run_files(benign, both, errors, "benign (ours + SigmaHQ)")
+    d_hits = run_files(dev, own, errors, "dev (ours)")
+    minutes = yaml.safe_load((ROOT / "data" / "manifest.yml").read_text(encoding="utf-8"))["benign"]["runner-baseline-1"]["window_minutes"]
+    hi = [r for r in sigmahq if r.level in ("high", "critical")]
+
+    out = run_dir("-".join(filter(None, ["registered", rerun, re.sub(r"\W+", "_", label)])))
+    summaries = {}
+    for name, rules, labels, hits in [("heldout-own", own, heldout, h_hits), ("heldout-sigmahq", sigmahq, heldout, h_hits),
+                                      ("dev-own", own, dev, d_hits)]:
+        rows, summaries[name] = score(rules, labels, hits)
+        write_part(out / name, rules, labels, hits, rows)
+    _, summaries["heldout-sigmahq-high-critical"] = score(hi, heldout, h_hits)
+    for name, rules in [("benign-own", own), ("benign-sigmahq", sigmahq)]:
+        summaries[name] = benign_summary(rules, b_hits, minutes)
+        write_part(out / name, rules, benign, b_hits, None)
+    summaries["benign-sigmahq-high-critical"] = benign_summary(hi, b_hits, minutes)
+    run = {"registered": True, "rerun": rerun or None, "label": label, **prov, **{"inputs": check},
+           "own": {"rule_files": rule_info(own), "tags_per_rule": tag_stats(own),
+                   "not_converted": [r.id for r in own if not any(r.sql.values())]},
+           "sigmahq": {"commit": SIGMAHQ_COMMIT, "rule_files": rule_info(sigmahq), "tags_per_rule": tag_stats(sigmahq),
+                       "not_converted": [r.id for r in sigmahq if not any(r.sql.values())], "high_critical_rules": len(hi)},
+           "query_errors": errors, "summary": summaries}
+    (out / "run.json").write_text(json.dumps(run, indent=1), encoding="utf-8")
+    print(json.dumps({"run": out.relative_to(ROOT).as_posix(),
+                      **{k: {x: v[x] for x in ("detected", "scored", "rate", "macro_rate", "cross_technique_alerts") if x in v}
+                         or {x: v[x] for x in ("rules_with_matches", "matched_events_total")} for k, v in summaries.items()}}, indent=1))
 
 
 def selftest():
@@ -256,7 +410,11 @@ def selftest():
             "logsource: {product: windows, service: security}\ndetection: {sel: {EventID: 4625}, condition: sel}\n---\n"
             "title: burst\nid: 00000000-0000-4000-8000-0000000000a3\nstatus: test\ntags: [attack.t1110]\n"
             "correlation: {type: event_count, rules: [base_fail], group-by: [IpAddress], timespan: 5m, condition: {gte: 10}}\n", encoding="utf-8")
-        rules = load_rules("own", [t / "simple.yml", t / "corr.yml"])
+        (t / "bad.yml").write_text(  # a rule whose SQL fails at run time must be recorded, not crash the run
+            "title: bad\nid: 00000000-0000-4000-8000-0000000000a4\nstatus: test\ntags: [attack.t1003]\n"
+            "logsource: {product: windows, service: security}\ndetection: {sel: {EventID: 4720}, condition: sel}\n", encoding="utf-8")
+        rules = load_rules(own_items([t / "simple.yml", t / "corr.yml", t / "bad.yml"]))
+        rules[2] = rules[2]._replace(sql={"A": "SELECT rowid FROM logs WHERE nosuchfunc(EventID)", "B": None})
         ev = lambda eid, sec, **kw: json.dumps({"EventID": eid, "Channel": "Security", "_time": f"2026-01-01T00:{sec // 60:02d}:{sec % 60:02d}Z", **kw})
         files = {
             t / "a.jsonl": [ev(4720, 1, TargetUserName="HIDDEN$")] + [ev(4625, i, IpAddress="10.0.0.9") for i in range(12)],
@@ -265,17 +423,43 @@ def selftest():
         }
         for f, lines in files.items():
             f.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        hits = {f: h for f in files if (h := run_file(f, rules, tmp))}
-        simple, burst = rules[0][0], rules[1][0]
+        with gzip.open(t / "d.jsonl.gz", "wt", encoding="utf-8") as fh:
+            fh.write(ev(4720, 1, TargetUserName="gz$", Enabled=True) + "\n")
+        errors = {}
+        hits = {f: h for f in [*files, t / "d.jsonl.gz"] if (h := run_file(f, rules, tmp, errors))}
+        simple, burst, bad = (r.id for r in rules)
         assert hits[t / "a.jsonl"] == {simple: 1, burst: 12}, hits
         assert t / "b.jsonl" not in hits, hits  # 9 failures, spread out, and a normal user name
         assert hits[t / "c.jsonl"] == {simple: 1}, hits  # text EventID + lower-case channel still match
+        assert hits[t / "d.jsonl.gz"] == {simple: 1}, hits  # gzip input (benign baseline)
+        assert bad in errors and bad not in str(hits), errors
         labels = {t / "a.jsonl": {"T1110"}, t / "b.jsonl": {"T1110"}, t / "c.jsonl": {"T1003"}}
         rows, s = score(rules, labels, hits)
         assert (s["detected"], s["scored"]) == (1, 3), s
         assert s["cross_technique_alerts"] == {"pairs": 2, "files": 2}, s  # simple on a (T1110), simple on c (T1003)
+        b = benign_summary(rules, {t / "d.jsonl.gz": hits[t / "d.jsonl.gz"]}, 10.7)
+        assert b["rules_with_matches"] == 1 and b["matched_events_total"] == 1, b
     print("evaluate selftest ok")
 
 
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--set", choices=["dev", "heldout", "benign"])
+    ap.add_argument("--registered", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--rerun", choices=["after-harness-fix", "after-tuning"])
+    ap.add_argument("--label", default="")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        selftest()
+    elif a.registered:
+        registered_main(a.dry_run, a.rerun, a.label)
+    elif a.set == "dev":
+        dev_main(a.label)
+    else:
+        sys.exit("held-out and benign data run only through --registered (PREREG section 8)")
+
+
 if __name__ == "__main__":
-    selftest() if sys.argv[1:] == ["--selftest"] else main()
+    main()
