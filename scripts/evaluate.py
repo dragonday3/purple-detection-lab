@@ -35,6 +35,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -54,6 +55,7 @@ TECHNIQUES = {"T1003", "T1021", "T1047", "T1053", "T1059", "T1070", "T1098",
               "T1110", "T1136", "T1543", "T1547", "T1558", "T1562"}
 PASSES = {"A": ["sysmon", "windows-logsources"], "B": ["windows-audit", "windows-logsources"]}
 BATCH = 5000
+QUERY_BUDGET_S = 300  # wall-clock limit per query; an interrupted query is recorded as an error
 GUARDED = ["rules", "scripts", "baseline", "data/labels.csv", "data/manifest.yml"]
 
 
@@ -138,20 +140,23 @@ def _open(path: Path):
     return gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz" else open(path, encoding="utf-8")
 
 
-def run_file(path: Path, rules, tmpdir: str, errors=None) -> dict:
-    """-> {rule_id: number of distinct matched events} for one JSONL(.gz) file.
-    SQL errors other than a missing column are recorded in `errors` (rule_id -> message), never fatal."""
-    cols = {}
+def run_file(path: Path, rules, tmpdir: str):
+    """-> (hits {rule_id: distinct matched events}, events in file, errors {rule_id: message}) for one
+    JSONL(.gz) file. SQL errors other than a missing column, including the per-query time budget,
+    are returned as errors, never fatal."""
+    cols, n = {}, 0
     with _open(path) as fh:
         for line in fh:
             cols.update(dict.fromkeys(_row(line)))
+            n += 1
     if not cols:
-        return {}
+        return {}, 0, {}
     cols = list(cols)
     dbp = os.path.join(tmpdir, "eval.db")
     db = sqlite3.connect(dbp)
+    errors = {}
     try:
-        return _query(db, path, cols, rules, errors if errors is not None else {})
+        return _query(db, path, cols, rules, errors), n, errors
     finally:
         db.close()
         os.remove(dbp)
@@ -171,11 +176,14 @@ def _query(db, path: Path, cols: list, rules, errors: dict) -> dict:
     if "eventid" in cols:  # most queries filter on EventID; an index avoids a full scan per rule
         db.execute('CREATE INDEX i_eid ON logs("eventid")')
     db.commit()
+    deadline = [0.0]
+    db.set_progress_handler(lambda: time.monotonic() > deadline[0], 10000)  # non-zero return interrupts the query
     hits = {}
     for r in rules:
         ids = set()
-        for q in filter(None, r.sql.values()):
+        for q in dict.fromkeys(filter(None, r.sql.values())):  # passes A and B are often identical: run once
             for _ in range(100):  # one ALTER per missing column; the cap stops a pathological loop
+                deadline[0] = time.monotonic() + QUERY_BUDGET_S
                 try:
                     if q.startswith("SELECT rowid"):
                         ids |= {x[0] for x in db.execute(q)}
@@ -186,10 +194,14 @@ def _query(db, path: Path, cols: list, rules, errors: dict) -> dict:
                     break
                 except sqlite3.OperationalError as e:
                     m = re.search(r'no such column: "?([^"\s]+)"?', str(e))
-                    if not m:
+                    if not m:  # includes "interrupted" (time budget)
                         errors.setdefault(r.id, f"OperationalError: {e}")
                         break
-                    db.execute(f'ALTER TABLE logs ADD COLUMN "{m.group(1)}" NUMERIC COLLATE NOCASE')  # field absent in this file
+                    try:
+                        db.execute(f'ALTER TABLE logs ADD COLUMN "{m.group(1)}" NUMERIC COLLATE NOCASE')  # field absent in this file
+                    except sqlite3.OperationalError as e2:
+                        errors.setdefault(r.id, f"OperationalError adding column {m.group(1)}: {e2}")
+                        break
             else:
                 errors.setdefault(r.id, "too many missing-column retries")
         if ids:
@@ -271,16 +283,20 @@ def tag_stats(rules):
     return dict(sorted(collections.Counter(len(r.techs) for r in rules).items()))
 
 
-def run_files(files, rules, errors, what):
-    hits = {}
+def run_files(files, rules, what):
+    """-> (hits {file: {rule: events}}, events per file, errors {rule_id: {"files": n, "first": msg}})."""
+    hits, sizes, errors = {}, {}, {}
     with tempfile.TemporaryDirectory() as tmp:
         for i, f in enumerate(sorted(files), 1):
-            h = run_file(f, rules, tmp, errors)
+            h, sizes[f], errs = run_file(f, rules, tmp)
             if h:
                 hits[f] = h
+            for rid, msg in errs.items():
+                e = errors.setdefault(rid, {"files": 0, "first": msg})
+                e["files"] += 1
             print(f"\r{what}: {i}/{len(files)} files", end="", file=sys.stderr)
     print(file=sys.stderr)
-    return hits
+    return hits, sizes, errors
 
 
 def _rel(f: Path) -> str:
@@ -290,13 +306,17 @@ def _rel(f: Path) -> str:
     return f.as_posix()
 
 
-def write_part(out: Path, rules, labels, hits, rows):
+def write_part(out: Path, rules, labels, hits, rows, sizes):
     out.mkdir(parents=True)
     ids = {r.id for r in rules}
     with open(out / "hits.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["rule_id", "file", "events"])
         w.writerows((rid, _rel(f), n) for f, h in sorted(hits.items()) for rid, n in sorted(h.items()) if rid in ids)
+    with open(out / "inputs.csv", "w", newline="", encoding="utf-8") as fh:  # 0 events = parse/normalisation problem
+        w = csv.writer(fh)
+        w.writerow(["file", "events"])
+        w.writerows((_rel(f), sizes.get(f, 0)) for f in sorted(labels))
     if rows is not None:
         with open(out / "files.csv", "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
@@ -318,7 +338,8 @@ def provenance(guard: bool):
         "git_commit": commit, "uncommitted_changes": dirty.splitlines(),
         "script_sha256": {s: hashlib.sha256((ROOT / "scripts" / s).read_bytes()).hexdigest() for s in ("evaluate.py", "normalize.py")},
         "packages": {p: md.version(p) for p in ("pySigma", "pySigma-backend-sqlite", "pysigma-pipeline-sysmon", "pysigma-pipeline-windows", "evtx")},
-        "passes": PASSES,
+        "python": sys.version.split()[0], "sqlite": sqlite3.sqlite_version,
+        "passes": PASSES, "query_budget_seconds": QUERY_BUDGET_S,
     }
 
 
@@ -331,11 +352,10 @@ def dev_main(label: str):
     prov = provenance(guard=False)
     rules = load_rules(own_items())
     labels = dev_files()
-    errors = {}
-    hits = run_files(labels, rules, errors, "dev")
+    hits, sizes, errors = run_files(labels, rules, "dev")
     rows, summary = score(rules, labels, hits)
     out = run_dir("-".join(filter(None, ["dev", "own", re.sub(r"\W+", "_", label)])))
-    write_part(out, rules, labels, hits, rows)
+    write_part(out, rules, labels, hits, rows, sizes)
     run = {"set": "dev", "rules": "own", "label": label, **prov, "rule_files": rule_info(rules),
            "not_converted": [r.id for r in rules if not any(r.sql.values())], "query_errors": errors,
            "per_rule_files_fired": {r.id: sum(r.id in h for h in hits.values()) for r in rules},
@@ -346,55 +366,75 @@ def dev_main(label: str):
 
 def registered_main(dry_run: bool, rerun: str, label: str):
     prov = provenance(guard=True)
-    previous = sorted(p.name for p in (ROOT / "results" / "runs").glob("*-registered*"))
+    previous = sorted(p.name for p in (ROOT / "results" / "runs").glob("*Z-registered*"))
     if previous and not rerun:
         sys.exit(f"a registered run already exists ({previous[0]}); a re-run needs --rerun after-harness-fix|after-tuning (PREREG section 8)")
     if rerun and not previous:
         sys.exit("--rerun given but there is no registered run yet")
     own = load_rules(own_items())
     sigmahq = load_rules(sigmahq_items())
+    both = own + sigmahq
     if len(sigmahq) != 794:
         sys.exit(f"expected the 794 pre-registered SigmaHQ rules, got {len(sigmahq)}")
+    if len({r.id for r in both}) != len(both):
+        sys.exit("rule ids are not unique across our rules and SigmaHQ; hits are keyed by id")
     heldout, dev, benign = heldout_files(), dev_files(), benign_file()
     scored = sum(1 for labs in heldout.values() for l in labs if l.split(".")[0] in TECHNIQUES)
+    hi = [r for r in sigmahq if r.level in ("high", "critical")]
     check = {"own_rules": len(own), "own_not_converted": sum(not any(r.sql.values()) for r in own),
              "sigmahq_rules": len(sigmahq), "sigmahq_not_converted": sum(not any(r.sql.values()) for r in sigmahq),
-             "heldout_files": len(heldout), "heldout_scored": scored, "dev_files": len(dev), "git_commit": prov["git_commit"]}
+             "sigmahq_high_critical": len(hi), "heldout_files": len(heldout), "heldout_scored": scored,
+             "dev_files": len(dev), "benign_files": len(benign), "git_commit": prov["git_commit"]}
     if scored != 160:
         sys.exit(f"expected 160 scored held-out files (PREREG section 3), got {scored}: {check}")
     if dry_run:
         print(json.dumps({"dry_run": "ok, nothing evaluated or written", **check}, indent=1))
         return
 
-    errors = {}
-    both = own + sigmahq
-    h_hits = run_files(heldout, both, errors, "held-out (ours + SigmaHQ)")
-    b_hits = run_files(benign, both, errors, "benign (ours + SigmaHQ)")
-    d_hits = run_files(dev, own, errors, "dev (ours)")
-    minutes = yaml.safe_load((ROOT / "data" / "manifest.yml").read_text(encoding="utf-8"))["benign"]["runner-baseline-1"]["window_minutes"]
-    hi = [r for r in sigmahq if r.level in ("high", "critical")]
-
+    # The run directory exists from the start, so a crash or kill leaves a trace (PREREG section 8).
     out = run_dir("-".join(filter(None, ["registered", rerun, re.sub(r"\W+", "_", label)])))
-    summaries = {}
-    for name, rules, labels, hits in [("heldout-own", own, heldout, h_hits), ("heldout-sigmahq", sigmahq, heldout, h_hits),
-                                      ("dev-own", own, dev, d_hits)]:
-        rows, summaries[name] = score(rules, labels, hits)
-        write_part(out / name, rules, labels, hits, rows)
-    _, summaries["heldout-sigmahq-high-critical"] = score(hi, heldout, h_hits)
-    for name, rules in [("benign-own", own), ("benign-sigmahq", sigmahq)]:
-        summaries[name] = benign_summary(rules, b_hits, minutes)
-        write_part(out / name, rules, benign, b_hits, None)
-    summaries["benign-sigmahq-high-critical"] = benign_summary(hi, b_hits, minutes)
-    run = {"registered": True, "rerun": rerun or None, "label": label, **prov, **{"inputs": check},
+    out.mkdir(parents=True)
+    run = {"registered": True, "status": "started", "rerun": rerun or None, "label": label,
+           "started_utc": datetime.now(timezone.utc).isoformat(), **prov, "inputs": check,
            "own": {"rule_files": rule_info(own), "tags_per_rule": tag_stats(own),
                    "not_converted": [r.id for r in own if not any(r.sql.values())]},
            "sigmahq": {"commit": SIGMAHQ_COMMIT, "rule_files": rule_info(sigmahq), "tags_per_rule": tag_stats(sigmahq),
                        "not_converted": [r.id for r in sigmahq if not any(r.sql.values())], "high_critical_rules": len(hi)},
-           "query_errors": errors, "summary": summaries}
-    (out / "run.json").write_text(json.dumps(run, indent=1), encoding="utf-8")
+           "query_errors": {}, "summary": {}}
+
+    def save():
+        (out / "run.json").write_text(json.dumps(run, indent=1), encoding="utf-8")
+
+    save()
+    minutes = yaml.safe_load((ROOT / "data" / "manifest.yml").read_text(encoding="utf-8"))["benign"]["runner-baseline-1"]["window_minutes"]
+    S = run["summary"]
+
+    hits, sizes, run["query_errors"]["heldout"] = run_files(heldout, both, "held-out (ours + SigmaHQ)")
+    for name, rules in [("heldout-own", own), ("heldout-sigmahq", sigmahq)]:
+        rows, S[name] = score(rules, heldout, hits)
+        write_part(out / name, rules, heldout, hits, rows, sizes)
+    S["heldout-sigmahq-high-critical"] = score(hi, heldout, hits)[1]
+    run["status"] = "held-out done"
+    save()
+
+    hits, sizes, run["query_errors"]["benign"] = run_files(benign, both, "benign (ours + SigmaHQ)")
+    for name, rules in [("benign-own", own), ("benign-sigmahq", sigmahq)]:
+        S[name] = benign_summary(rules, hits, minutes)
+        write_part(out / name, rules, benign, hits, None, sizes)
+    S["benign-sigmahq-high-critical"] = benign_summary(hi, hits, minutes)
+    run["status"] = "held-out and benign done"
+    save()
+
+    hits, sizes, run["query_errors"]["dev"] = run_files(dev, both, "dev (ours + SigmaHQ)")
+    for name, rules in [("dev-own", own), ("dev-sigmahq", sigmahq)]:
+        rows, S[name] = score(rules, dev, hits)
+        write_part(out / name, rules, dev, hits, rows, sizes)
+    S["dev-sigmahq-high-critical"] = score(hi, dev, hits)[1]
+    run["status"], run["finished_utc"] = "complete", datetime.now(timezone.utc).isoformat()
+    save()
     print(json.dumps({"run": out.relative_to(ROOT).as_posix(),
                       **{k: {x: v[x] for x in ("detected", "scored", "rate", "macro_rate", "cross_technique_alerts") if x in v}
-                         or {x: v[x] for x in ("rules_with_matches", "matched_events_total")} for k, v in summaries.items()}}, indent=1))
+                         or {x: v[x] for x in ("rules_with_matches", "matched_events_total")} for k, v in S.items()}}, indent=1))
 
 
 def selftest():
@@ -425,8 +465,13 @@ def selftest():
             f.write_text("\n".join(lines) + "\n", encoding="utf-8")
         with gzip.open(t / "d.jsonl.gz", "wt", encoding="utf-8") as fh:
             fh.write(ev(4720, 1, TargetUserName="gz$", Enabled=True) + "\n")
-        errors = {}
-        hits = {f: h for f in [*files, t / "d.jsonl.gz"] if (h := run_file(f, rules, tmp, errors))}
+        errors, hits = {}, {}
+        for f in [*files, t / "d.jsonl.gz"]:
+            h, n, errs = run_file(f, rules, tmp)
+            errors.update(errs)
+            assert n == len(files.get(f, [None])), (f, n)
+            if h:
+                hits[f] = h
         simple, burst, bad = (r.id for r in rules)
         assert hits[t / "a.jsonl"] == {simple: 1, burst: 12}, hits
         assert t / "b.jsonl" not in hits, hits  # 9 failures, spread out, and a normal user name
