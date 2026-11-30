@@ -45,7 +45,7 @@ svchost.exe,0x101001,6,3
 powershell.exe,0x1010,5,4
 collectguestlogs.exe,0x1410,6,4
 collectguestlogs.exe,0x1000,102,4
-svchost.exe,0x2000,7,6
+svchost.exe,0x2000,7,7
 vboxservice.exe,0x1400,1197,20
 svchost.exe,0x3000,65,23
-svchost.exe,0x1000,963,73
+svchost.exe,0x1000,963,74

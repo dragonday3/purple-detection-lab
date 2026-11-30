@@ -10,6 +10,7 @@ change rules or results (PREREG section 8). Data sets: dev (data/work/dev), beni
 import csv
 import glob
 import gzip
+import html
 import json
 import sqlite3
 import sys
@@ -43,13 +44,13 @@ HUNTS = {
     # H3: scheduled task registrations and updates: who changes which task, and what does the action run?
     "h3_scheduled_task_changes": {
         "sets": ["benign", "dev"], "event_ids": {4698, 4702},
-        "keep": lambda e: e.get("Channel", "").lower() == "security",
+        "keep": lambda e: str(e.get("Channel") or "").lower() == "security",
         "sql": """
             SELECT _set AS data_set, EventID AS event_id, TaskName AS task, SubjectUserName AS changed_by,
                    CASE WHEN instr(coalesce(TaskContent, TaskContentNew), '<Command>') > 0
                         THEN substr(coalesce(TaskContent, TaskContentNew), instr(coalesce(TaskContent, TaskContentNew), '<Command>') + 9,
                              instr(coalesce(TaskContent, TaskContentNew), '</Command>') - instr(coalesce(TaskContent, TaskContentNew), '<Command>') - 9)
-                        ELSE '(command not parsed)' END AS command,
+                        ELSE '(no Exec action)' END AS command,
                    count(*) AS events
             FROM logs GROUP BY 1, 2, 3, 4, 5 ORDER BY data_set, events DESC""",
     },
@@ -77,7 +78,10 @@ def run(name, h):
         for f in files(s):
             for e in events(f):
                 if e.get("EventID") in h["event_ids"] and h["keep"](e):
-                    e["_set"], e["_file"] = s, f.name
+                    for k in ("TaskContent", "TaskContentNew"):  # OTRF stores the task XML HTML-escaped
+                        if isinstance(e.get(k), str):
+                            e[k] = html.unescape(e[k])
+                    e["_set"], e["_file"] = s, (f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else f.name)
                     rows.append({k: v if isinstance(v, (int, float, str)) or v is None else json.dumps(v) for k, v in e.items()})
     cols = sorted({k.lower(): k for r in rows for k in r}.values(), key=str.lower)
     db = sqlite3.connect(":memory:")

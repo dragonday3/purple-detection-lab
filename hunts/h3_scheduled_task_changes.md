@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | ATT&CK | T1053.005 Scheduled Task/Job: Scheduled Task |
-| Data | benign baseline and dev set; Security 4698 (task created) and 4702 (task updated); 109 events |
+| Data | benign baseline and dev set; Security 4698 (task created) and 4702 (task updated); 109 events. Task XML is HTML-unescaped first (OTRF stores it escaped) |
 | Method | group by data set, event, task name, the account that made the change, and the task's `<Command>` |
 | Evidence | [`evidence/h3_scheduled_task_changes.csv`](evidence/h3_scheduled_task_changes.csv) (45 rows), made by `py -3.10 scripts/hunt.py h3_scheduled_task_changes` |
 
@@ -50,27 +50,31 @@ SecurityEvent
 |---|---|---|---|---|---|
 | benign | 4702 | \Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance / Cleanup / Verification | `runnervmmklod$` (machine) | `C:\ProgramData\Microsoft\Windows Defender\Platform\…\MpCmdRun.exe` | platform update, noise |
 | benign | 4698 | \BaselineBackup, \BaselineReport | runneradmin | cmd.exe / powershell.exe | workload (admin) |
-| dev | 4702 | many \Microsoft\Windows\… tasks | `PEDRO01$`, `WORKSTATION5$`, `MORDORDC$`… (machine) | usoclient.exe, devicecensus.exe, or command not parsed | OS maintenance, noise |
+| dev | 4702 | many \Microsoft\Windows\… tasks | `PEDRO01$`, `WORKSTATION5$`, `MORDORDC$`… (machine) | usoclient.exe, gpupdate.exe, compattelrunner.exe, devicecensus.exe, sc.exe, or no Exec action (COM handler) | OS maintenance, noise |
+| dev | 4698 | \OneDrive Standalone Update Task-S-1-5-21-… | wardog, sbeavers (users) | `%localappdata%\Microsoft\OneDrive\OneDriveStandaloneUpdater.exe` | per-user OneDrive updater, benign |
 | dev | 4698 | \CYAlyNSS | Administrator | cmd.exe | random name + cmd: atexec-style remote execution |
 | dev | 4698 | \FullPowersTask | LOCAL SERVICE | C:\Users\Public\Tools\TokenManip\FullPowers.exe | privilege-escalation tool from a public folder |
-| dev | 4698 / 4702 | \Microsoft\Windows\SoftwareProtectionPlatform\EventCacheManager | **pgustavo** (user) | C:\Windows\system32\cmd.exe, powershell | **a Microsoft task created/modified by a user**: masquerading persistence |
+| dev | 4698 | \MordorElevated, \MordorSchtask | pgustavo (user) | powershell.exe, which decodes and runs a Base64 payload stored in the `HKLM:\Software\Microsoft\Network` key (`-NonI -W hidden -c IEX(…)`) | Empire scheduled-task persistence |
+| dev | 4698 / 4702 | \Microsoft\Windows\SoftwareProtectionPlatform\EventCacheManager | **pgustavo** (user) | C:\Windows\system32\cmd.exe, then powershell | **a Microsoft task created and then modified by a user**: masquerading persistence |
 | dev | 4702 | \LMST | a-jbrown (user) | cmd.exe | remote task update (lateral movement) |
 
 ## Findings
 
 1. **The account that made the change separates the two populations.**
-   - Every OS-maintenance change in both sets was made by the machine account (`HOST$`), whatever
-     path the action uses (System32 or `C:\ProgramData\Microsoft\…`).
-   - Every attack-like change was made by a user or service account: Administrator, pgustavo,
-     a-jbrown and LOCAL SERVICE.
-   - User accounts also make some benign changes: the per-user OneDrive Standalone Update Tasks
-     (wardog, sbeavers) and the dataset author's own test tasks (MordorElevated, MordorSchtask). So
-     a user-made change is a lead, not a verdict, and the per-user OneDrive tasks are a known
+   - All 97 changes made by machine accounts (`HOST$`) were OS maintenance. Their actions were
+     usoclient, gpupdate, compattelrunner, devicecensus, sc.exe, or Defender's MpCmdRun under
+     `C:\ProgramData\Microsoft\…`; the rest were COM-handler tasks with no Exec action.
+   - Every attack in the data was made by a user or service account: Administrator, pgustavo (the
+     Empire tasks and EventCacheManager), a-jbrown and LOCAL SERVICE.
+   - One benign change was made by user accounts: the per-user OneDrive Standalone Update Task
+     (wardog, sbeavers), which runs OneDriveStandaloneUpdater.exe from `%localappdata%`. A user-made
+     change is therefore a strong lead, not a verdict, and that OneDrive task is the known
      exception to allow.
 2. **Task names under `\Microsoft\Windows\` are not proof of legitimacy.** `EventCacheManager` was
-   created by a user with a cmd.exe action. It hides among real Microsoft tasks, and our
-   path-keyword rule only catches it because the action is cmd.exe.
-3. **The keyword `\ProgramData\` costs more than it gains.** In this data it matched only the
+   created by a user with a cmd.exe action, then updated to run powershell. It hides among real
+   Microsoft tasks. Our path-keyword rule catches it only because the actions are cmd.exe and
+   powershell.
+3. **The keyword `\ProgramData\` costs more than it gains.** In both sets it matched only the
    Defender platform tasks.
 
 ## Conclusion and follow-up

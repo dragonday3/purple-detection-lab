@@ -73,7 +73,9 @@ imProcessCreate
 
 ## Conclusion and follow-up
 
-The hypothesis holds: the two outliers are exactly where our rules raised benign alerts.
+The hypothesis mostly holds. `wmiprvse → cmd` raised a benign alert (`wmiprvse_spawns_shell`).
+`svchost → cmd` itself raised none; the alert for that activity came one step earlier, when
+`scheduled_task_suspicious_action` matched the BaselineBackup task's creation (4698).
 - **Triage.** For `wmiprvse → shell` and `svchost → shell`, check the parent of the logon session
   and the source host (4624 type 3 or WinRM) before escalating.
 - **Detection idea, not applied.** On servers, keep an allow-list of (host group, parent, child)

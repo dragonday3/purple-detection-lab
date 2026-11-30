@@ -63,8 +63,11 @@ directory replication. These are credential theft.
 
 **Known benign:**
 - EDR/AV agents, backup agents, Task Manager "Create dump file" used by support;
-- seen on dev: svchost, VBoxService and Azure guest agents (`0x1000`/`0x1400`, no VM_READ), which
-  the rule ignores.
+- seen on dev, ignored by the rule because there is no VM_READ: svchost, VBoxService and the
+  Azure guest agent at `0x1000`/`0x1400`;
+- seen on dev, **matched** by `lsass_memory_access_sysmon`: the Azure guest agent
+  `C:\WindowsAzure\GuestAgent_*\CollectGuestLogs.exe` at `0x1410` (6 events in 4 files, hunt H1).
+  Close it as benign on Azure VMs and request an allow-list entry.
 
 **TP indicators:**
 - `mimikatz`, `procdump -ma lsass`, `comsvcs.dll MiniDump`, `ppldump`, `dumpert`, Python dumpers;
@@ -129,8 +132,8 @@ were changed in ways attackers use for persistence.
 
 **Known benign:**
 - helpdesk provisioning;
-- seen in baseline: the workload's `net user /add` and New-LocalUser. Low/medium alerts, 2–8
-  events per creation across Security, Sysmon and the registry.
+- seen in baseline: the workload's `net user /add` and New-LocalUser for its two test users.
+  Low/medium alerts, 2–8 events per rule across Security, Sysmon and the registry.
 
 **TP indicators:**
 - a `$`-suffixed user;
@@ -205,6 +208,8 @@ RDP, WinRM, DCOM or WMI, and ran something.
 - action in `\Users\Public\`, `\Temp\`, `\AppData\`;
 - a `\Microsoft\Windows\` task created or changed by a user (masquerading, e.g. `EventCacheManager`
   on dev);
+- a hidden PowerShell action that decodes a payload stored in the registry
+  (`-W hidden -c IEX(… FromBase64String((gp HKLM:\…).…))`, the Empire tasks seen on dev);
 - remote creation followed by quick deletion (4698 → 4699, atexec).
 
 **Escalate:** medium; high if the action runs a LOLBin from a writable path or the task was
