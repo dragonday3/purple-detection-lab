@@ -95,6 +95,29 @@ runs every rule, converted by the pySigma sqlite backend in the two pre-register
 (Sysmon mapping and Security-audit mapping). Every run is written to `results/runs/`, which is
 append-only. See [docs/tooling.md](docs/tooling.md).
 
+## Coverage, hunts and playbook
+
+- **ATT&CK Navigator layers** ([layers/](layers/README.md)). Rule coverage, and the held-out
+  detection rate per technique, on the ATT&CK v18 matrix. Includes Navigator screenshots.
+
+  ![Rule coverage](layers/img/coverage.png)
+
+- **Threat hunts** ([hunts/](hunts)). Each report runs hypothesis → query → evidence →
+  conclusion. The evidence comes from `scripts/hunt.py`; SPL/KQL versions are included but were
+  not run in a SIEM.
+  - [H1 LSASS access stacking](hunts/h1_lsass_access_stacking.md): rare (process, access mask)
+    pairs pick out the credential dumpers, and show two VM_READ masks our rule does not list.
+  - [H2 benign admin process tree](hunts/h2_benign_admin_process_tree.md): what normal admin
+    activity looks like on a server, and where our benign alerts came from.
+  - [H3 scheduled task changes](hunts/h3_scheduled_task_changes.md): *who* changed a task
+    separates Windows' own maintenance from attacks better than the action path does.
+- **SOC triage playbook** ([docs/playbook_windows_triage.md](docs/playbook_windows_triage.md)).
+  - A common L1/L2 workflow, with a response time per severity.
+  - One section per alert family covering all 50 rules: triage questions, known benign causes
+    seen in this project's data, true-positive indicators, escalation and containment.
+- Detection ideas from the hunts are **not** applied to the rules. Any rule change after the
+  registered run would be reported as "after tuning".
+
 ## Scope and honesty notes
 
 - Offline only: rules run over log files, not inside a SIEM.

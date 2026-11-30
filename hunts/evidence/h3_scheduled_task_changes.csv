@@ -1,0 +1,46 @@
+data_set,event_id,task,changed_by,command,events
+benign,4702,\Microsoft\Windows\Device Information\Device,runnervmmklod$,%windir%\system32\devicecensus.exe,2
+benign,4702,\Microsoft\Windows\Windows Defender\Windows Defender Cache Maintenance,runnervmmklod$,C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpCmdRun.exe,2
+benign,4702,\Microsoft\Windows\Windows Defender\Windows Defender Cleanup,runnervmmklod$,C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpCmdRun.exe,2
+benign,4702,\Microsoft\Windows\Windows Defender\Windows Defender Verification,runnervmmklod$,C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpCmdRun.exe,2
+benign,4698,\BaselineBackup,runneradmin,cmd.exe,1
+benign,4698,\BaselineReport,runneradmin,powershell.exe,1
+benign,4702,\Microsoft\Windows\Flighting\OneSettings\RefreshCache,runnervmmklod$,(command not parsed),1
+dev,4702,\Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTask,PEDRO01$,(command not parsed),8
+dev,4702,\Microsoft\Windows\UpdateOrchestrator\Schedule Scan,PEDRO01$,%systemroot%\system32\usoclient.exe,8
+dev,4702,\Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTask,WORKSTATION5$,(command not parsed),7
+dev,4702,\Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTask,WORKSTATION6$,(command not parsed),7
+dev,4702,\Microsoft\Windows\GroupPolicy\{3E0A038B-D834-4930-9981-E89C9BFF83AA},WORKSTATION5$,(command not parsed),6
+dev,4702,\Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTask,MORDORDC$,(command not parsed),5
+dev,4702,\Microsoft\Windows\GroupPolicy\{A7719E0F-10DB-4640-AD8C-490CC6AD5202},WORKSTATION5$,(command not parsed),4
+dev,4702,\Microsoft\Windows\SoftwareProtectionPlatform\SvcRestartTask,DC1$,(command not parsed),4
+dev,4702,\Microsoft\Windows\UpdateOrchestrator\Schedule Scan,MORDORDC$,(command not parsed),4
+dev,4702,\Microsoft\Windows\UpdateOrchestrator\Schedule Scan,WORKSTATION5$,(command not parsed),4
+dev,4702,\Microsoft\Windows\Flighting\OneSettings\RefreshCache,WORKSTATION5$,(command not parsed),3
+dev,4702,\Microsoft\Windows\UpdateOrchestrator\Schedule Maintenance Work,DESKTOP-CQF82L6$,%systemroot%\system32\usoclient.exe,3
+dev,4698,\CYAlyNSS,Administrator,cmd.exe,2
+dev,4698,\Microsoft\Windows\UpdateOrchestrator\AC Power Download,WORKSTATION6$,(command not parsed),2
+dev,4698,\Microsoft\Windows\UpdateOrchestrator\AC Power Install,WORKSTATION6$,(command not parsed),2
+dev,4702,\Microsoft\Windows\Device Information\Device,PEDRO01$,%windir%\system32\devicecensus.exe,2
+dev,4702,\Microsoft\Windows\GroupPolicy\{3E0A038B-D834-4930-9981-E89C9BFF83AA},WORKSTATION6$,(command not parsed),2
+dev,4702,\Microsoft\Windows\UpdateOrchestrator\Schedule Wake To Work,DESKTOP-CQF82L6$,%systemroot%\system32\usoclient.exe,2
+dev,4702,\Microsoft\Windows\UpdateOrchestrator\Schedule Work,DESKTOP-CQF82L6$,%systemroot%\system32\usoclient.exe,2
+dev,4702,\Microsoft\Windows\UpdateOrchestrator\Universal Orchestrator Start,WORKSTATION6$,(command not parsed),2
+dev,4702,\Microsoft\Windows\WindowsUpdate\Scheduled Start,WORKSTATION5$,(command not parsed),2
+dev,4698,\FullPowersTask,LOCAL SERVICE,C:\Users\Public\Tools\TokenManip\FullPowers.exe,1
+dev,4698,\Microsoft\Windows\SoftwareProtectionPlatform\EventCacheManager,pgustavo,C:\Windows\system32\cmd.exe,1
+dev,4698,\MordorElevated,pgustavo,(command not parsed),1
+dev,4698,\MordorSchtask,pgustavo,(command not parsed),1
+dev,4698,\OneDrive Standalone Update Task-S-1-5-21-1966984447-233561266-573182232-500,wardog,(command not parsed),1
+dev,4698,\OneDrive Standalone Update Task-S-1-5-21-4228717743-1032521047-1810997296-1106,sbeavers,(command not parsed),1
+dev,4702,\LMST,a-jbrown,cmd.exe,1
+dev,4702,\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319,WORKSTATION5$,(command not parsed),1
+dev,4702,\Microsoft\Windows\.NET Framework\.NET Framework NGEN v4.0.30319 64,WORKSTATION5$,(command not parsed),1
+dev,4702,\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser,DC01$,%windir%\system32\compattelrunner.exe,1
+dev,4702,\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser,MORDORDC$,(command not parsed),1
+dev,4702,\Microsoft\Windows\Application Experience\Microsoft Compatibility Appraiser,WORKSTATION6$,(command not parsed),1
+dev,4702,\Microsoft\Windows\Flighting\OneSettings\RefreshCache,WORKSTATION6$,(command not parsed),1
+dev,4702,\Microsoft\Windows\GroupPolicy\{3E0A038B-D834-4930-9981-E89C9BFF83AA},ACCT001$,(command not parsed),1
+dev,4702,\Microsoft\Windows\GroupPolicy\{3E0A038B-D834-4930-9981-E89C9BFF83AA},HR001$,(command not parsed),1
+dev,4702,\Microsoft\Windows\GroupPolicy\{3E0A038B-D834-4930-9981-E89C9BFF83AA},IT001$,(command not parsed),1
+dev,4702,\Microsoft\Windows\SoftwareProtectionPlatform\EventCacheManager,pgustavo,powershell,1

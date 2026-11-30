@@ -1,0 +1,272 @@
+{
+ "name": "purple-detection-lab: held-out detection rate",
+ "versions": {
+  "attack": "18",
+  "navigator": "5.1.0",
+  "layer": "4.5"
+ },
+ "domain": "enterprise-attack",
+ "description": "Score = % of held-out files (public EVTX-to-MITRE-Attack dataset, 160 files) our rules detected per parent technique, from the pre-registered run 20261130T131359Z-registered. Comment: SigmaHQ 794-rule rate.",
+ "filters": {
+  "platforms": [
+   "Windows"
+  ]
+ },
+ "sorting": 3,
+ "layout": {
+  "layout": "side",
+  "aggregateFunction": "max",
+  "showID": true,
+  "showName": true,
+  "showAggregateScores": false,
+  "countUnscored": false,
+  "expandedSubtechniques": "annotated"
+ },
+ "hideDisabled": false,
+ "gradient": {
+  "colors": [
+   "#f8d7d3",
+   "#fbe9a8",
+   "#bfe3b4"
+  ],
+  "minValue": 0,
+  "maxValue": 100
+ },
+ "legendItems": [
+  {
+   "label": "0% detected",
+   "color": "#f8d7d3"
+  },
+  {
+   "label": "100% detected",
+   "color": "#bfe3b4"
+  }
+ ],
+ "showTacticRowBackground": false,
+ "selectTechniquesAcrossTactics": true,
+ "selectSubtechniquesWithParent": false,
+ "selectVisibleTechniques": false,
+ "techniques": [
+  {
+   "techniqueID": "T1003",
+   "score": 37,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 7/19 (37%); SigmaHQ 11/19 (58%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "7/19"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "11/19"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1021",
+   "score": 25,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 4/16 (25%); SigmaHQ 7/16 (44%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "4/16"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "7/16"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1047",
+   "score": 25,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 1/4 (25%); SigmaHQ 2/4 (50%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "1/4"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "2/4"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1053",
+   "score": 67,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 4/6 (67%); SigmaHQ 3/6 (50%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "4/6"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "3/6"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1059",
+   "score": 25,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 1/4 (25%); SigmaHQ 3/4 (75%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "1/4"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "3/4"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1070",
+   "score": 60,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 3/5 (60%); SigmaHQ 5/5 (100%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "3/5"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "5/5"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1098",
+   "score": 33,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 10/30 (33%); SigmaHQ 9/30 (30%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "10/30"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "9/30"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1110",
+   "score": 25,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 3/12 (25%); SigmaHQ 1/12 (8%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "3/12"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "1/12"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1136",
+   "score": 64,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 7/11 (64%); SigmaHQ 6/11 (55%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "7/11"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "6/11"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1543",
+   "score": 41,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 7/17 (41%); SigmaHQ 8/17 (47%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "7/17"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "8/17"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1547",
+   "score": 0,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 0/3 (0%); SigmaHQ 0/3 (0%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "0/3"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "0/3"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1558",
+   "score": 40,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 2/5 (40%); SigmaHQ 1/5 (20%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "2/5"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "1/5"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1562",
+   "score": 29,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "ours 8/28 (29%); SigmaHQ 11/28 (39%)",
+   "metadata": [
+    {
+     "name": "ours",
+     "value": "8/28"
+    },
+    {
+     "name": "SigmaHQ (794 rules)",
+     "value": "11/28"
+    }
+   ]
+  }
+ ]
+}

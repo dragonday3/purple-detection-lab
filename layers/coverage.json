@@ -1,0 +1,475 @@
+{
+ "name": "purple-detection-lab: rule coverage",
+ "versions": {
+  "attack": "18",
+  "navigator": "5.1.0",
+  "layer": "4.5"
+ },
+ "domain": "enterprise-attack",
+ "description": "Score = number of our Sigma rules tagged with the technique (50 original rules, dev data only). Coverage means a rule exists, not that it detects: see heldout_detection.json and RESULTS.md.",
+ "filters": {
+  "platforms": [
+   "Windows"
+  ]
+ },
+ "sorting": 3,
+ "layout": {
+  "layout": "side",
+  "aggregateFunction": "max",
+  "showID": true,
+  "showName": true,
+  "showAggregateScores": false,
+  "countUnscored": false,
+  "expandedSubtechniques": "annotated"
+ },
+ "hideDisabled": false,
+ "gradient": {
+  "colors": [
+   "#e8f1fb",
+   "#1f6fc5"
+  ],
+  "minValue": 0,
+  "maxValue": 7
+ },
+ "legendItems": [
+  {
+   "label": "rules tagged",
+   "color": "#1f6fc5"
+  }
+ ],
+ "showTacticRowBackground": false,
+ "selectTechniquesAcrossTactics": true,
+ "selectSubtechniquesWithParent": false,
+ "selectVisibleTechniques": false,
+ "techniques": [
+  {
+   "techniqueID": "T1003",
+   "score": 6,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "credential_dump_commandline; credential_dump_powershell; dcsync_replication_request; lsass_handle_request_security; lsass_memory_access_sysmon; sam_registry_handle_security",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "6"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1003.001",
+   "score": 2,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "lsass_handle_request_security; lsass_memory_access_sysmon",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1003.002",
+   "score": 1,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "sam_registry_handle_security",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1003.006",
+   "score": 1,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "dcsync_replication_request",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1021",
+   "score": 5,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "admin_share_access_remote; dcom_mmc_child_process; rdp_remote_interactive_logon; remote_exec_named_pipes; winrm_remote_shell_child",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1021.001",
+   "score": 1,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "rdp_remote_interactive_logon",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1021.002",
+   "score": 2,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "admin_share_access_remote; remote_exec_named_pipes",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1021.003",
+   "score": 1,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "dcom_mmc_child_process",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1021.006",
+   "score": 1,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "winrm_remote_shell_child",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1047",
+   "score": 2,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "wmic_remote_process_create; wmiprvse_spawns_shell",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1053",
+   "score": 2,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "scheduled_task_suspicious_action; schtasks_create_commandline",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1053.005",
+   "score": 2,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "scheduled_task_suspicious_action; schtasks_create_commandline",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1059",
+   "score": 2,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "powershell_encoded_command; powershell_scriptblock_offensive",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1059.001",
+   "score": 2,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "powershell_encoded_command; powershell_scriptblock_offensive",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1070",
+   "score": 3,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "event_log_cleared_system; log_clear_commandline; security_log_cleared",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1070.001",
+   "score": 3,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "event_log_cleared_system; log_clear_commandline; security_log_cleared",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1070.006",
+   "score": 1,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "log_clear_commandline",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1098",
+   "score": 5,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "account_security_change; ad_acl_abuse_rights_granted; ad_sensitive_attribute_modified; privileged_group_member_added; rid_hijack_registry",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1110",
+   "score": 3,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "failed_logon_burst; kerberos_preauth_failure_burst; ntlm_validation_failure_burst",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1136",
+   "score": 4,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "hidden_or_computer_like_account_created; local_account_created_registry; net_user_add_commandline; user_account_created",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1136.001",
+   "score": 2,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "local_account_created_registry; net_user_add_commandline",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1543",
+   "score": 4,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "sc_create_or_config_binpath; service_imagepath_modified_registry; service_install_suspicious_path_security; service_install_suspicious_path_system",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1543.003",
+   "score": 4,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "sc_create_or_config_binpath; service_imagepath_modified_registry; service_install_suspicious_path_security; service_install_suspicious_path_system",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1547",
+   "score": 4,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "autorun_registry_commandline; autorun_registry_modified; autorun_registry_modified_security; startup_folder_file_created",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1547.001",
+   "score": 4,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "autorun_registry_commandline; autorun_registry_modified; autorun_registry_modified_security; startup_folder_file_created",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1547.004",
+   "score": 3,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "autorun_registry_commandline; autorun_registry_modified; autorun_registry_modified_security",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1558",
+   "score": 3,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "asrep_roasting_no_preauth; kerberoasting_rc4_service_ticket; kerberos_ticket_tool_commandline",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1558.003",
+   "score": 1,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "kerberoasting_rc4_service_ticket",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1558.004",
+   "score": 1,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "asrep_roasting_no_preauth",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1562",
+   "score": 7,
+   "enabled": true,
+   "showSubtechniques": true,
+   "comment": "audit_policy_or_eventlog_tampering_security; defender_tampering_commandline; defender_tampering_scriptblock; logging_or_firewall_tampering_commandline; logging_tampering_powershell; logging_tampering_registry; logging_tampering_registry_security",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "7"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1562.001",
+   "score": 5,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "defender_tampering_commandline; defender_tampering_scriptblock; logging_tampering_powershell; logging_tampering_registry; logging_tampering_registry_security",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1562.002",
+   "score": 5,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "audit_policy_or_eventlog_tampering_security; logging_or_firewall_tampering_commandline; logging_tampering_powershell; logging_tampering_registry; logging_tampering_registry_security",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "techniqueID": "T1562.004",
+   "score": 1,
+   "enabled": true,
+   "showSubtechniques": false,
+   "comment": "logging_or_firewall_tampering_commandline",
+   "metadata": [
+    {
+     "name": "rules",
+     "value": "1"
+    }
+   ]
+  }
+ ]
+}
